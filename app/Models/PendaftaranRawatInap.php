@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class PendaftaranRawatInap extends Model
+{
+    protected $table = 'pendaftaran_rawat_inap';
+    protected $fillable = [
+        'pasien_id',
+        'ruang_rawat_inap_id',
+        'dokter_pj_id',
+        'tgl_masuk',
+        'tgl_keluar',
+        'status',
+    ];
+
+    public function pasien()
+    {
+        return $this->belongsTo(Pasien::class);
+    }
+
+    public function ruangRawatInap()
+    {
+        return $this->belongsTo(RuangRawatInap::class);
+    }
+
+    public function dokterPj()
+    {
+        return $this->belongsTo(Dokter::class, 'dokter_pj_id');
+    }
+}

@@ -1,0 +1,17 @@
+<?php
+
+use App\Http\Controllers\Api\DokterController;
+use App\Http\Controllers\Api\PasienController;
+use App\Http\Controllers\Api\PegawaiController;
+use App\Http\Controllers\Api\RuangRawatInapController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+Route::apiResource('pasien', PasienController::class);
+Route::apiResource('dokter', DokterController::class);
+Route::apiResource('pegawai', PegawaiController::class);
+Route::apiResource('ruang-rawat-inap', RuangRawatInapController::class);
