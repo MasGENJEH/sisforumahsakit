@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('dokter_pj_id')->constrained('dokter')->cascadeOnDelete();
             $table->dateTime('tgl_masuk');
             $table->dateTime('tgl_keluar')->nullable();
-            $table->enum('status', ['Dirawat', 'Selesai'])->default('Dirawat');
+            $table->enum('status', ['Dirawat', 'Selesai', 'Pulang', 'Rujuk'])->default('Dirawat');
             $table->timestamps();
             $table->softDeletes();
         });

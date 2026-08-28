@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PasienTindakan extends Model
 {
@@ -20,7 +20,7 @@ class PasienTindakan extends Model
 
     public function antrianDokter()
     {
-        return $this->belongsTo(AntrianDokter::class);
+        return $this->belongsTo(AntrianDokter::class, 'antrian_dokter_id');
     }
 
     public function ruangTindakan()
