@@ -21,6 +21,7 @@ return new class extends Migration
             $table->text('diagnosa')->nullable();
             $table->enum('status', ['Menunggu', 'Dipanggil', 'Selesai', 'Batal'])->default('Menunggu');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

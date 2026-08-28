@@ -18,6 +18,7 @@ return new class extends Migration
             $table->enum('shift', ['Pagi', 'Siang', 'Malam']);
             $table->date('tanggal_tugas');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

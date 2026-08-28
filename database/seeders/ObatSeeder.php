@@ -14,12 +14,13 @@ class ObatSeeder extends Seeder
         $data = [];
 
         $kategoris = [
-            'Penyakit Dalam' => ['Paracetamol', 'Omeprazole', 'Metformin', 'Amlodipine', 'Simvastatin'],
-            'Anak' => ['Sirup Paracetamol', 'Ambroxol Anak', 'Vitamin C Anak', 'Oralit'],
-            'Bedah Umum' => ['Asam Mefenamat', 'Ketorolac', 'Ceftriaxone', 'Betadine'],
-            'Kandungan' => ['Asam Folat', 'Zat Besi', 'Kalsium', 'Misoprostol'],
-            'Saraf' => ['Gabapentin', 'Pregabalin', 'Ibuprofen', 'Mecobalamin'],
-            'Umum' => ['Amoxicillin', 'Cetirizine', 'Loratadine', 'Vitamin B Complex']
+            'tablet' => ['Paracetamol', 'Omeprazole', 'Metformin', 'Amlodipine', 'Simvastatin', 'Asam Mefenamat', 'Ibuprofen', 'Asam Folat', 'Kalsium'],
+            'sirup' => ['Sirup Paracetamol', 'Ambroxol Anak', 'Vitamin C Anak'],
+            'kapsul' => ['Gabapentin', 'Pregabalin', 'Mecobalamin', 'Amoxicillin'],
+            'puyer' => ['Oralit'],
+            'injeksi' => ['Ketorolac', 'Ceftriaxone'],
+            'tetes' => ['Betadine'],
+            'lainnya' => ['Zat Besi', 'Misoprostol', 'Cetirizine', 'Loratadine', 'Vitamin B Complex']
         ];
 
         $counter = 1;
@@ -41,7 +42,7 @@ class ObatSeeder extends Seeder
             $data[] = [
                 'kode_obat' => 'OBT-' . str_pad($counter, 4, '0', STR_PAD_LEFT),
                 'nama_obat' => 'Obat Acak ' . $faker->lexify('??????'),
-                'kategori' => 'Umum',
+                'kategori' => $faker->randomElement(['tablet', 'sirup', 'puyer', 'kapsul', 'kaplet', 'salep', 'injeksi', 'tetes', 'inhaler', 'supositoria', 'lainnya']),
                 'stok' => $faker->numberBetween(10, 1000),
                 'harga' => $faker->randomElement([10000, 20000, 30000]),
             ];

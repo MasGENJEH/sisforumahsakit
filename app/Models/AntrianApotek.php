@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 
 class AntrianApotek extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'antrian_apotek';
     protected $fillable = [
         'no_antrian_apotek',

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('terisi')->default(0);
             $table->decimal('tarif_per_hari', 12, 2)->default(0.00);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

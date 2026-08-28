@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\DokterController;
+use App\Http\Controllers\Api\ObatController;
 use App\Http\Controllers\Api\PasienController;
 use App\Http\Controllers\Api\PegawaiController;
 use App\Http\Controllers\Api\RuangRawatInapController;
@@ -14,4 +15,5 @@ Route::get('/user', function (Request $request) {
 Route::apiResource('pasien', PasienController::class);
 Route::apiResource('dokter', DokterController::class);
 Route::apiResource('pegawai', PegawaiController::class);
+Route::apiResource('obat', ObatController::class);
 Route::apiResource('ruang-rawat-inap', RuangRawatInapController::class);

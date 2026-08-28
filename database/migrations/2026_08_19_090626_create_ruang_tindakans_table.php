@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('jenis_tindakan', 100);
             $table->enum('status', ['Tersedia', 'Digunakan', 'Pemeliharaan'])->default('Tersedia');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('antrian_dokter_id')->unique()->constrained('antrian_dokter')->cascadeOnDelete();
             $table->text('catatan_dokter')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

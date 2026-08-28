@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('jumlah')->default(1);
             $table->string('aturan_pakai', 100);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

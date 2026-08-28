@@ -21,6 +21,7 @@ return new class extends Migration
             $table->timestamp('waktu_mulai')->nullable();
             $table->timestamp('waktu_selesai')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

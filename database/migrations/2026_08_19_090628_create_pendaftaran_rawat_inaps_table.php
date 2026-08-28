@@ -20,6 +20,7 @@ return new class extends Migration
             $table->dateTime('tgl_keluar')->nullable();
             $table->enum('status', ['Dirawat', 'Selesai'])->default('Dirawat');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

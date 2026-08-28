@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('catatan_tindakan');
             $table->dateTime('waktu_tindakan');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 
 class PegawaiRuangan extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'pegawai_ruangan';
     protected $fillable = [
         'pegawai_id',

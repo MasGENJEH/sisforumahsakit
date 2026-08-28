@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('nama_spesialisasi'); // misal: 'Penyakit Dalam', 'Anak', 'Gigi'
             $table->string('gelar')->nullable(); // misal: 'Sp.PD', 'Sp.A', 'Sp.KG'
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

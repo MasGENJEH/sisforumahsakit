@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('no_hp', 15);
             $table->json('jadwal_praktik');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
