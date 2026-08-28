@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AntrianDokterRequest;
 use App\Http\Resources\AntrianDokterResource;
 use App\Services\AntrianDokterService;
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class AntrianDokterController extends Controller
 {
@@ -23,7 +24,7 @@ class AntrianDokterController extends Controller
     {
         $fields = ['*'];
 
-        $antrianDokters = $this->antrianDokterService->getAll($fields, 20);
+        $antrianDokters = $this->antrianDokterService->getAll($fields, 10);
 
         return AntrianDokterResource::collection($antrianDokters);
     }
@@ -31,8 +32,11 @@ class AntrianDokterController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(AntrianDokterRequest $request)
     {
+        $antrianDokters = $this->antrianDokterService->create($request->validated());
+
+        return response()->json(new AntrianDokterResource($antrianDokters), 201);
     }
 
     /**
@@ -40,13 +44,32 @@ class AntrianDokterController extends Controller
      */
     public function show(string $id)
     {
+        $fields = ['*'];
+        try {
+            $antrianDokters = $this->antrianDokterService->getById($id, $fields);
+
+            return response()->json(new AntrianDokterResource($antrianDokters));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'antrian not found',
+            ], 404);
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(AntrianDokterRequest $request, string $id)
     {
+        try {
+            $antrianDokter = $this->antrianDokterService->update($id, $request->validated());
+
+            return response()->json(new AntrianDokterResource($antrianDokter));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'antrian not found',
+            ], 404);
+        }
     }
 
     /**
@@ -54,5 +77,16 @@ class AntrianDokterController extends Controller
      */
     public function destroy(string $id)
     {
+        try {
+            $this->antrianDokterService->delete($id);
+
+            return response()->json([
+                'message' => 'antrian deleted success',
+            ]);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'antrian not found',
+            ], 404);
+        }
     }
 }

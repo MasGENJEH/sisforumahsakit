@@ -81,7 +81,7 @@ class DokterController extends Controller
             $this->dokterService->delete($id);
 
             return response()->json([
-                'message' => 'category deleted success',
+                'message' => 'dokter deleted success',
             ]);
         } catch (ModelNotFoundException $e) {
             return response()->json([

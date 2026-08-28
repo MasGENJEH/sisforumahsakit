@@ -8,12 +8,12 @@ class AntrianDokterRepository
 {
     public function getAll(array $fields, int $perPage)
     {
-        return AntrianDokter::with('dokter_id')->select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
+        return AntrianDokter::with('dokter', 'pasien')->select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
     }
 
     public function getById(int $id, array $fields)
     {
-        return AntrianDokter::with('dokter_id')->select($fields)->findOrFail($id);
+        return AntrianDokter::with('dokter', 'pasien')->select($fields)->findOrFail($id);
     }
 
     public function create(array $data)

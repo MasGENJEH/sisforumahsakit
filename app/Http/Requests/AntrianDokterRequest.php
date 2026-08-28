@@ -12,7 +12,22 @@ class AntrianDokterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $mergeData = [];
+        if ($this->has('keluhan')) {
+            $mergeData['keluhan'] = strtoupper($this->keluhan);
+        }
+        if ($this->has('diagnosa')) {
+            $mergeData['diagnosa'] = strtoupper($this->diagnosa);
+        }
+
+        if (!empty($mergeData)) {
+            $this->merge($mergeData);
+        }
     }
 
     /**
@@ -23,7 +38,32 @@ class AntrianDokterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'pasien_id' => ['required', 'exists:pasien,id'],
+            'dokter_id' => ['required', 'exists:dokter,id'],
+            'tanggal_kunjungan' => ['required'],
+            'keluhan' => ['required', 'string'],
+            'diagnosa' => ['nullable', 'string'],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'pasien_id' => 'Data Pasien',
+            'dokter_id' => 'Data Dokter',
+            'tanggal_kunjungan' => 'Tanggal Kunjungan',
+            'keluhan' => 'Keluhan Pasien',
+            'diagnosa' => 'Diagnosa Medis',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'required' => ':attribute wajib diisi.',
+            'exists' => ':attribute tidak ditemukan dalam sistem.',
+            'date_format' => 'Format :attribute harus DD-MM-YYYY.',
+            'string' => ':attribute harus berupa teks.',
         ];
     }
 }

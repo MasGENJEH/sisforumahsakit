@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\AntrianHelper;
 use App\Repositories\AntrianDokterRepository;
 
 class AntrianDokterService
@@ -25,6 +26,10 @@ class AntrianDokterService
 
     public function create(array $data)
     {
+        $antrianDokter = AntrianHelper::generateUniqueAntrianDokId();
+
+        $data['no_antrian'] = $antrianDokter;
+
         return $this->antrianDokterRepository->create($data);
     }
 
