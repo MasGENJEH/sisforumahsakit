@@ -22,8 +22,8 @@ class RuangRawatInapHelper
 
         do {
             // Generate kode random
-            $randomString = $prefix . mt_rand(1000, 9999);
-        } while (RuangRawatInap::where('kode_ruang', $randomString)->exists()); 
+            $randomString = $prefix.mt_rand(1000, 9999);
+        } while (RuangRawatInap::where('kode_ruang', $randomString)->exists());
 
         return $randomString;
     }
