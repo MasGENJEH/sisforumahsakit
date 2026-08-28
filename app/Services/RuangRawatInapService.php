@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\RuangRawatInapHelper;
 use App\Repositories\RuangRawatInapRepository;
 
 class RuangRawatInapService
@@ -25,6 +26,12 @@ class RuangRawatInapService
 
     public function create(array $data)
     {
+        // Ambil 'kelas' dari input payload JSON.
+        // Jika tidak ada 'kelas', gunakan string kosong atau default agar tidak error.
+        $kodeRuang = RuangRawatInapHelper::generateUniqueKodeRuangId($data['kelas'] ?? '');
+
+        $data['kode_ruang'] = $kodeRuang;
+
         return $this->ruangRawatInapRepository->create($data);
     }
 

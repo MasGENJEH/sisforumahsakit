@@ -19,9 +19,9 @@ class RuangRawatInapRequest extends FormRequest
     {
         $mergeData = [];
 
-        if ($this->has('kode_ruang')) {
-            $mergeData['kode_ruang'] = strtoupper($this->kode_ruang);
-        }
+        // if ($this->has('kode_ruang')) {
+        //     $mergeData['kode_ruang'] = strtoupper($this->kode_ruang);
+        // }
 
         if ($this->has('nama_ruangan')) {
             $mergeData['nama_ruangan'] = strtoupper($this->nama_ruangan);
@@ -39,15 +39,15 @@ class RuangRawatInapRequest extends FormRequest
      */
     public function rules(): array
     {
-        $ruangId = $this->route('ruang_rawat_inap') ? $this->route('ruang_rawat_inap')->id ?? $this->route('ruang_rawat_inap') : null;
+        // $ruangId = $this->route('ruang_rawat_inap') ? $this->route('ruang_rawat_inap')->id ?? $this->route('ruang_rawat_inap') : null;
 
         return [
-            'kode_ruang' => [
-                'required',
-                'string',
-                'max:10',
-                Rule::unique('ruang_rawat_inap', 'kode_ruang')->ignore($ruangId),
-            ],
+            // 'kode_ruang' => [
+            //     'required',
+            //     'string',
+            //     'max:10',
+            //     Rule::unique('ruang_rawat_inap', 'kode_ruang')->ignore($ruangId),
+            // ],
             'nama_ruangan' => ['required', 'string', 'max:50'],
             'kelas' => ['required', 'in:VVIP,VIP,Kelas 1,Kelas 2,Kelas 3'],
             'kapasitas' => ['required', 'integer', 'min:1'],
@@ -58,7 +58,7 @@ class RuangRawatInapRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'kode_ruang' => 'Kode Ruangan',
+            // 'kode_ruang' => 'Kode Ruangan',
             'nama_ruangan' => 'Nama Ruangan',
             'kelas' => 'Kelas Perawatan',
             'kapasitas' => 'Kapasitas Tempat Tidur',

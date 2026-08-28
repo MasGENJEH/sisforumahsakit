@@ -20,10 +20,10 @@ class RuangRawatInapSeeder extends Seeder
 
         foreach ($kelas as $k => $info) {
             for ($i = 1; $i <= $info['qty']; $i++) {
-                $code = strtoupper(str_replace(' ', '', $k)) . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);
+                $code = strtoupper(str_replace(' ', '', $k)).'-'.str_pad($i, 3, '0', STR_PAD_LEFT);
                 $data[] = [
                     'kode_ruang' => substr($code, 0, 10),
-                    'nama_ruangan' => 'Ruang ' . $k . ' ' . $i,
+                    'nama_ruangan' => 'Ruang '.$k.' '.$i,
                     'kelas' => $k,
                     'kapasitas' => $info['kapasitas'],
                     'terisi' => 0,
@@ -33,9 +33,9 @@ class RuangRawatInapSeeder extends Seeder
         }
 
         foreach ($data as &$row) {
-                $row['created_at'] = '2026-01-01 00:00:00';
-                $row['updated_at'] = '2026-01-01 00:00:00';
-            }
-            DB::table('ruang_rawat_inap')->insert($data);
+            $row['created_at'] = '2026-01-01 00:00:00';
+            $row['updated_at'] = '2026-01-01 00:00:00';
+        }
+        DB::table('ruang_rawat_inap')->insert($data);
     }
 }
