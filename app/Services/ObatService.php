@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\ObatHelper;
 use App\Repositories\ObatRepository;
 
 class ObatService
@@ -25,6 +26,10 @@ class ObatService
 
     public function create(array $data)
     {
+        $kodeObat = ObatHelper::generateUniqueKodeObtId();
+
+        $data['kode_obat'] = $kodeObat;
+
         return $this->obatRepository->create($data);
     }
 
