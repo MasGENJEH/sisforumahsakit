@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Services;
+
+use App\Repositories\AntrianDokterRepository;
+
+class AntrianDokterService
+{
+    private AntrianDokterRepository $antrianDokterRepository;
+
+    public function __construct(AntrianDokterRepository $antrianDokterRepository)
+    {
+        $this->antrianDokterRepository = $antrianDokterRepository;
+    }
+
+    public function getAll(array $fields, int $perPage = 5)
+    {
+        return $this->antrianDokterRepository->getAll($fields, $perPage);
+    }
+
+    public function getById(int $id, array $fields)
+    {
+        return $this->antrianDokterRepository->getById($id, $fields);
+    }
+
+    public function create(array $data)
+    {
+        return $this->antrianDokterRepository->create($data);
+    }
+
+    public function update(int $id, array $data)
+    {
+        return $this->antrianDokterRepository->update($id, $data);
+    }
+
+    public function delete(int $id)
+    {
+        return $this->antrianDokterRepository->delete($id);
+    }
+}
