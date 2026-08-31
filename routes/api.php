@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ObatController;
 use App\Http\Controllers\Api\PasienController;
 use App\Http\Controllers\Api\PegawaiController;
 use App\Http\Controllers\Api\RuangRawatInapController;
+use App\Http\Controllers\Api\SpesialisasiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,5 @@ Route::apiResource('pasien', PasienController::class);
 Route::apiResource('dokter', DokterController::class);
 Route::apiResource('pegawai', PegawaiController::class);
 Route::apiResource('obat', ObatController::class);
+Route::apiResource('spesialisasi', SpesialisasiController::class);
 Route::apiResource('ruang-rawat-inap', RuangRawatInapController::class);
