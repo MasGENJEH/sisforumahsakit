@@ -6,19 +6,10 @@ use App\Models\RuangTindakan;
 
 class RuangTindakanHelper
 {
-    public static function generateUniqueKodeRuangId(string $kelas): string
+    public static function generateUniqueKodeRuangId(): string
     {
         // Menentukan prefix berdasarkan kelas
-        $prefixes = [
-            'VIP' => 'VIP-',
-            'VVIP' => 'VVIP-',
-            'Kelas 1' => 'KLS1-',
-            'Kelas 2' => 'KLS2-',
-            'Kelas 3' => 'KLS3-',
-        ];
-
-        // Ambil prefix, jika kelas tidak ada di array, gunakan default 'RNG-'
-        $prefix = $prefixes[$kelas] ?? 'RNG-';
+        $prefix = 'RT-';
 
         do {
             // Generate kode random

@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\RuangTindakanRequest;
 use App\Http\Resources\RuangTindakanResource;
 use App\Services\RuangTindakanService;
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class RuangTindakanController extends Controller
 {
@@ -31,8 +32,11 @@ class RuangTindakanController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(RuangTindakanRequest $request)
     {
+        $ruangTindakan = $this->ruangTindakanService->create($request->validated());
+
+        return response()->json(new RuangTindakanResource($ruangTindakan));
     }
 
     /**
@@ -40,13 +44,32 @@ class RuangTindakanController extends Controller
      */
     public function show(string $id)
     {
+        $fields = ['*'];
+        try {
+            $ruangTindakan = $this->ruangTindakanService->getById($id, $fields);
+
+            return response()->json(new RuangTindakanResource($ruangTindakan));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'ruang not found',
+            ], 404);
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(RuangTindakanRequest $request, string $id)
     {
+        try {
+            $ruangTindakan = $this->ruangTindakanService->update($id, $request->validated());
+
+            return response()->json(new RuangTindakanResource($ruangTindakan));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'ruang not found',
+            ], 404);
+        }
     }
 
     /**
@@ -54,5 +77,16 @@ class RuangTindakanController extends Controller
      */
     public function destroy(string $id)
     {
+        try {
+            $this->ruangTindakanService->delete($id);
+
+            return response()->json([
+                'message' => 'ruang deleted success',
+            ]);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'ruang not found',
+            ], 404);
+        }
     }
 }

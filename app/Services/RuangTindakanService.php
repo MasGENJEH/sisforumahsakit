@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\RuangTindakanHelper;
 use App\Repositories\RuangTindakanRepository;
 
 class RuangTindakanService
@@ -25,6 +26,10 @@ class RuangTindakanService
 
     public function create(array $data)
     {
+        $kodeRuang = RuangTindakanHelper::generateUniqueKodeRuangId();
+
+        $data['kode_ruang'] = $kodeRuang;
+
         return $this->ruangTindakanRepository->create($data);
     }
 
