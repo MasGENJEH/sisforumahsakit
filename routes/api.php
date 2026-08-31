@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\PasienController;
 use App\Http\Controllers\Api\PasienTindakanController;
 use App\Http\Controllers\Api\PegawaiController;
 use App\Http\Controllers\Api\RuangRawatInapController;
+use App\Http\Controllers\Api\RuangTindakanController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -21,3 +22,4 @@ Route::apiResource('obat', ObatController::class);
 Route::apiResource('antrian-dokter', AntrianDokterController::class);
 Route::apiResource('ruang-rawat-inap', RuangRawatInapController::class);
 Route::apiResource('pasien-tindakan', PasienTindakanController::class);
+Route::apiResource('ruang-tindakan', RuangTindakanController::class);
