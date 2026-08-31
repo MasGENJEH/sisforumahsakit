@@ -34,7 +34,7 @@ class PasienTindakanRequest extends FormRequest
             'ruang_tindakan_id' => ['required', 'exists:ruang_tindakan,id'],
             'dokter_id' => ['required', 'exists:dokter,id'],
             'catatan_tindakan' => ['required', 'string'],
-            'waktu_tindakan' => ['required', 'date_format:d-m-Y H:i:s'],
+            'waktu_tindakan' => ['required'],
         ];
     }
 
