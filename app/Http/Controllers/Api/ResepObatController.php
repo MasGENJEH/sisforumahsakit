@@ -3,24 +3,40 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\ResepObatRequest;
+use App\Http\Resources\ResepObatResource;
+use App\Services\ResepObatService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ResepObatController extends Controller
 {
+    private ResepObatService $resepObatService;
+
+    public function __construct(ResepObatService $resepObatService)
+    {
+        $this->resepObatService = $resepObatService;
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        $fields = ['*'];
+
+        $resepObat = $this->resepObatService->getAll($fields, 10);
+
+        return ResepObatResource::collection($resepObat);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(ResepObatRequest $request)
     {
-        //
+        $resepObat = $this->resepObatService->create($request->validated());
+
+        return response()->json(new ResepObatResource($resepObat));
     }
 
     /**
@@ -28,15 +44,32 @@ class ResepObatController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $fields = ['*'];
+        try {
+            $resepObat = $this->resepObatService->getById($id, $fields);
+
+            return response()->json(new ResepObatResource($resepObat));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'resep not found',
+            ], 404);
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(ResepObatRequest $request, string $id)
     {
-        //
+        try {
+            $resepObat = $this->resepObatService->update($id, $request->validated());
+
+            return response()->json(new ResepObatResource($resepObat));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'resep not found',
+            ], 404);
+        }
     }
 
     /**
@@ -44,6 +77,16 @@ class ResepObatController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        try {
+            $this->resepObatService->delete($id);
+
+            return response()->json([
+                'message' => 'resep deleted success',
+            ], 201);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'resep not found',
+            ], 404);
+        }
     }
 }

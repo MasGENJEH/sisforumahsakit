@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ResepObatRequest extends FormRequest
 {
@@ -23,16 +23,6 @@ class ResepObatRequest extends FormRequest
             $mergeData['catatan_dokter'] = strtoupper($this->catatan_dokter);
         }
 
-        if ($this->has('items') && is_array($this->items)) {
-            $items = $this->items;
-            foreach ($items as &$item) {
-                if (isset($item['aturan_pakai'])) {
-                    $item['aturan_pakai'] = strtoupper($item['aturan_pakai']);
-                }
-            }
-            $mergeData['items'] = $items;
-        }
-
         if (!empty($mergeData)) {
             $this->merge($mergeData);
         }
@@ -45,13 +35,17 @@ class ResepObatRequest extends FormRequest
      */
     public function rules(): array
     {
+        $resepObatId = $this->route('resep_obat')
+            ? ($this->route('resep_obat')->id ?? $this->route('resep_obat'))
+            : null;
+
         return [
-            'antrian_dokter_id' => ['required', 'exists:antrian_dokter,id', 'unique:resep_obat,antrian_dokter_id'],
+            'antrian_dokter_id' => [
+                'required',
+                'exists:antrian_dokter,id',
+                Rule::unique('resep_obat', 'antrian_dokter_id')->ignore($resepObatId),
+            ],
             'catatan_dokter' => ['nullable', 'string'],
-            'items' => ['required', 'array', 'min:1'],
-            'items.*.obat_id' => ['required', 'exists:obat,id'],
-            'items.*.jumlah' => ['required', 'integer', 'min:1'],
-            'items.*.aturan_pakai' => ['required', 'string', 'max:100'],
         ];
     }
 
@@ -60,10 +54,6 @@ class ResepObatRequest extends FormRequest
         return [
             'antrian_dokter_id' => 'Antrean Pemeriksaan',
             'catatan_dokter' => 'Catatan Tambahan Dokter',
-            'items' => 'Daftar Obat',
-            'items.*.obat_id' => 'Item Obat',
-            'items.*.jumlah' => 'Jumlah Obat',
-            'items.*.aturan_pakai' => 'Aturan Pakai',
         ];
     }
 
