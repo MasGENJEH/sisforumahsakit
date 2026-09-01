@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AntrianApotekRequest extends FormRequest
@@ -27,8 +26,8 @@ class AntrianApotekRequest extends FormRequest
             'pasien_id' => ['required', 'exists:pasien,id'],
             'pegawai_id' => ['nullable', 'exists:pegawai,id'],
             'status' => ['required', 'in:Menunggu Racik,Diproses,Siap Diambil,Selesai'],
-            'waktu_mulai' => ['nullable', 'date_format:d-m-Y H:i:s'],
-            'waktu_selesai' => ['nullable', 'date_format:d-m-Y H:i:s', 'after_or_equal:waktu_mulai'],
+            'waktu_mulai' => ['nullable', 'date_format:Y-m-d H:i:s'],
+            'waktu_selesai' => ['nullable', 'date_format:Y-m-d H:i:s', 'after_or_equal:waktu_mulai'],
         ];
     }
 

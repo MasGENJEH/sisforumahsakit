@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AntrianApotekRequest;
 use App\Http\Resources\AntrianApotekResource;
 use App\Services\AntrianApotekService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 
 class AntrianApotekController extends Controller
@@ -31,8 +33,11 @@ class AntrianApotekController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(AntrianApotekRequest $request)
     {
+        $antrianApotek = $this->antrianApotekService->create($request->validated());
+
+        return response()->json(new AntrianApotekResource($antrianApotek), 201);
     }
 
     /**
@@ -40,6 +45,16 @@ class AntrianApotekController extends Controller
      */
     public function show(string $id)
     {
+        $fields = ['*'];
+        try {
+            $antrianApotek = $this->antrianApotekService->getById($id, $fields);
+
+            return response()->json(new AntrianApotekResource($antrianApotek));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'antrian not found',
+            ], 404);
+        }
     }
 
     /**
