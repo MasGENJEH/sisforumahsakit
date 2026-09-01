@@ -73,5 +73,16 @@ class PegawaiController extends Controller
      */
     public function destroy(string $id)
     {
+        try {
+            $this->pegawaiService->delete($id);
+
+            return response()->json([
+                'message' => 'pegawai deleted success',
+            ], 201);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'pegawai not found',
+            ], 404);
+        }
     }
 }

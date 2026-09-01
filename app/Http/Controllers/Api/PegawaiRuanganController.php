@@ -7,7 +7,6 @@ use App\Http\Requests\PegawaiRuanganRequest;
 use App\Http\Resources\PegawaiRuanganResource;
 use App\Services\PegawaiRuanganService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Http\Request;
 
 class PegawaiRuanganController extends Controller
 {
@@ -60,8 +59,17 @@ class PegawaiRuanganController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(PegawaiRuanganRequest $request, string $id)
     {
+        try {
+            $pegawaiRuangan = $this->pegawaiRuanganService->update($id, $request->validated());
+
+            return response()->json(new PegawaiRuanganResource($pegawaiRuangan));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'pegawai not found',
+            ], 404);
+        }
     }
 
     /**
@@ -69,5 +77,16 @@ class PegawaiRuanganController extends Controller
      */
     public function destroy(string $id)
     {
+        try {
+            $this->pegawaiRuanganService->delete($id);
+
+            return response()->json([
+                'message' => 'pegawai deleted success',
+            ], 201);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'pegawai not found',
+            ], 404);
+        }
     }
 }
