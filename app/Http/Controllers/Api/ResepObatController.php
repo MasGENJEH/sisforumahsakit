@@ -36,7 +36,7 @@ class ResepObatController extends Controller
     {
         $resepObat = $this->resepObatService->create($request->validated());
 
-        return response()->json(new ResepObatResource($resepObat));
+        return response()->json(new ResepObatResource($resepObat), 201);
     }
 
     /**

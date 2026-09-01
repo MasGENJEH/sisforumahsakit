@@ -8,12 +8,12 @@ class ResepObatRepository
 {
     public function getAll(array $fields, int $perPage)
     {
-        return ResepObat::select($fields)->with('antrianDokter')->latest()->orderBy('id')->cursorPaginate($perPage);
+        return ResepObat::select($fields)->with(['antrianDokter', 'resepDetails.obat'])->latest()->orderBy('id')->cursorPaginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])
     {
-        return ResepObat::select($fields)->with('antrianDokter')->findOrFail($id);
+        return ResepObat::select($fields)->with(['antrianDokter', 'resepDetails.obat'])->findOrFail($id);
     }
 
     public function create(array $data)
