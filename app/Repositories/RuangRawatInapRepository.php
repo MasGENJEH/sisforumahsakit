@@ -21,12 +21,6 @@ class RuangRawatInapRepository
         return RuangRawatInap::create($data);
     }
 
-    public function createMany(array $data)
-    {
-        RuangRawatInap::insert($data);
-        return $data;
-    }
-
     public function update(int $id, array $data)
     {
         $ruangRawatInap = RuangRawatInap::findOrFail($id);

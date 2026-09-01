@@ -21,13 +21,6 @@ class RuangTindakanRepository
         return RuangTindakan::create($data);
     }
 
-    public function createMany(array $data)
-    {
-        RuangTindakan::insert($data);
-
-        return $data;
-    }
-
     public function update(int $id, array $data)
     {
         $ruangRawatInap = RuangTindakan::findOrFail($id);

@@ -26,7 +26,7 @@ class PegawaiRuanganRequest extends FormRequest
             'pegawai_id' => ['required', 'exists:pegawai,id'],
             'ruang_rawat_inap_id' => ['required', 'exists:ruang_rawat_inap,id'],
             'shift' => ['required', 'in:Pagi,Siang,Malam'],
-            'tanggal_tugas' => ['required', 'date_format:d-m-Y'],
+            'tanggal_tugas' => ['required'],
         ];
     }
 
