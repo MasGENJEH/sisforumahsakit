@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('spesialisasi', function (Blueprint $table) {
             $table->id();
+            $table->string('kode_spesialisasi', 20)->unique();
             $table->string('nama_spesialisasi'); // misal: 'Penyakit Dalam', 'Anak', 'Gigi'
             $table->string('gelar')->nullable(); // misal: 'Sp.PD', 'Sp.A', 'Sp.KG'
             $table->timestamps();

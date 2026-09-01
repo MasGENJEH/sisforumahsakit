@@ -12,7 +12,11 @@ class Spesialisasi extends Model
 
     protected $table = 'spesialisasi';
 
-    protected $fillable = ['nama_spesialisasi', 'gelar'];
+    protected $fillable = [
+        'kode_spesialisasi',
+        'nama_spesialisasi',
+        'gelar',
+    ];
 
     public function dokters(): HasMany
     {

@@ -26,9 +26,9 @@ class SpesialisasiService
 
     public function create(array $data)
     {
-        $kodeSpesialisasi = SpesialisasiHelper::generateUniqueKodeObtId();
-
-        $data['kode_spesialisasi'] = $kodeSpesialisasi;
+        if (empty($data['kode_spesialisasi'])) {
+            $data['kode_spesialisasi'] = SpesialisasiHelper::generateUniqueKodeSpesialisasi();
+        }
 
         return $this->spesialisasiRepository->create($data);
     }

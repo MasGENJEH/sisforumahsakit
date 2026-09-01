@@ -34,11 +34,9 @@ class SpesialisasiController extends Controller
      */
     public function store(SpesialisasiRequest $request)
     {
-        $fields = ['*'];
+        $spesialisasi = $this->spesialisasiService->create($request->validated());
 
-        $spesialisasi = $this->spesialisasiService->create($fields, $request->validated());
-
-        return response()->json(new SpesialisasiResource($spesialisasi));
+        return response()->json(new SpesialisasiResource($spesialisasi), 201);
     }
 
     /**
@@ -53,7 +51,7 @@ class SpesialisasiController extends Controller
             return response()->json(new SpesialisasiResource($spesialisasi));
         } catch (ModelNotFoundException $e) {
             return response()->json([
-                'message' => 'spesiaalisasi not found',
+                'message' => 'spesialisasi not found',
             ], 404);
         }
     }
@@ -69,7 +67,7 @@ class SpesialisasiController extends Controller
             return response()->json(new SpesialisasiResource($spesialisasi));
         } catch (ModelNotFoundException $e) {
             return response()->json([
-                'message' => 'spesiaalisasi not found',
+                'message' => 'spesialisasi not found',
             ], 404);
         }
     }
