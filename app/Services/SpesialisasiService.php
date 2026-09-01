@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\SpesialisasiHelper;
 use App\Repositories\SpesialisasiRepository;
 
 class SpesialisasiService
@@ -25,6 +26,10 @@ class SpesialisasiService
 
     public function create(array $data)
     {
+        $kodeSpesialisasi = SpesialisasiHelper::generateUniqueKodeObtId();
+
+        $data['kode_spesialisasi'] = $kodeSpesialisasi;
+
         return $this->spesialisasiRepository->create($data);
     }
 
