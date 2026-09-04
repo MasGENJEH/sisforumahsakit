@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class AntrianApotekRequest extends FormRequest
 {
@@ -24,7 +25,12 @@ class AntrianApotekRequest extends FormRequest
         return [
             'resep_id' => ['required', 'exists:resep_obat,id'],
             'pasien_id' => ['required', 'exists:pasien,id'],
-            'pegawai_id' => ['nullable', 'exists:pegawai,id'],
+            'pegawai_id' => [
+                'nullable',
+                Rule::exists('pegawai', 'id')->where(function ($query) {
+                    $query->where('jabatan', 'Apoteker')->whereNull('deleted_at');
+                }),
+            ],
             'status' => ['required', 'in:Menunggu Racik,Diproses,Siap Diambil,Selesai'],
             'waktu_mulai' => ['nullable', 'date_format:Y-m-d H:i:s'],
             'waktu_selesai' => ['nullable', 'date_format:Y-m-d H:i:s', 'after_or_equal:waktu_mulai'],
@@ -51,6 +57,7 @@ class AntrianApotekRequest extends FormRequest
             'in' => 'Pilihan :attribute tidak valid.',
             'date_format' => 'Format :attribute harus DD-MM-YYYY HH:mm:ss.',
             'after_or_equal' => ':attribute tidak boleh mendahului Waktu Mulai.',
+            'pegawai_id.exists' => 'Pegawai yang didaftarkan harus memiliki jabatan Apoteker.',
         ];
     }
 }

@@ -26,7 +26,7 @@ class AntrianApotekService
 
     public function create(array $data)
     {
-        $antrianApotek = AntrianHelper::generateUniqueAntrianDokId();
+        $antrianApotek = AntrianHelper::generateUniqueAntrianAptId();
 
         $data['no_antrian_apotek'] = $antrianApotek;
 

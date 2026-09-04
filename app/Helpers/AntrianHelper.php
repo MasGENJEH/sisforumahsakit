@@ -48,7 +48,7 @@ class AntrianHelper
             $nextNumber = 1;
         } else {
             // Ambil angka dari nomor antrian terakhir hari ini
-            $lastNumber = (int) str_replace($prefix, '', $lastAntrian->no_antrian);
+            $lastNumber = (int) str_replace($prefix, '', $lastAntrian->no_antrian_apotek);
 
             // Tambahkan 1 untuk nomor antrian selanjutnya
             $nextNumber = $lastNumber + 1;
