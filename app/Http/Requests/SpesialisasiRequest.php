@@ -50,7 +50,7 @@ class SpesialisasiRequest extends FormRequest
 
         return [
             'kode_spesialisasi' => [
-                'nullable',
+                'required',
                 'string',
                 'max:20',
                 Rule::unique('spesialisasi', 'kode_spesialisasi')->ignore($spesialisasiId),

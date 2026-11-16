@@ -15,9 +15,4 @@ class SpesialisasiHelper
 
         return $randomString;
     }
-
-    public static function generateUniqueKodeObtId(): string
-    {
-        return self::generateUniqueKodeSpesialisasi();
-    }
 }

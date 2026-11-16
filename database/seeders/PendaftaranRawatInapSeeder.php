@@ -17,7 +17,7 @@ class PendaftaranRawatInapSeeder extends Seeder
 
         for ($i = 2; $i <= 20; $i++) {
             $tglMasuk = $faker->dateTimeBetween('-1 month', 'now');
-            $status = $faker->randomElement(['Dirawat', 'Selesai']);
+            $status = $faker->randomElement(['Dirawat', 'Selesai', 'Pulang', 'Rujuk']);
             $tglKeluar = $status === 'Dirawat' ? null : $faker->dateTimeBetween($tglMasuk, 'now')->format('Y-m-d H:i:s');
             $data[] = [
                 'pasien_id' => $faker->numberBetween(1, 100),
