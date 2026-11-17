@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
-class Pegawai extends Model
+class Pegawai extends Authenticatable
 {
-    use SoftDeletes;
+    use HasFactory, Notifiable, SoftDeletes;
 
     protected $table = 'pegawai';
 
@@ -22,6 +24,7 @@ class Pegawai extends Model
 
     protected $hidden = [
         'password',
+        'remember_token',
     ];
 
     /**
@@ -34,6 +37,36 @@ class Pegawai extends Model
         return [
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Check if the pegawai has a specific role (based on jabatan).
+     */
+    public function hasRole(string $role): bool
+    {
+        return strtolower($this->jabatan) === strtolower($role);
+    }
+
+    /**
+     * Check if the pegawai has any of the given roles.
+     */
+    public function hasAnyRole(array $roles): bool
+    {
+        foreach ($roles as $role) {
+            if ($this->hasRole($role)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Check if the pegawai is an admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->hasRole('Admin');
     }
 
     public function antrianApotek()

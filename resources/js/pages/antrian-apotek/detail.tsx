@@ -333,6 +333,12 @@ export default function AntrianApotekDetail({ id }: Props) {
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Apoteker Penanggung Jawab
                 </label>
+                <input
+                  type="hidden"
+                  name="pegawai_id"
+                  value={antrian?.pegawai?.id || ''}
+                  className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-slate-50 dark:bg-muted/50"
+                />
                 <div className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-slate-50 dark:bg-muted/50">
                   {antrian?.pegawai?.nama || 'Belum ditetapkan (akan diisi otomatis dari user login)'}
                   {antrian?.pegawai?.jabatan && (
