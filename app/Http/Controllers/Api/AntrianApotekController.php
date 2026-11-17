@@ -7,6 +7,7 @@ use App\Http\Requests\AntrianApotekRequest;
 use App\Http\Resources\AntrianApotekResource;
 use App\Services\AntrianApotekService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class AntrianApotekController extends Controller
 {
@@ -20,11 +21,12 @@ class AntrianApotekController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $fields = ['*'];
 
-        $antrianApotek = $this->antrianApotekService->getAll($fields, 10);
+        $perPage = (int) $request->get('per_page', 10);
+        $antrianApotek = $this->antrianApotekService->getAll($fields, $perPage, $request->all());
 
         return AntrianApotekResource::collection($antrianApotek);
     }

@@ -25,7 +25,7 @@ class AntrianDokterRequest extends FormRequest
             $mergeData['diagnosa'] = strtoupper($this->diagnosa);
         }
 
-        if (!empty($mergeData)) {
+        if (! empty($mergeData)) {
             $this->merge($mergeData);
         }
     }
@@ -37,13 +37,23 @@ class AntrianDokterRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'pasien_id' => ['required', 'exists:pasien,id'],
             'dokter_id' => ['required', 'exists:dokter,id'],
             'tanggal_kunjungan' => ['required'],
             'keluhan' => ['required', 'string'],
             'diagnosa' => ['nullable', 'string'],
+            'status' => ['nullable', 'in:Menunggu,Dipanggil,Selesai,Batal'],
         ];
+
+        if ($this->isMethod('put') || $this->isMethod('patch')) {
+            $rules['pasien_id'] = ['sometimes', 'required', 'exists:pasien,id'];
+            $rules['dokter_id'] = ['sometimes', 'required', 'exists:dokter,id'];
+            $rules['tanggal_kunjungan'] = ['sometimes', 'required'];
+            $rules['keluhan'] = ['sometimes', 'required', 'string'];
+        }
+
+        return $rules;
     }
 
     public function attributes(): array
@@ -54,6 +64,7 @@ class AntrianDokterRequest extends FormRequest
             'tanggal_kunjungan' => 'Tanggal Kunjungan',
             'keluhan' => 'Keluhan Pasien',
             'diagnosa' => 'Diagnosa Medis',
+            'status' => 'Status Antrian',
         ];
     }
 

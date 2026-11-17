@@ -9,7 +9,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     return (
         <Badge
             className={cn(
-                'border-transparent font-medium',
+                'border font-medium shadow-none',
                 getStatusColor(status),
             )}
         >

@@ -118,9 +118,9 @@ export default function PasienEdit({ id, pasien: initialPasien }: Props) {
         <Head title="Edit Pasien" />
         <div className="p-6 max-w-2xl">
           <div className="h-8 w-48 bg-slate-200 rounded animate-pulse mb-6" />
-          <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+          <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-4">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-10 bg-slate-100 rounded animate-pulse" />
+              <div key={i} className="h-10 bg-slate-100 dark:bg-muted/70 rounded animate-pulse" />
             ))}
           </div>
         </div>
@@ -139,16 +139,16 @@ export default function PasienEdit({ id, pasien: initialPasien }: Props) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Edit Pasien</h1>
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Edit Pasien</h1>
             <p className="text-sm text-slate-500 mt-0.5">{form.nama}</p>
           </div>
         </div>
 
         {errors.general && (
-          <div className="bg-red-50 text-red-700 text-sm rounded-md p-3 mb-4">{errors.general}</div>
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
               No. Rekam Medis <span className="text-red-500">*</span>
@@ -196,7 +196,7 @@ export default function PasienEdit({ id, pasien: initialPasien }: Props) {
                     onChange={() => setForm(f => ({ ...f, jenis_kelamin: jk }))}
                     className="accent-primary"
                   />
-                  <span className="text-sm text-slate-700">{jk === 'L' ? 'Laki-laki' : 'Perempuan'}</span>
+                  <span className="text-sm text-slate-700 dark:text-foreground">{jk === 'L' ? 'Laki-laki' : 'Perempuan'}</span>
                 </label>
               ))}
             </div>
@@ -210,7 +210,7 @@ export default function PasienEdit({ id, pasien: initialPasien }: Props) {
               onChange={set('alamat')}
               placeholder="Alamat lengkap pasien"
               rows={3}
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:placeholder:text-muted-foreground dark:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
             />
             {errors.alamat && <p className="text-sm text-red-600 mt-1">{errors.alamat}</p>}
           </div>

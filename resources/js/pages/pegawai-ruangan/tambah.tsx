@@ -109,16 +109,16 @@ export default function PegawaiRuanganTambah() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Plot Jadwal Shift Baru</h1>
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Plot Jadwal Shift Baru</h1>
             <p className="text-sm text-slate-500 mt-0.5">Tugaskan perawat pada ruangan dan shift kerja</p>
           </div>
         </div>
 
         {errors.general && (
-          <div className="bg-red-50 text-red-700 text-sm rounded-md p-3 mb-4">{errors.general}</div>
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
           {/* Pegawai / Perawat */}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
@@ -127,7 +127,7 @@ export default function PegawaiRuanganTambah() {
             <select
               value={form.pegawai_id}
               onChange={setField('pegawai_id')}
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="">Pilih Perawat...</option>
@@ -148,7 +148,7 @@ export default function PegawaiRuanganTambah() {
             <select
               value={form.ruang_rawat_inap_id}
               onChange={setField('ruang_rawat_inap_id')}
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="">Pilih Ruang Kamar...</option>
@@ -169,7 +169,7 @@ export default function PegawaiRuanganTambah() {
             <select
               value={form.shift}
               onChange={setField('shift')}
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="Pagi">Pagi (07:00 - 14:00)</option>

@@ -129,16 +129,16 @@ export default function PasienTindakanTambah() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Catat Tindakan Medis</h1>
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Catat Tindakan Medis</h1>
             <p className="text-sm text-slate-500 mt-0.5">Dokumentasi prosedur atau pembedahan pasien</p>
           </div>
         </div>
 
         {errors.general && (
-          <div className="bg-red-50 text-red-700 text-sm rounded-md p-3 mb-4">{errors.general}</div>
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
           {/* Antrian Pasien */}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
@@ -147,7 +147,7 @@ export default function PasienTindakanTambah() {
             <select
               value={form.antrian_dokter_id}
               onChange={(e) => handleAntrianChange(e.target.value)}
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="">Pilih Antrian Pasien...</option>
@@ -168,7 +168,7 @@ export default function PasienTindakanTambah() {
             <select
               value={form.ruang_tindakan_id}
               onChange={(e) => setForm(f => ({ ...f, ruang_tindakan_id: e.target.value }))}
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="">Pilih Ruang Tindakan...</option>
@@ -189,7 +189,7 @@ export default function PasienTindakanTambah() {
             <select
               value={form.dokter_id}
               onChange={(e) => setForm(f => ({ ...f, dokter_id: e.target.value }))}
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="">Pilih Dokter...</option>
@@ -226,7 +226,7 @@ export default function PasienTindakanTambah() {
               onChange={(e) => setForm(f => ({ ...f, catatan_tindakan: e.target.value }))}
               rows={4}
               placeholder="Deskripsikan tindakan yang dilakukan, kondisi pasien, anestesi, atau hasil tindakan..."
-              className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
+              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:placeholder:text-muted-foreground dark:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
               required
             />
             {errors.catatan_tindakan && <p className="text-sm text-red-600 mt-1">{errors.catatan_tindakan}</p>}

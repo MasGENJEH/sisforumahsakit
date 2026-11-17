@@ -90,7 +90,7 @@ export default function ResepObatDetail({ id }: Props) {
       <AppLayout breadcrumbs={breadcrumbs}>
         <Head title="Resep Tidak Ditemukan" />
         <div className="p-6 text-center py-16">
-          <p className="text-slate-600 mb-4">{error ?? 'Data resep tidak ditemukan'}</p>
+          <p className="text-slate-600 dark:text-muted-foreground mb-4">{error ?? 'Data resep tidak ditemukan'}</p>
           <Link href="/resep-obat">
             <Button variant="outline">Kembali ke Daftar Resep</Button>
           </Link>
@@ -110,7 +110,7 @@ export default function ResepObatDetail({ id }: Props) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">
               Lembar Resep Dokter: RSP-{String(resep.id).padStart(4, '0')}
             </h1>
             <p className="text-sm text-slate-500 mt-0.5">
@@ -119,18 +119,18 @@ export default function ResepObatDetail({ id }: Props) {
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden space-y-6 p-6">
+        <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs overflow-hidden space-y-6 p-6">
           {/* Metadata Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6 border-b border-slate-100 text-sm">
             <div>
               <span className="text-xs text-slate-500 block">Nama Pasien:</span>
-              <p className="font-semibold text-slate-900">{resep.antrian_dokter?.pasien?.nama ?? '-'}</p>
+              <p className="font-semibold text-slate-900 dark:text-foreground">{resep.antrian_dokter?.pasien?.nama ?? '-'}</p>
               <p className="text-xs text-slate-500 font-mono">No. RM: {resep.antrian_dokter?.pasien?.no_rm ?? '-'}</p>
             </div>
             <div>
               <span className="text-xs text-slate-500 block">Dokter Penulis:</span>
-              <p className="font-semibold text-slate-900">{resep.antrian_dokter?.dokter?.nama ?? '-'}</p>
-              <p className="text-xs text-slate-500">SIP: {resep.antrian_dokter?.dokter?.sip ?? '-'}</p>
+              <p className="font-semibold text-slate-900 dark:text-foreground">{resep.antrian_dokter?.dokter?.nama ?? '-'}</p>
+              <p className="text-xs text-slate-500 dark:text-muted-foreground">SIP: {resep.antrian_dokter?.dokter?.sip ?? '-'}</p>
             </div>
           </div>
 
@@ -140,7 +140,7 @@ export default function ResepObatDetail({ id }: Props) {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
                 Catatan Dokter:
               </span>
-              <div className="bg-slate-50 p-3 rounded-md border border-slate-200 text-sm text-slate-800">
+              <div className="bg-slate-50 p-3 rounded-md border border-slate-200 text-sm text-slate-800 dark:text-foreground">
                 {resep.catatan_dokter}
               </div>
             </div>
@@ -151,9 +151,9 @@ export default function ResepObatDetail({ id }: Props) {
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-3">
               Daftar Terapi Obat:
             </span>
-            <div className="border border-slate-200 rounded-md overflow-hidden">
+            <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-md overflow-hidden">
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-600">
+                <thead className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border text-xs font-medium text-slate-600 dark:text-muted-foreground">
                   <tr>
                     <th className="px-4 py-3 text-left">Kode</th>
                     <th className="px-4 py-3 text-left">Nama Obat</th>
@@ -164,20 +164,20 @@ export default function ResepObatDetail({ id }: Props) {
                 <tbody className="divide-y divide-slate-100">
                   {details.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="px-4 py-8 text-center text-slate-400">
+                      <td colSpan={4} className="px-4 py-8 text-center text-slate-400 dark:text-muted-foreground">
                         Tidak ada item obat tercatat pada resep ini.
                       </td>
                     </tr>
                   ) : (
                     details.map((d) => (
-                      <tr key={d.id} className="hover:bg-slate-50">
-                        <td className="px-4 py-3 font-mono text-xs text-slate-600">
+                      <tr key={d.id} className="hover:bg-slate-50 dark:hover:bg-accent/40">
+                        <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-muted-foreground">
                           {d.obat?.kode_obat ?? '-'}
                         </td>
-                        <td className="px-4 py-3 font-medium text-slate-900">
+                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-foreground">
                           {d.obat?.nama_obat ?? `Obat #${d.obat_id}`}
                         </td>
-                        <td className="px-4 py-3 text-center font-bold text-slate-800">
+                        <td className="px-4 py-3 text-center font-bold text-slate-800 dark:text-foreground">
                           {d.jumlah}
                         </td>
                         <td className="px-4 py-3 text-slate-700 text-xs">

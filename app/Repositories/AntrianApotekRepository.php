@@ -6,9 +6,25 @@ use App\Models\AntrianApotek;
 
 class AntrianApotekRepository
 {
-    public function getAll(array $fields, int $perPage)
+    public function getAll(array $fields, int $perPage, array $filters = [])
     {
-        return AntrianApotek::with('resepObat', 'pasien', 'pegawai')->select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
+        $query = AntrianApotek::with('resepObat', 'pasien', 'pegawai')->select($fields);
+
+        if (!empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+
+        if (!empty($filters['search'])) {
+            $search = $filters['search'];
+            $query->where(function ($q) use ($search) {
+                $q->whereHas('pasien', function ($qp) use ($search) {
+                    $qp->where('nama', 'like', "%{$search}%")
+                       ->orWhere('no_rm', 'like', "%{$search}%");
+                });
+            });
+        }
+
+        return $query->latest('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields)

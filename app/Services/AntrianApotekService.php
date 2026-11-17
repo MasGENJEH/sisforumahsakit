@@ -14,9 +14,9 @@ class AntrianApotekService
         $this->antrianApotekRepository = $antrianApotekRepository;
     }
 
-    public function getAll(array $fields, int $perPage = 5)
+    public function getAll(array $fields, int $perPage = 10, array $filters = [])
     {
-        return $this->antrianApotekRepository->getAll($fields, $perPage);
+        return $this->antrianApotekRepository->getAll($fields, $perPage, $filters);
     }
 
     public function getById(int $id, array $fields)

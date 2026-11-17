@@ -69,7 +69,7 @@ export default function RuangTindakanIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Ruang Tindakan Medis</h1>
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Ruang Tindakan Medis</h1>
             <p className="text-sm text-slate-500 mt-1">
               Ketersediaan ruang operasi kecil, gawat darurat, dan prosedur medis
             </p>
@@ -83,7 +83,7 @@ export default function RuangTindakanIndex() {
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-700 text-sm rounded-md p-3 mb-6 flex items-center justify-between">
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-6 flex items-center justify-between">
             <span>{error}</span>
             <button type="button" className="text-red-500 underline text-xs" onClick={fetchData}>Coba lagi</button>
           </div>
@@ -99,8 +99,8 @@ export default function RuangTindakanIndex() {
         ) : data.length === 0 ? (
           <div className="p-12 text-center bg-white border border-slate-200 rounded-lg">
             <Activity className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <p className="text-slate-600 text-sm font-medium mb-1">Belum ada ruang tindakan terdaftar</p>
-            <p className="text-slate-400 text-xs mb-4">Tambahkan ruangan baru untuk memulai pencatatan tindakan medis</p>
+            <p className="text-slate-600 dark:text-muted-foreground text-sm font-medium mb-1">Belum ada ruang tindakan terdaftar</p>
+            <p className="text-slate-400 dark:text-muted-foreground text-xs mb-4">Tambahkan ruangan baru untuk memulai pencatatan tindakan medis</p>
             <Link href="/ruang-tindakan/tambah">
               <Button size="sm">Tambah Ruang Pertama</Button>
             </Link>
@@ -110,7 +110,7 @@ export default function RuangTindakanIndex() {
             {data.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border border-slate-200 rounded-lg p-5 hover:border-slate-300 transition-colors flex flex-col justify-between"
+                className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-5 hover:border-slate-300 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -118,14 +118,14 @@ export default function RuangTindakanIndex() {
                       <span className="text-xs font-mono text-slate-500 font-semibold block">
                         {item.kode_ruang}
                       </span>
-                      <h3 className="font-semibold text-slate-900 text-base">
+                      <h3 className="font-semibold text-slate-900 dark:text-foreground text-base">
                         {item.nama_ruangan}
                       </h3>
                     </div>
                     <StatusBadge status={item.status} />
                   </div>
-                  <p className="text-xs text-slate-600 mt-2">
-                    <span className="text-slate-400">Prosedur:</span> {item.jenis_tindakan}
+                  <p className="text-xs text-slate-600 dark:text-muted-foreground mt-2">
+                    <span className="text-slate-400 dark:text-muted-foreground">Prosedur:</span> {item.jenis_tindakan}
                   </p>
                 </div>
 

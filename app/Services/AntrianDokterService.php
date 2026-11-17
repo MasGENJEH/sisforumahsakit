@@ -14,9 +14,9 @@ class AntrianDokterService
         $this->antrianDokterRepository = $antrianDokterRepository;
     }
 
-    public function getAll(array $fields, int $perPage = 5)
+    public function getAll(array $fields, int $perPage = 10, array $filters = [])
     {
-        return $this->antrianDokterRepository->getAll($fields, $perPage);
+        return $this->antrianDokterRepository->getAll($fields, $perPage, $filters);
     }
 
     public function getById(int $id, array $fields)

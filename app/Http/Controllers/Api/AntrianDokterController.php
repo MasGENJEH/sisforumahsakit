@@ -7,6 +7,7 @@ use App\Http\Requests\AntrianDokterRequest;
 use App\Http\Resources\AntrianDokterResource;
 use App\Services\AntrianDokterService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class AntrianDokterController extends Controller
 {
@@ -20,11 +21,12 @@ class AntrianDokterController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $fields = ['*'];
 
-        $antrianDokters = $this->antrianDokterService->getAll($fields, 10);
+        $perPage = (int) $request->get('per_page', 10);
+        $antrianDokters = $this->antrianDokterService->getAll($fields, $perPage, $request->all());
 
         return AntrianDokterResource::collection($antrianDokters);
     }

@@ -91,7 +91,7 @@ export default function AntrianApotekIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Antrian Farmasi & Apotek</h1>
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Antrian Farmasi & Apotek</h1>
             <p className="text-sm text-slate-500 mt-1">
               Pantau antrian penyiapan, peracikan, dan penyerahan obat ke pasien
             </p>
@@ -102,7 +102,7 @@ export default function AntrianApotekIndex() {
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <form onSubmit={handleSearch} className="flex gap-2">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-muted-foreground" />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -138,23 +138,23 @@ export default function AntrianApotekIndex() {
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-700 text-sm rounded-md p-3 mb-4 flex items-center justify-between">
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4 flex items-center justify-between">
             <span>{error}</span>
             <button type="button" className="text-red-500 underline text-xs" onClick={fetchData}>Coba lagi</button>
           </div>
         )}
 
-        <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
+        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="text-left px-4 py-3 font-medium text-slate-600">No. Antrian</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Pasien</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Status</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Mulai Racik</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Selesai</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Apoteker</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600">Aksi</th>
+              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. Antrian</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Pasien</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Status</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Mulai Racik</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Selesai</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Apoteker</th>
+                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -172,22 +172,22 @@ export default function AntrianApotekIndex() {
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
+                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
                     Belum ada antrian apotek yang aktif saat ini.
                   </td>
                 </tr>
               ) : (
                 data.map((item) => (
-                  <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td className="px-4 py-3 font-mono font-bold text-sm text-slate-900">
+                  <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                    <td className="px-4 py-3 font-mono font-bold text-sm text-slate-900 dark:text-foreground">
                       {item.no_antrian_apotek}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900">
+                      <div className="font-medium text-slate-900 dark:text-foreground">
                         {item.pasien?.nama ?? `Pasien #${item.pasien_id}`}
                       </div>
                       {item.pasien?.no_rm && (
-                        <div className="text-xs font-mono text-slate-500">
+                        <div className="text-xs font-mono text-slate-500 dark:text-muted-foreground">
                           {item.pasien.no_rm}
                         </div>
                       )}
@@ -195,10 +195,10 @@ export default function AntrianApotekIndex() {
                     <td className="px-4 py-3">
                       <StatusBadge status={item.status} />
                     </td>
-                    <td className="px-4 py-3 text-slate-600 text-xs">
+                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs">
                       {item.waktu_mulai ? formatDateTime(item.waktu_mulai) : '-'}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 text-xs">
+                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs">
                       {item.waktu_selesai ? formatDateTime(item.waktu_selesai) : '-'}
                     </td>
                     <td className="px-4 py-3 text-slate-700 text-xs">

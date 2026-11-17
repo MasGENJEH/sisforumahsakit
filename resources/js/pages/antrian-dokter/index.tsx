@@ -121,7 +121,7 @@ export default function AntrianDokterIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Antrian Pelayanan Dokter</h1>
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Antrian Pelayanan Dokter</h1>
             <p className="text-sm text-slate-500 mt-1">Daftar antrian pemeriksaan pasien poliklinik rawat jalan</p>
           </div>
           <Link href="/antrian-dokter/tambah">
@@ -136,7 +136,7 @@ export default function AntrianDokterIndex() {
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <form onSubmit={handleSearch} className="flex gap-2">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-muted-foreground" />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -147,20 +147,30 @@ export default function AntrianDokterIndex() {
             <Button type="submit" variant="outline">Cari</Button>
           </form>
 
-          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-2.5 py-1">
-            <span className="text-xs text-slate-500">Tanggal:</span>
+          <div className="flex items-center gap-1.5 bg-white dark:bg-card border border-slate-200 dark:border-border rounded-md px-2.5 py-1">
+            <span className="text-xs text-slate-500 dark:text-muted-foreground">Tanggal:</span>
             <input
               type="date"
               value={tanggalFilter}
               onChange={(e) => { setTanggalFilter(e.target.value); setPage(1); }}
-              className="text-sm text-slate-800 bg-transparent focus:outline-none"
+              className="text-sm text-slate-800 dark:text-foreground bg-transparent focus:outline-none"
             />
+            {tanggalFilter && (
+              <button
+                type="button"
+                onClick={() => { setTanggalFilter(''); setPage(1); }}
+                className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-foreground ml-1 px-1"
+                title="Hapus filter tanggal"
+              >
+                ✕
+              </button>
+            )}
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="border border-slate-200 dark:border-border rounded-md px-3 py-2 text-sm text-slate-800 dark:text-foreground bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-primary/30"
           >
             <option value="">Semua Status</option>
             <option value="Menunggu">Menunggu</option>
@@ -169,36 +179,48 @@ export default function AntrianDokterIndex() {
             <option value="Batal">Batal</option>
           </select>
 
-          {(statusFilter || search || tanggalFilter !== today) && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => { setTanggalFilter(today); setStatusFilter(''); setSearch(''); setSearchInput(''); setPage(1); }}
-            >
-              Reset Hari Ini
-            </Button>
+          {(statusFilter || search || tanggalFilter) && (
+            <div className="flex items-center gap-1">
+              {tanggalFilter && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => { setTanggalFilter(''); setPage(1); }}
+                >
+                  Semua Tanggal
+                </Button>
+              )}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => { setTanggalFilter(today); setStatusFilter(''); setSearch(''); setSearchInput(''); setPage(1); }}
+              >
+                Reset Hari Ini
+              </Button>
+            </div>
           )}
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-700 text-sm rounded-md p-3 mb-4 flex items-center justify-between">
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4 flex items-center justify-between">
             <span>{error}</span>
             <button type="button" className="text-red-500 underline text-xs" onClick={fetchData}>Coba lagi</button>
           </div>
         )}
 
-        <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
+        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="text-left px-4 py-3 font-medium text-slate-600">No. Antrian</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Nama Pasien</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Dokter</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Tanggal</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Keluhan</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600">Status</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600">Pemeriksaan</th>
+              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. Antrian</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Pasien</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Dokter</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tanggal</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Keluhan</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Status</th>
+                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Pemeriksaan</th>
               </tr>
             </thead>
             <tbody>
@@ -216,22 +238,22 @@ export default function AntrianDokterIndex() {
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
+                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
                     Belum ada antrian dokter pada kriteria ini.{' '}
                     <Link href="/antrian-dokter/tambah" className="text-primary underline">Buat antrian baru</Link>
                   </td>
                 </tr>
               ) : (
                 data.map((item) => (
-                  <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                    <td className="px-4 py-3 font-mono font-bold text-sm text-slate-900">{item.no_antrian}</td>
+                  <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                    <td className="px-4 py-3 font-mono font-bold text-sm text-slate-900 dark:text-foreground">{item.no_antrian}</td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900">{item.pasien?.nama ?? `Pasien #${item.pasien_id}`}</div>
+                      <div className="font-medium text-slate-900 dark:text-foreground">{item.pasien?.nama ?? `Pasien #${item.pasien_id}`}</div>
                       {item.pasien?.no_rm && <div className="text-xs text-slate-500 font-mono">{item.pasien.no_rm}</div>}
                     </td>
-                    <td className="px-4 py-3 text-slate-700">{item.dokter?.nama ?? `Dokter #${item.dokter_id}`}</td>
-                    <td className="px-4 py-3 text-slate-600 text-xs">{formatDate(item.tanggal_kunjungan)}</td>
-                    <td className="px-4 py-3 text-slate-600 text-xs max-w-xs truncate" title={item.keluhan}>
+                    <td className="px-4 py-3 text-slate-700 dark:text-foreground">{item.dokter?.nama ?? `Dokter #${item.dokter_id}`}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs">{formatDate(item.tanggal_kunjungan)}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs max-w-xs truncate" title={item.keluhan}>
                       {item.keluhan || '-'}
                     </td>
                     <td className="px-4 py-3">

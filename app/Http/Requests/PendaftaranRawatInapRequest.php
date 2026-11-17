@@ -22,13 +22,23 @@ class PendaftaranRawatInapRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'pasien_id' => ['required', 'exists:pasien,id'],
             'ruang_rawat_inap_id' => ['required', 'exists:ruang_rawat_inap,id'],
             'dokter_pj_id' => ['required', 'exists:dokter,id'],
             'tgl_masuk' => ['required', 'date_format:d-m-Y H:i:s'],
             'tgl_keluar' => ['nullable', 'date_format:d-m-Y H:i:s', 'after_or_equal:tgl_masuk'],
+            'status' => ['nullable', 'in:Dirawat,Selesai,Pulang,Rujuk'],
         ];
+
+        if ($this->isMethod('put') || $this->isMethod('patch')) {
+            $rules['pasien_id'] = ['sometimes', 'required', 'exists:pasien,id'];
+            $rules['ruang_rawat_inap_id'] = ['sometimes', 'required', 'exists:ruang_rawat_inap,id'];
+            $rules['dokter_pj_id'] = ['sometimes', 'required', 'exists:dokter,id'];
+            $rules['tgl_masuk'] = ['sometimes', 'required', 'date_format:d-m-Y H:i:s'];
+        }
+
+        return $rules;
     }
 
     public function attributes(): array
@@ -39,6 +49,7 @@ class PendaftaranRawatInapRequest extends FormRequest
             'dokter_pj_id' => 'Dokter Penanggung Jawab',
             'tgl_masuk' => 'Tanggal Masuk Rawat',
             'tgl_keluar' => 'Tanggal Keluar Rawat',
+            'status' => 'Status Rawat Inap',
         ];
     }
 

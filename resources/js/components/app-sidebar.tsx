@@ -155,7 +155,7 @@ export function AppSidebar() {
             <SidebarContent>
                 {navGroups.map((group) => (
                     <SidebarGroup key={group.title} className="px-2 py-1">
-                        <SidebarGroupLabel className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        <SidebarGroupLabel className="text-xs font-semibold text-slate-500 dark:text-muted-foreground uppercase tracking-wider">
                             {group.title}
                         </SidebarGroupLabel>
                         <SidebarMenu>
@@ -172,8 +172,8 @@ export function AppSidebar() {
                                             tooltip={item.title}
                                             className={
                                                 isActive
-                                                    ? 'bg-teal-50 text-teal-800 font-medium'
-                                                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                                                    ? 'bg-teal-50 text-teal-800 dark:bg-[#00818A]/25 dark:text-[#DBEDF3] dark:border-l-2 dark:border-[#00818A] font-medium'
+                                                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-muted-foreground dark:hover:text-[#DBEDF3] dark:hover:bg-sidebar-accent/60'
                                             }
                                         >
                                             <Link href={item.url} prefetch>

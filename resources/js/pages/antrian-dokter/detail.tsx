@@ -138,7 +138,7 @@ export default function AntrianDokterDetail({ id }: Props) {
     fetch('/api/obat')
       .then((r) => r.json())
       .then((res) => setObatList(res.data ?? []))
-      .catch(() => {});
+      .catch(() => { });
   }, [loadAntrian, loadResep]);
 
   const handleUpdateDiagnosa = async () => {
@@ -165,10 +165,16 @@ export default function AntrianDokterDetail({ id }: Props) {
       });
 
       if (res.ok) {
+        const json = await res.json();
+        const updated: AntrianDokter = json.data ?? json;
+        setAntrian((prev) => (prev ? { ...prev, ...updated, status: updated.status ?? (status as any) } : updated));
+        setStatus(updated.status ?? status);
+        setDiagnosa(updated.diagnosa ?? diagnosa);
         setNotification({ type: 'success', message: 'Hasil pemeriksaan dan status berhasil diperbarui.' });
         loadAntrian();
       } else {
-        setNotification({ type: 'error', message: 'Gagal memperbarui status pemeriksaan.' });
+        const err = await res.json().catch(() => ({}));
+        setNotification({ type: 'error', message: err.message ?? 'Gagal memperbarui status pemeriksaan.' });
       }
     } catch {
       setNotification({ type: 'error', message: 'Gagal terhubung ke server.' });
@@ -319,7 +325,7 @@ export default function AntrianDokterDetail({ id }: Props) {
       <AppLayout breadcrumbs={breadcrumbs}>
         <Head title="Antrian Tidak Ditemukan" />
         <div className="p-6 text-center py-16">
-          <p className="text-slate-600 mb-4">Data antrian tidak ditemukan atau telah dihapus.</p>
+          <p className="text-slate-600 dark:text-muted-foreground mb-4">Data antrian tidak ditemukan atau telah dihapus.</p>
           <Link href="/antrian-dokter">
             <Button variant="outline">Kembali ke Antrian</Button>
           </Link>
@@ -339,7 +345,7 @@ export default function AntrianDokterDetail({ id }: Props) {
             </Button>
           </Link>
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-semibold text-slate-900">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">
               Pemeriksaan Pasien ({antrian.no_antrian})
             </h1>
             <StatusBadge status={antrian.status} />
@@ -348,11 +354,10 @@ export default function AntrianDokterDetail({ id }: Props) {
 
         {notification && (
           <div
-            className={`p-3.5 rounded-md mb-6 flex items-start gap-2.5 text-sm ${
-              notification.type === 'success'
-                ? 'bg-teal-50 text-teal-800 border border-teal-200'
+            className={`p-3.5 rounded-md mb-6 flex items-start gap-2.5 text-sm ${notification.type === 'success'
+                ? 'bg-teal-50 text-teal-800 border border-teal-200 dark:bg-[#00818A]/20 dark:text-[#DBEDF3] dark:border-[#00818A]/50'
                 : 'bg-red-50 text-red-700 border border-red-200'
-            }`}
+              }`}
           >
             {notification.type === 'success' ? (
               <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-teal-600" />
@@ -366,30 +371,30 @@ export default function AntrianDokterDetail({ id }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           {/* Left Column: Info Pasien & Dokter */}
           <div className="md:col-span-4 space-y-4">
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
+            <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-5">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">
                 Informasi Pasien
               </h2>
               <div className="space-y-3 text-sm">
                 <div>
                   <span className="text-xs text-slate-500 block">Nama Pasien:</span>
-                  <span className="font-semibold text-slate-900">{antrian.pasien?.nama ?? '-'}</span>
+                  <span className="font-semibold text-slate-900 dark:text-foreground">{antrian.pasien?.nama ?? '-'}</span>
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 block">Nomor Rekam Medis:</span>
-                  <span className="font-mono font-medium text-slate-800">{antrian.pasien?.no_rm ?? '-'}</span>
+                  <span className="font-mono font-medium text-slate-800 dark:text-foreground">{antrian.pasien?.no_rm ?? '-'}</span>
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 block">Dokter Pemeriksa:</span>
-                  <span className="font-medium text-slate-800">{antrian.dokter?.nama ?? '-'}</span>
+                  <span className="font-medium text-slate-800 dark:text-foreground">{antrian.dokter?.nama ?? '-'}</span>
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 block">Tanggal Kunjungan:</span>
-                  <span className="text-slate-700">{formatDate(antrian.tanggal_kunjungan)}</span>
+                  <span className="text-slate-700 dark:text-foreground">{formatDate(antrian.tanggal_kunjungan)}</span>
                 </div>
                 <div className="pt-2 border-t border-slate-100">
                   <span className="text-xs text-slate-500 block mb-1">Keluhan Awal:</span>
-                  <p className="text-slate-700 bg-slate-50 p-2.5 rounded border border-slate-100 text-xs leading-relaxed">
+                  <p className="text-slate-700 bg-slate-50 dark:bg-secondary/40 p-2.5 rounded border border-slate-100 dark:border-border text-xs leading-relaxed">
                     {antrian.keluhan}
                   </p>
                 </div>
@@ -397,15 +402,16 @@ export default function AntrianDokterDetail({ id }: Props) {
             </div>
 
             {/* Status Control Card */}
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
+            <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-5">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-3">
                 Update Status Antrian
+                
               </h2>
               <div className="space-y-3">
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
                 >
                   <option value="Menunggu">Menunggu</option>
                   <option value="Dipanggil">Dipanggil</option>
@@ -426,8 +432,8 @@ export default function AntrianDokterDetail({ id }: Props) {
           {/* Right Column: Diagnosa & Resep Obat */}
           <div className="md:col-span-8 space-y-6">
             {/* Form Diagnosa */}
-            <div className="bg-white border border-slate-200 rounded-lg p-6">
-              <h2 className="text-base font-semibold text-slate-900 mb-1">
+            <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-foreground mb-1">
                 Catatan Diagnosa Dokter
               </h2>
               <p className="text-xs text-slate-500 mb-4">
@@ -438,18 +444,18 @@ export default function AntrianDokterDetail({ id }: Props) {
                 onChange={(e) => setDiagnosa(e.target.value)}
                 rows={4}
                 placeholder="Tuliskan diagnosa pasien, temuan klinis, atau rencana terapi..."
-                className="w-full border border-slate-200 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
+                className="w-full border border-slate-200 rounded-md px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 dark:placeholder:text-muted-foreground dark:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
               />
             </div>
 
             {/* Seksi Resep Obat */}
-            <div className="bg-white border border-slate-200 rounded-lg p-6">
+            <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-foreground">
                     Resep & Peresepan Obat (E-Prescription)
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-muted-foreground">
                     Susun obat terapi untuk diserahkan ke instalasi farmasi / apotek
                   </p>
                 </div>
@@ -474,8 +480,8 @@ export default function AntrianDokterDetail({ id }: Props) {
                     {sendingApotek
                       ? 'Mengirim...'
                       : apotekSuccess
-                      ? 'Terkirim ke Apotek'
-                      : 'Kirim ke Apotek'}
+                        ? 'Terkirim ke Apotek'
+                        : 'Kirim ke Apotek'}
                   </Button>
                 )}
               </div>
@@ -488,7 +494,7 @@ export default function AntrianDokterDetail({ id }: Props) {
                 <div className="space-y-5">
                   {/* Tambah Item Obat Form */}
                   <form onSubmit={handleAddItem} className="bg-slate-50 p-4 rounded-md border border-slate-200 space-y-3">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 block">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-muted-foreground block">
                       Tambah Obat ke Resep
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -496,7 +502,7 @@ export default function AntrianDokterDetail({ id }: Props) {
                         <select
                           value={selectedObatId}
                           onChange={(e) => setSelectedObatId(e.target.value)}
-                          className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm bg-white text-slate-900"
+                          className="w-full border border-slate-200 rounded px-3 py-1.5 text-sm bg-white text-slate-900 dark:text-foreground"
                           required
                         >
                           <option value="">Pilih Obat...</option>
@@ -542,9 +548,9 @@ export default function AntrianDokterDetail({ id }: Props) {
                   </form>
 
                   {/* Tabel Item Resep */}
-                  <div className="border border-slate-200 rounded-md overflow-hidden">
+                  <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-md overflow-hidden">
                     <table className="w-full text-sm">
-                      <thead className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-600">
+                      <thead className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border text-xs font-medium text-slate-600 dark:text-muted-foreground">
                         <tr>
                           <th className="px-4 py-2.5 text-left">Nama Obat</th>
                           <th className="px-4 py-2.5 text-center">Jumlah</th>
@@ -555,20 +561,20 @@ export default function AntrianDokterDetail({ id }: Props) {
                       <tbody className="divide-y divide-slate-100">
                         {resepDetails.length === 0 ? (
                           <tr>
-                            <td colSpan={4} className="px-4 py-6 text-center text-slate-400 text-xs">
+                            <td colSpan={4} className="px-4 py-6 text-center text-slate-400 dark:text-muted-foreground text-xs">
                               Belum ada obat yang dimasukkan ke resep ini.
                             </td>
                           </tr>
                         ) : (
                           resepDetails.map((item) => (
-                            <tr key={item.id} className="hover:bg-slate-50">
-                              <td className="px-4 py-2.5 font-medium text-slate-900">
+                            <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-accent/40">
+                              <td className="px-4 py-2.5 font-medium text-slate-900 dark:text-foreground">
                                 {item.obat?.nama_obat ?? `Obat #${item.obat_id}`}
                               </td>
                               <td className="px-4 py-2.5 text-center text-slate-800 font-semibold">
                                 {item.jumlah}
                               </td>
-                              <td className="px-4 py-2.5 text-slate-600 text-xs">
+                              <td className="px-4 py-2.5 text-slate-600 dark:text-muted-foreground text-xs">
                                 {item.aturan_pakai}
                               </td>
                               <td className="px-4 py-2.5 text-right">

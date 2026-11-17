@@ -101,7 +101,7 @@ export default function RawatInapDetailView({ id }: Props) {
             </Button>
           </Link>
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-semibold text-slate-900">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">
               Admisi Pasien #{id}
             </h1>
             <StatusBadge status={status} />
@@ -120,23 +120,23 @@ export default function RawatInapDetailView({ id }: Props) {
           </div>
         )}
 
-        <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-6">
+        <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-slate-100 text-sm">
             <div>
               <span className="text-xs text-slate-500 block">Pasien:</span>
-              <p className="font-semibold text-slate-900">{data?.pasien?.nama ?? `Pasien #${data?.pasien_id ?? id}`}</p>
+              <p className="font-semibold text-slate-900 dark:text-foreground">{data?.pasien?.nama ?? `Pasien #${data?.pasien_id ?? id}`}</p>
               {data?.pasien?.no_rm && <p className="text-xs text-slate-500 font-mono">No. RM: {data.pasien.no_rm}</p>}
             </div>
 
             <div>
               <span className="text-xs text-slate-500 block">Kamar Perawatan:</span>
-              <p className="font-semibold text-slate-900">{data?.ruang_rawat_inap?.nama_ruangan ?? '-'}</p>
-              <p className="text-xs text-slate-500">{data?.ruang_rawat_inap?.kelas ?? '-'}</p>
+              <p className="font-semibold text-slate-900 dark:text-foreground">{data?.ruang_rawat_inap?.nama_ruangan ?? '-'}</p>
+              <p className="text-xs text-slate-500 dark:text-muted-foreground">{data?.ruang_rawat_inap?.kelas ?? '-'}</p>
             </div>
 
             <div>
               <span className="text-xs text-slate-500 block">Dokter PJ (DPJP):</span>
-              <p className="font-semibold text-slate-900">{data?.dokter_pj?.nama ?? '-'}</p>
+              <p className="font-semibold text-slate-900 dark:text-foreground">{data?.dokter_pj?.nama ?? '-'}</p>
             </div>
 
             <div>
@@ -153,7 +153,7 @@ export default function RawatInapDetailView({ id }: Props) {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="flex-1 border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="flex-1 border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               >
                 <option value="Dirawat">Dirawat</option>
                 <option value="Selesai">Selesai</option>

@@ -111,7 +111,7 @@ export default function RuangRawatInapIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900">Kamar & Tempat Tidur Rawat Inap</h1>
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Kamar & Tempat Tidur Rawat Inap</h1>
             <p className="text-sm text-slate-500 mt-1">
               Monitoring okupansi tempat tidur (BOR) dan manajemen kamar rawat inap
             </p>
@@ -125,7 +125,7 @@ export default function RuangRawatInapIndex() {
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-700 text-sm rounded-md p-3 mb-6 flex items-center justify-between">
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-6 flex items-center justify-between">
             <span>{error}</span>
             <button type="button" className="text-red-500 underline text-xs" onClick={fetchData}>Coba lagi</button>
           </div>
@@ -134,16 +134,16 @@ export default function RuangRawatInapIndex() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Tabel Kamar (65%) */}
           <div className="lg:col-span-8 space-y-4">
-            <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
+            <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200">
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">Kode</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">Nama Kamar</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">Kelas</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600">Kapasitas & Okupansi</th>
-                    <th className="text-right px-4 py-3 font-medium text-slate-600">Tarif/Hari</th>
-                    <th className="text-right px-4 py-3 font-medium text-slate-600">Aksi</th>
+                  <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
+                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kode</th>
+                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Kamar</th>
+                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kelas</th>
+                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kapasitas & Okupansi</th>
+                    <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tarif/Hari</th>
+                    <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -160,7 +160,7 @@ export default function RuangRawatInapIndex() {
                     ))
                   ) : data.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-slate-400">
+                      <td colSpan={6} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
                         Belum ada data kamar rawat inap.{' '}
                         <Link href="/ruang-rawat-inap/tambah" className="text-primary underline">Tambah sekarang</Link>
                       </td>
@@ -171,15 +171,15 @@ export default function RuangRawatInapIndex() {
                       const percent = Math.min(100, Math.round((item.terisi / Math.max(1, item.kapasitas)) * 100));
 
                       return (
-                        <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                          <td className="px-4 py-3 font-mono font-bold text-xs text-slate-800">
+                        <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                          <td className="px-4 py-3 font-mono font-bold text-xs text-slate-800 dark:text-foreground">
                             {item.kode_ruang}
                           </td>
-                          <td className="px-4 py-3 font-medium text-slate-900">
+                          <td className="px-4 py-3 font-medium text-slate-900 dark:text-foreground">
                             {item.nama_ruangan}
                           </td>
                           <td className="px-4 py-3">
-                            <span className="inline-flex px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-800">
+                            <span className="inline-flex px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-800 dark:text-foreground">
                               {item.kelas}
                             </span>
                           </td>
@@ -198,7 +198,7 @@ export default function RuangRawatInapIndex() {
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-right font-medium text-slate-800">
+                          <td className="px-4 py-3 text-right font-medium text-slate-800 dark:text-foreground">
                             {formatRupiah(Number(item.tarif_per_hari))}
                           </td>
                           <td className="px-4 py-3 text-right">
@@ -234,10 +234,10 @@ export default function RuangRawatInapIndex() {
 
           {/* Right Column: Ringkasan Kapasitas per Kelas (35%) */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
+            <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-5">
               <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
                 <Bed className="w-4 h-4 text-teal-700" />
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-foreground">
                   Kapasitas per Kelas
                 </h2>
               </div>
@@ -248,8 +248,8 @@ export default function RuangRawatInapIndex() {
                   return (
                     <div key={cs.kelas} className="p-3 bg-slate-50 border border-slate-200 rounded-md">
                       <div className="flex items-center justify-between text-sm mb-1.5">
-                        <span className="font-semibold text-slate-800">{cs.kelas}</span>
-                        <span className="text-xs font-mono text-slate-500">
+                        <span className="font-semibold text-slate-800 dark:text-foreground">{cs.kelas}</span>
+                        <span className="text-xs font-mono text-slate-500 dark:text-muted-foreground">
                           {cs.sisa} bed kosong
                         </span>
                       </div>
@@ -261,7 +261,7 @@ export default function RuangRawatInapIndex() {
                           style={{ width: `${percent}%` }}
                         />
                       </div>
-                      <div className="flex items-center justify-between text-xs text-slate-500">
+                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-muted-foreground">
                         <span>Terisi: {cs.totalTerisi} / {cs.totalKapasitas}</span>
                         <span className="font-semibold">{percent}%</span>
                       </div>

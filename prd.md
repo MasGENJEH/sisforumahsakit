@@ -530,4 +530,3 @@ Frontend untuk fitur ini dibuat dengan **placeholder state** dan komentar `// TO
 - Registrasi mandiri (pegawai didaftarkan Admin)
 - Laporan/export PDF atau Excel (tidak ada endpoint backend)
 - Notifikasi real-time (tidak ada WebSocket)
-- Dark mode (aplikasi internal, tidak ada kebutuhan brand untuk toggle tema; satu mode cukup)

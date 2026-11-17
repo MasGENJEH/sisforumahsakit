@@ -178,7 +178,7 @@ export default function AntrianApotekDetail({ id }: Props) {
       <AppLayout breadcrumbs={breadcrumbs}>
         <Head title="Antrian Tidak Ditemukan" />
         <div className="p-6 text-center py-16">
-          <p className="text-slate-600 mb-4">Antrian apotek tidak ditemukan.</p>
+          <p className="text-slate-600 dark:text-muted-foreground mb-4">Antrian apotek tidak ditemukan.</p>
           <Link href="/antrian-apotek">
             <Button variant="outline">Kembali ke Antrian Apotek</Button>
           </Link>
@@ -198,7 +198,7 @@ export default function AntrianApotekDetail({ id }: Props) {
             </Button>
           </Link>
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-semibold text-slate-900">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">
               Antrian Farmasi: {antrian.no_antrian_apotek}
             </h1>
             <StatusBadge status={antrian.status} />
@@ -209,7 +209,7 @@ export default function AntrianApotekDetail({ id }: Props) {
           <div
             className={`p-3.5 rounded-md mb-6 flex items-start gap-2.5 text-sm ${
               notification.type === 'success'
-                ? 'bg-teal-50 text-teal-800 border border-teal-200'
+                ? 'bg-teal-50 text-teal-800 border border-teal-200 dark:bg-[#00818A]/20 dark:text-[#DBEDF3] dark:border-[#00818A]/50'
                 : 'bg-red-50 text-red-700 border border-red-200'
             }`}
           >
@@ -225,19 +225,19 @@ export default function AntrianApotekDetail({ id }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           {/* Kolom Kiri: Rincian Resep & Terapi */}
           <div className="md:col-span-7 space-y-6">
-            <div className="bg-white border border-slate-200 rounded-lg p-6">
+            <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6">
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                 <div>
-                  <h2 className="text-base font-semibold text-slate-900">
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-foreground">
                     Resep Medis Pasien
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-muted-foreground">
                     No. Resep: RSP-{String(antrian.resep_id).padStart(4, '0')}
                   </p>
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-slate-500 block">Nama Pasien:</span>
-                  <span className="font-semibold text-slate-900 text-sm">
+                  <span className="font-semibold text-slate-900 dark:text-foreground text-sm">
                     {antrian.pasien?.nama ?? `Pasien #${antrian.pasien_id}`}
                   </span>
                   {antrian.pasien?.no_rm && (
@@ -256,12 +256,12 @@ export default function AntrianApotekDetail({ id }: Props) {
               )}
 
               <div>
-                <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-3">
+                <span className="text-xs font-semibold text-slate-600 dark:text-muted-foreground uppercase tracking-wider block mb-3">
                   Daftar Obat yang Harus Disiapkan
                 </span>
-                <div className="border border-slate-200 rounded-md overflow-hidden">
+                <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-md overflow-hidden">
                   <table className="w-full text-sm">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-600">
+                    <thead className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border text-xs font-medium text-slate-600 dark:text-muted-foreground">
                       <tr>
                         <th className="px-4 py-2.5 text-left">Kode</th>
                         <th className="px-4 py-2.5 text-left">Nama Obat</th>
@@ -272,20 +272,20 @@ export default function AntrianApotekDetail({ id }: Props) {
                     <tbody className="divide-y divide-slate-100">
                       {details.length === 0 ? (
                         <tr>
-                          <td colSpan={4} className="px-4 py-8 text-center text-slate-400 text-xs">
+                          <td colSpan={4} className="px-4 py-8 text-center text-slate-400 dark:text-muted-foreground text-xs">
                             Tidak ada item obat tercatat pada resep ini.
                           </td>
                         </tr>
                       ) : (
                         details.map((d) => (
-                          <tr key={d.id} className="hover:bg-slate-50">
-                            <td className="px-4 py-2.5 font-mono text-xs text-slate-600">
+                          <tr key={d.id} className="hover:bg-slate-50 dark:hover:bg-accent/40">
+                            <td className="px-4 py-2.5 font-mono text-xs text-slate-600 dark:text-muted-foreground">
                               {d.obat?.kode_obat ?? '-'}
                             </td>
-                            <td className="px-4 py-2.5 font-medium text-slate-900">
+                            <td className="px-4 py-2.5 font-medium text-slate-900 dark:text-foreground">
                               {d.obat?.nama_obat ?? `Obat #${d.obat_id}`}
                             </td>
-                            <td className="px-4 py-2.5 text-center font-bold text-slate-800">
+                            <td className="px-4 py-2.5 text-center font-bold text-slate-800 dark:text-foreground">
                               {d.jumlah}
                             </td>
                             <td className="px-4 py-2.5 text-slate-700 text-xs">
@@ -303,9 +303,9 @@ export default function AntrianApotekDetail({ id }: Props) {
 
           {/* Kolom Kanan: Pengendali Status Racik */}
           <div className="md:col-span-5 space-y-6">
-            <form onSubmit={handleSave} className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+            <form onSubmit={handleSave} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-foreground">
                   Proses Dispensing Farmasi
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -321,7 +321,7 @@ export default function AntrianApotekDetail({ id }: Props) {
                 <select
                   value={status}
                   onChange={(e) => handleStatusChange(e.target.value)}
-                  className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
                 >
                   <option value="Menunggu Racik">Menunggu Racik</option>
                   <option value="Diproses">Diproses (Sedang Diracik)</option>
@@ -338,7 +338,7 @@ export default function AntrianApotekDetail({ id }: Props) {
                 <select
                   value={pegawaiId}
                   onChange={(e) => setPegawaiId(e.target.value)}
-                  className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
                 >
                   <option value="">Pilih Apoteker...</option>
                   {apotekerList.map((p) => (
