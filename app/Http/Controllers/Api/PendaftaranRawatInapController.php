@@ -3,16 +3,25 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\PendaftaranRawatInapResource;
+use App\Services\PendaftaranRawatInapService;
 use Illuminate\Http\Request;
 
 class PendaftaranRawatInapController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    protected PendaftaranRawatInapService $pendaftaranRawatInapService;
+
+    public function __construct(PendaftaranRawatInapService $pendaftaranRawatInapService)
+    {
+        $this->pendaftaranRawatInapService = $pendaftaranRawatInapService;
+    }
+
     public function index()
     {
-        //
+        $fields = ['*'];
+        $pendaftaranRawatInaps = $this->pendaftaranRawatInapService->getAll($fields, 5);
+
+        return PendaftaranRawatInapResource::collection($pendaftaranRawatInaps);
     }
 
     /**
@@ -20,7 +29,6 @@ class PendaftaranRawatInapController extends Controller
      */
     public function store(Request $request)
     {
-        //
     }
 
     /**
@@ -28,7 +36,6 @@ class PendaftaranRawatInapController extends Controller
      */
     public function show(string $id)
     {
-        //
     }
 
     /**
@@ -36,7 +43,6 @@ class PendaftaranRawatInapController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
     }
 
     /**
@@ -44,6 +50,5 @@ class PendaftaranRawatInapController extends Controller
      */
     public function destroy(string $id)
     {
-        //
     }
 }
