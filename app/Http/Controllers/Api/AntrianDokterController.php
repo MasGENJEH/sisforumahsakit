@@ -5,15 +5,15 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AntrianDokterRequest;
 use App\Http\Resources\AntrianDokterResource;
-use App\Services\AntrianDokterService;
+use App\Services\Interfaces\AntrianDokterServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 
 class AntrianDokterController extends Controller
 {
-    private AntrianDokterService $antrianDokterService;
+    private AntrianDokterServiceInterface $antrianDokterService;
 
-    public function __construct(AntrianDokterService $antrianDokterService)
+    public function __construct(AntrianDokterServiceInterface $antrianDokterService)
     {
         $this->antrianDokterService = $antrianDokterService;
     }

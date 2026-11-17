@@ -2,13 +2,14 @@
 
 namespace App\Services;
 
-use App\Repositories\PasienTindakanRepository;
+use App\Repositories\Interfaces\PasienTindakanRepositoryInterface;
+use App\Services\Interfaces\PasienTindakanServiceInterface;
 
-class PasienTindakanService
+class PasienTindakanService implements PasienTindakanServiceInterface
 {
-    private PasienTindakanRepository $pasienTindakanRepository;
+    private PasienTindakanRepositoryInterface $pasienTindakanRepository;
 
-    public function __construct(PasienTindakanRepository $pasienTindakanRepository)
+    public function __construct(PasienTindakanRepositoryInterface $pasienTindakanRepository)
     {
         $this->pasienTindakanRepository = $pasienTindakanRepository;
     }
@@ -18,7 +19,7 @@ class PasienTindakanService
         return $this->pasienTindakanRepository->getAll($fields, $perPage);
     }
 
-    public function getById(int $id, array $fields)
+    public function getById(int $id, array $fields = ['*'])
     {
         return $this->pasienTindakanRepository->getById($id, $fields);
     }

@@ -3,8 +3,9 @@
 namespace App\Repositories;
 
 use App\Models\AntrianDokter;
+use App\Repositories\Interfaces\AntrianDokterRepositoryInterface;
 
-class AntrianDokterRepository
+class AntrianDokterRepository implements AntrianDokterRepositoryInterface
 {
     public function getAll(array $fields, int $perPage, array $filters = [])
     {
@@ -44,7 +45,7 @@ class AntrianDokterRepository
         return $query->latest('id')->paginate($perPage);
     }
 
-    public function getById(int $id, array $fields)
+    public function getById(int $id, array $fields = ['*'])
     {
         return AntrianDokter::with('dokter', 'pasien')->select($fields)->findOrFail($id);
     }

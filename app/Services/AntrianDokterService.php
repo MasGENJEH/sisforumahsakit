@@ -3,13 +3,14 @@
 namespace App\Services;
 
 use App\Helpers\AntrianHelper;
-use App\Repositories\AntrianDokterRepository;
+use App\Repositories\Interfaces\AntrianDokterRepositoryInterface;
+use App\Services\Interfaces\AntrianDokterServiceInterface;
 
-class AntrianDokterService
+class AntrianDokterService implements AntrianDokterServiceInterface
 {
-    private AntrianDokterRepository $antrianDokterRepository;
+    private AntrianDokterRepositoryInterface $antrianDokterRepository;
 
-    public function __construct(AntrianDokterRepository $antrianDokterRepository)
+    public function __construct(AntrianDokterRepositoryInterface $antrianDokterRepository)
     {
         $this->antrianDokterRepository = $antrianDokterRepository;
     }
@@ -19,7 +20,7 @@ class AntrianDokterService
         return $this->antrianDokterRepository->getAll($fields, $perPage, $filters);
     }
 
-    public function getById(int $id, array $fields)
+    public function getById(int $id, array $fields = ['*'])
     {
         return $this->antrianDokterRepository->getById($id, $fields);
     }
