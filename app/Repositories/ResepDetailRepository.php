@@ -6,9 +6,15 @@ use App\Models\ResepDetail;
 
 class ResepDetailRepository
 {
-    public function getAll(array $fields, int $perPage)
+    public function getAll(array $fields, int $perPage, array $filters = [])
     {
-        return ResepDetail::select($fields)->with('resepObat', 'obat')->latest()->orderBy('id')->cursorPaginate($perPage);
+        $query = ResepDetail::select($fields)->with('resepObat', 'obat');
+
+        if (!empty($filters['resep_id'])) {
+            $query->where('resep_id', $filters['resep_id']);
+        }
+
+        return $query->latest()->orderBy('id')->cursorPaginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

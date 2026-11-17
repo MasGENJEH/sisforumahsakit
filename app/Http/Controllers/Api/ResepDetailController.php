@@ -7,6 +7,7 @@ use App\Http\Requests\ResepDetailRequest;
 use App\Http\Resources\ResepDetailResource;
 use App\Services\ResepDetailService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class ResepDetailController extends Controller
 {
@@ -20,11 +21,17 @@ class ResepDetailController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $fields = ['*'];
+        $perPage = (int) $request->get('per_page', 10);
+        $filters = [];
 
-        $resepDetail = $this->resepDetailService->getAll($fields, 10);
+        if ($request->has('resep_id')) {
+            $filters['resep_id'] = $request->get('resep_id');
+        }
+
+        $resepDetail = $this->resepDetailService->getAll($fields, $perPage, $filters);
 
         return ResepDetailResource::collection($resepDetail);
     }

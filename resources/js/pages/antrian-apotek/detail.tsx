@@ -26,12 +26,21 @@ interface ResepDetail {
   };
 }
 
+interface PegawaiInfo {
+  id: number;
+  nip: string;
+  nama: string;
+  jabatan: string;
+  email: string;
+}
+
 interface AntrianApotek {
   id: number;
   no_antrian_apotek: string;
   resep_id: number;
   pasien_id: number;
   pegawai_id?: number | null;
+  pegawai?: PegawaiInfo | null;
   status: 'Menunggu Racik' | 'Diproses' | 'Siap Diambil' | 'Selesai';
   waktu_mulai?: string | null;
   waktu_selesai?: string | null;
@@ -65,10 +74,8 @@ export default function AntrianApotekDetail({ id }: Props) {
   const [loading, setLoading] = useState(true);
   const [antrian, setAntrian] = useState<AntrianApotek | null>(null);
   const [details, setDetails] = useState<ResepDetail[]>([]);
-  const [apotekerList, setApotekerList] = useState<Pegawai[]>([]);
 
   const [status, setStatus] = useState<string>('Menunggu Racik');
-  const [pegawaiId, setPegawaiId] = useState<string>('');
   const [waktuMulai, setWaktuMulai] = useState<string>('');
   const [waktuSelesai, setWaktuSelesai] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
@@ -83,7 +90,6 @@ export default function AntrianApotekDetail({ id }: Props) {
       const item: AntrianApotek = data.data ?? data;
       setAntrian(item);
       setStatus(item.status);
-      setPegawaiId(item.pegawai_id ? String(item.pegawai_id) : '');
       setWaktuMulai(item.waktu_mulai ?? '');
       setWaktuSelesai(item.waktu_selesai ?? '');
 
@@ -100,14 +106,6 @@ export default function AntrianApotekDetail({ id }: Props) {
   useEffect(() => {
     setLoading(true);
     loadData().finally(() => setLoading(false));
-
-    fetch('/api/pegawai')
-      .then((r) => r.json())
-      .then((res) => {
-        const list: Pegawai[] = res.data ?? [];
-        setApotekerList(list.filter((p) => p.jabatan === 'Apoteker' || p.jabatan === 'Admin'));
-      })
-      .catch(() => {});
   }, [loadData]);
 
   const handleStatusChange = (newStatus: string) => {
@@ -137,10 +135,10 @@ export default function AntrianApotekDetail({ id }: Props) {
           no_antrian_apotek: antrian.no_antrian_apotek,
           resep_id: antrian.resep_id,
           pasien_id: antrian.pasien_id,
-          pegawai_id: pegawaiId ? Number(pegawaiId) : null,
           status,
           waktu_mulai: waktuMulai || null,
           waktu_selesai: waktuSelesai || null,
+          // pegawai_id diabaikan — diisi otomatis oleh backend dari user login
         }),
       });
 
@@ -330,23 +328,20 @@ export default function AntrianApotekDetail({ id }: Props) {
                 </select>
               </div>
 
-              {/* Apoteker Penanggung Jawab */}
+              {/* Apoteker Penanggung Jawab (Otomatis dari user login) */}
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Apoteker Penanggung Jawab
                 </label>
-                <select
-                  value={pegawaiId}
-                  onChange={(e) => setPegawaiId(e.target.value)}
-                  className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
-                >
-                  <option value="">Pilih Apoteker...</option>
-                  {apotekerList.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nama} ({p.jabatan})
-                    </option>
-                  ))}
-                </select>
+                <div className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-slate-50 dark:bg-muted/50">
+                  {antrian?.pegawai?.nama || 'Belum ditetapkan (akan diisi otomatis dari user login)'}
+                  {antrian?.pegawai?.jabatan && (
+                    <span className="text-xs text-slate-500 block mt-1 font-normal">Jabatan: {antrian.pegawai.jabatan}</span>
+                  )}
+                </div>
+                <p className="text-xs text-slate-500 mt-1">
+                  Diisi otomatis berdasarkan user yang sedang login (cocokkan email)
+                </p>
               </div>
 
               {/* Timestamp Tracking */}

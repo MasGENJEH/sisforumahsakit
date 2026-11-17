@@ -16,9 +16,9 @@ class ResepObatService
         $this->resepObatRepository = $resepObatRepository;
     }
 
-    public function getAll(array $fields, int $perPage = 5)
+    public function getAll(array $fields, int $perPage = 5, array $filters = [])
     {
-        return $this->resepObatRepository->getAll($fields, $perPage);
+        return $this->resepObatRepository->getAll($fields, $perPage, $filters);
     }
 
     public function getById(int $id, array $fields)

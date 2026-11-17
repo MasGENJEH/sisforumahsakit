@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AntrianApotekRequest;
 use App\Http\Resources\AntrianApotekResource;
+use App\Models\Pegawai;
 use App\Services\AntrianApotekService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AntrianApotekController extends Controller
 {
@@ -36,7 +38,12 @@ class AntrianApotekController extends Controller
      */
     public function store(AntrianApotekRequest $request)
     {
-        $antrianApotek = $this->antrianApotekService->create($request->validated());
+        $data = $request->validated();
+
+        // Otomatis isi pegawai_id dari user yang sedang login (cocokkan email)
+        $data['pegawai_id'] = $this->resolvePegawaiIdFromAuthUser();
+
+        $antrianApotek = $this->antrianApotekService->create($data);
 
         return response()->json(new AntrianApotekResource($antrianApotek), 201);
     }
@@ -64,7 +71,12 @@ class AntrianApotekController extends Controller
     public function update(AntrianApotekRequest $request, string $id)
     {
         try {
-            $antrianApotek = $this->antrianApotekService->update($id, $request->validated());
+            $data = $request->validated();
+
+            // Otomatis isi pegawai_id dari user yang sedang login (cocokkan email)
+            $data['pegawai_id'] = $this->resolvePegawaiIdFromAuthUser();
+
+            $antrianApotek = $this->antrianApotekService->update($id, $data);
 
             return response()->json(new AntrianApotekResource($antrianApotek));
         } catch (ModelNotFoundException $e) {
@@ -90,5 +102,23 @@ class AntrianApotekController extends Controller
                 'message' => 'antrian not found',
             ], 404);
         }
+    }
+
+    /**
+     * Resolve pegawai_id dari user yang sedang login dengan mencocokkan email.
+     */
+    private function resolvePegawaiIdFromAuthUser(): ?int
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            return null;
+        }
+
+        $pegawai = Pegawai::where('email', $user->email)
+            ->whereNull('deleted_at')
+            ->first();
+
+        return $pegawai?->id;
     }
 }

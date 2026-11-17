@@ -58,7 +58,7 @@ class ResepObatRequest extends FormRequest
             ],
             'diagnosa' => ['nullable', 'string', 'max:255'],
             'catatan_dokter' => ['nullable', 'string'],
-            'items' => [$isUpdate ? 'nullable' : 'required', 'array', 'min:1'],
+            'items' => ['nullable', 'array'],
             'items.*.obat_id' => ['required_with:items', 'integer', 'exists:obat,id'],
             'items.*.jumlah' => ['required_with:items', 'integer', 'min:1'],
             'items.*.aturan_pakai' => ['required_with:items', 'string', 'max:100'],

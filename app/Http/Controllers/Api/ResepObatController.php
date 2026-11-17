@@ -7,6 +7,7 @@ use App\Http\Requests\ResepObatRequest;
 use App\Http\Resources\ResepObatResource;
 use App\Services\ResepObatService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class ResepObatController extends Controller
 {
@@ -20,11 +21,17 @@ class ResepObatController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $fields = ['*'];
+        $perPage = (int) $request->get('per_page', 10);
+        $filters = [];
 
-        $resepObat = $this->resepObatService->getAll($fields, 10);
+        if ($request->has('antrian_dokter_id')) {
+            $filters['antrian_dokter_id'] = $request->get('antrian_dokter_id');
+        }
+
+        $resepObat = $this->resepObatService->getAll($fields, $perPage, $filters);
 
         return ResepObatResource::collection($resepObat);
     }
