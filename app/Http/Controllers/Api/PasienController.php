@@ -5,14 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PasienRequest;
 use App\Http\Resources\PasienResource;
-use App\Services\PasienService;
+use App\Services\Interfaces\PasienServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class PasienController extends Controller
 {
-    private PasienService $pasienService;
+    private PasienServiceInterface $pasienService;
 
-    public function __construct(PasienService $pasienService)
+    public function __construct(PasienServiceInterface $pasienService)
     {
         $this->pasienService = $pasienService;
     }

@@ -2,13 +2,14 @@
 
 namespace App\Services;
 
-use App\Repositories\DokterRepository;
+use App\Repositories\Interfaces\DokterRepositoryInterface;
+use App\Services\Interfaces\DokterServiceInterface;
 
-class DokterService
+class DokterService implements DokterServiceInterface
 {
-    private DokterRepository $dokterRepository;
+    private DokterRepositoryInterface $dokterRepository;
 
-    public function __construct(DokterRepository $dokterRepository)
+    public function __construct(DokterRepositoryInterface $dokterRepository)
     {
         $this->dokterRepository = $dokterRepository;
     }
@@ -18,7 +19,7 @@ class DokterService
         return $this->dokterRepository->getAll($fields, $perPage);
     }
 
-    public function getById(int $id, array $fields)
+    public function getById(int $id, array $fields = ['*'])
     {
         return $this->dokterRepository->getById($id, $fields);
     }

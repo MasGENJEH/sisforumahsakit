@@ -3,8 +3,9 @@
 namespace App\Repositories;
 
 use App\Models\Pasien;
+use App\Repositories\Interfaces\PasienRepositoryInterface;
 
-class PasienRepository
+class PasienRepository implements PasienRepositoryInterface
 {
     public function getAll(array $fields, int $perPage)
     {
