@@ -3,36 +3,17 @@
 namespace App\Repositories;
 
 use App\Models\Spesialisasi;
+use App\Repositories\Interfaces\SpesialisasiRepositoryInterface;
 
-class SpesialisasiRepository
+class SpesialisasiRepository extends BaseRepository implements SpesialisasiRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new Spesialisasi());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return Spesialisasi::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
-    }
-
-    public function getById(int $id, array $fields = ['*'])
-    {
-        return Spesialisasi::select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return Spesialisasi::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $spesialisasi = Spesialisasi::findOrFail($id);
-
-        $spesialisasi->update($data);
-
-        return $spesialisasi;
-    }
-
-    public function delete(int $id)
-    {
-        $spesialisasi = Spesialisasi::findOrFail($id);
-        $spesialisasi->delete();
     }
 }

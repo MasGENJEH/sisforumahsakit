@@ -3,10 +3,16 @@
 namespace App\Repositories;
 
 use App\Models\AntrianApotek;
+use App\Repositories\Interfaces\AntrianApotekRepositoryInterface;
 
-class AntrianApotekRepository
+class AntrianApotekRepository extends BaseRepository implements AntrianApotekRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage, array $filters = [])
+    public function __construct()
+    {
+        parent::__construct(new AntrianApotek());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15, array $filters = [])
     {
         $query = AntrianApotek::with('resepObat', 'pasien', 'pegawai')->select($fields);
 
@@ -27,27 +33,8 @@ class AntrianApotekRepository
         return $query->latest('id')->paginate($perPage);
     }
 
-    public function getById(int $id, array $fields)
+    public function getById(int $id, array $fields = ['*'])
     {
         return AntrianApotek::with('resepObat', 'pasien', 'pegawai')->select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return AntrianApotek::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $antrianApotek = AntrianApotek::findOrFail($id);
-        $antrianApotek->update($data);
-
-        return $antrianApotek;
-    }
-
-    public function delete(int $id)
-    {
-        $antrianApotek = AntrianApotek::findOrFail($id);
-        $antrianApotek->delete();
     }
 }

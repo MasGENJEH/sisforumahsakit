@@ -25,7 +25,7 @@ class ObatRequest extends FormRequest
             $mergeData['nama_obat'] = strtoupper($this->nama_obat);
         }
         if ($this->has('kategori')) {
-            $mergeData['kategori'] = strtoupper($this->kategori);
+            $mergeData['kategori'] = strtolower($this->kategori);
         }
 
         if (!empty($mergeData)) {

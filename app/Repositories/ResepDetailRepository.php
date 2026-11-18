@@ -3,10 +3,16 @@
 namespace App\Repositories;
 
 use App\Models\ResepDetail;
+use App\Repositories\Interfaces\ResepDetailRepositoryInterface;
 
-class ResepDetailRepository
+class ResepDetailRepository extends BaseRepository implements ResepDetailRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage, array $filters = [])
+    public function __construct()
+    {
+        parent::__construct(new ResepDetail());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15, array $filters = [])
     {
         $query = ResepDetail::select($fields)->with('resepObat', 'obat');
 
@@ -20,24 +26,5 @@ class ResepDetailRepository
     public function getById(int $id, array $fields = ['*'])
     {
         return ResepDetail::select($fields)->with('resepObat', 'obat')->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return ResepDetail::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $resepDetail = ResepDetail::findOrFail($id);
-        $resepDetail->update($data);
-
-        return $resepDetail;
-    }
-
-    public function delete(int $id)
-    {
-        $resepDetail = ResepDetail::findOrFail($id);
-        $resepDetail->delete();
     }
 }

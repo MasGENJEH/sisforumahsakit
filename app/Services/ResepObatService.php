@@ -4,26 +4,23 @@ namespace App\Services;
 
 use App\Models\AntrianDokter;
 use App\Models\ResepObat;
-use App\Repositories\ResepObatRepository;
+use App\Repositories\Interfaces\ResepObatRepositoryInterface;
+use App\Services\Interfaces\ResepObatServiceInterface;
 use Illuminate\Support\Facades\DB;
 
-class ResepObatService
+class ResepObatService extends BaseService implements ResepObatServiceInterface
 {
-    private ResepObatRepository $resepObatRepository;
+    protected ResepObatRepositoryInterface $resepObatRepository;
 
-    public function __construct(ResepObatRepository $resepObatRepository)
+    public function __construct(ResepObatRepositoryInterface $resepObatRepository)
     {
+        parent::__construct($resepObatRepository);
         $this->resepObatRepository = $resepObatRepository;
     }
 
-    public function getAll(array $fields, int $perPage = 5, array $filters = [])
+    public function getAll(array $fields = ['*'], int $perPage = 15, array $filters = [])
     {
         return $this->resepObatRepository->getAll($fields, $perPage, $filters);
-    }
-
-    public function getById(int $id, array $fields)
-    {
-        return $this->resepObatRepository->getById($id, $fields);
     }
 
     public function create(array $data)
@@ -97,10 +94,5 @@ class ResepObatService
 
             return $resepObat->fresh(['antrianDokter', 'resepDetails.obat']);
         });
-    }
-
-    public function delete(int $id)
-    {
-        return $this->resepObatRepository->delete($id);
     }
 }

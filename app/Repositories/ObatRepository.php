@@ -3,36 +3,17 @@
 namespace App\Repositories;
 
 use App\Models\Obat;
+use App\Repositories\Interfaces\ObatRepositoryInterface;
 
-class ObatRepository
+class ObatRepository extends BaseRepository implements ObatRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new Obat());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return Obat::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
-    }
-
-    public function getById(int $id, array $fields = ['*'])
-    {
-        return Obat::select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return Obat::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $obat = Obat::findOrFail($id);
-
-        $obat->update($data);
-
-        return $obat;
-    }
-
-    public function delete(int $id)
-    {
-        $obat = Obat::findOrFail($id);
-        $obat->delete();
     }
 }

@@ -3,45 +3,44 @@
 namespace App\Services;
 
 use App\Helpers\RuangRawatInapHelper;
-use App\Repositories\RuangRawatInapRepository;
+use App\Repositories\Interfaces\RuangRawatInapRepositoryInterface;
+use App\Services\Interfaces\RuangRawatInapServiceInterface;
 
-class RuangRawatInapService
+class RuangRawatInapService extends BaseService implements RuangRawatInapServiceInterface
 {
-    private RuangRawatInapRepository $ruangRawatInapRepository;
+    protected RuangRawatInapRepositoryInterface $ruangRawatInapRepository;
 
-    public function __construct(RuangRawatInapRepository $ruangRawatInapRepository)
+    public function __construct(RuangRawatInapRepositoryInterface $ruangRawatInapRepository)
     {
+        parent::__construct($ruangRawatInapRepository);
         $this->ruangRawatInapRepository = $ruangRawatInapRepository;
     }
 
-    public function getAll(array $fields, int $perPage)
+    public function getById(int|array $id, array|int $fields = ['*'])
     {
-        return $this->ruangRawatInapRepository->getAll($fields, $perPage);
-    }
+        if (is_array($id)) {
+            // Supported legacy signature: getById(array $fields, int $id)
+            return $this->ruangRawatInapRepository->getById((int) $fields, $id);
+        }
 
-    public function getById(array $fields, int $id)
-    {
-        return $this->ruangRawatInapRepository->getById($id, $fields);
+        return $this->ruangRawatInapRepository->getById((int) $id, is_array($fields) ? $fields : ['*']);
     }
 
     public function create(array $data)
     {
-        // Ambil 'kelas' dari input payload JSON.
-        // Jika tidak ada 'kelas', gunakan string kosong atau default agar tidak error.
         $kodeRuang = RuangRawatInapHelper::generateUniqueKodeRuangId($data['kelas'] ?? '');
-
         $data['kode_ruang'] = $kodeRuang;
 
         return $this->ruangRawatInapRepository->create($data);
     }
 
-    public function update(array $data, int $id)
+    public function update(int|array $id, array|int $data = [])
     {
-        return $this->ruangRawatInapRepository->update($id, $data);
-    }
+        if (is_array($id)) {
+            // Supported legacy signature: update(array $data, int $id)
+            return $this->ruangRawatInapRepository->update((int) $data, $id);
+        }
 
-    public function delete(int $id)
-    {
-        return $this->ruangRawatInapRepository->delete($id);
+        return $this->ruangRawatInapRepository->update((int) $id, is_array($data) ? $data : []);
     }
 }

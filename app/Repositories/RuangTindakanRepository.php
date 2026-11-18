@@ -3,35 +3,17 @@
 namespace App\Repositories;
 
 use App\Models\RuangTindakan;
+use App\Repositories\Interfaces\RuangTindakanRepositoryInterface;
 
-class RuangTindakanRepository
+class RuangTindakanRepository extends BaseRepository implements RuangTindakanRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new RuangTindakan());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return RuangTindakan::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
-    }
-
-    public function getById(int $id, array $fields = ['*'])
-    {
-        return RuangTindakan::select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return RuangTindakan::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $ruangRawatInap = RuangTindakan::findOrFail($id);
-        $ruangRawatInap->update($data);
-
-        return $ruangRawatInap;
-    }
-
-    public function delete(int $id)
-    {
-        $ruangRawatInap = RuangTindakan::findOrFail($id);
-        $ruangRawatInap->delete();
     }
 }

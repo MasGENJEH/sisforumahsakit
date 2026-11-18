@@ -3,25 +3,17 @@
 namespace App\Services;
 
 use App\Helpers\SpesialisasiHelper;
-use App\Repositories\SpesialisasiRepository;
+use App\Repositories\Interfaces\SpesialisasiRepositoryInterface;
+use App\Services\Interfaces\SpesialisasiServiceInterface;
 
-class SpesialisasiService
+class SpesialisasiService extends BaseService implements SpesialisasiServiceInterface
 {
-    private SpesialisasiRepository $spesialisasiRepository;
+    protected SpesialisasiRepositoryInterface $spesialisasiRepository;
 
-    public function __construct(SpesialisasiRepository $spesialisasiRepository)
+    public function __construct(SpesialisasiRepositoryInterface $spesialisasiRepository)
     {
+        parent::__construct($spesialisasiRepository);
         $this->spesialisasiRepository = $spesialisasiRepository;
-    }
-
-    public function getAll(array $fields, int $perPage = 5)
-    {
-        return $this->spesialisasiRepository->getAll($fields, $perPage);
-    }
-
-    public function getById(int $id, array $fields)
-    {
-        return $this->spesialisasiRepository->getById($id, $fields);
     }
 
     public function create(array $data)
@@ -31,15 +23,5 @@ class SpesialisasiService
         }
 
         return $this->spesialisasiRepository->create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        return $this->spesialisasiRepository->update($id, $data);
-    }
-
-    public function delete(int $id)
-    {
-        return $this->spesialisasiRepository->delete($id);
     }
 }

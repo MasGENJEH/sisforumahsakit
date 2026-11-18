@@ -3,35 +3,22 @@
 namespace App\Repositories;
 
 use App\Models\Dokter;
+use App\Repositories\Interfaces\DokterRepositoryInterface;
 
-class DokterRepository
+class DokterRepository extends BaseRepository implements DokterRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new Dokter());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return Dokter::with('spesialisasi')->select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
     }
 
-    public function getById(int $id, array $fields)
+    public function getById(int $id, array $fields = ['*'])
     {
         return Dokter::with('spesialisasi')->select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return Dokter::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $dokter = Dokter::findOrFail($id);
-        $dokter->update($data);
-
-        return $dokter;
-    }
-
-    public function delete(int $id)
-    {
-        $dokter = Dokter::findOrFail($id);
-        $dokter->delete();
     }
 }

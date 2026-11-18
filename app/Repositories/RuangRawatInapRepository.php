@@ -3,35 +3,17 @@
 namespace App\Repositories;
 
 use App\Models\RuangRawatInap;
+use App\Repositories\Interfaces\RuangRawatInapRepositoryInterface;
 
-class RuangRawatInapRepository
+class RuangRawatInapRepository extends BaseRepository implements RuangRawatInapRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new RuangRawatInap());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return RuangRawatInap::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
-    }
-
-    public function getById(int $id, array $fields = ['*'])
-    {
-        return RuangRawatInap::select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return RuangRawatInap::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $ruangRawatInap = RuangRawatInap::findOrFail($id);
-        $ruangRawatInap->update($data);
-
-        return $ruangRawatInap;
-    }
-
-    public function delete(int $id)
-    {
-        $ruangRawatInap = RuangRawatInap::findOrFail($id);
-        $ruangRawatInap->delete();
     }
 }

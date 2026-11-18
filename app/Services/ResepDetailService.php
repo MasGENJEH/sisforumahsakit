@@ -2,42 +2,21 @@
 
 namespace App\Services;
 
-use App\Repositories\ResepDetailRepository;
+use App\Repositories\Interfaces\ResepDetailRepositoryInterface;
+use App\Services\Interfaces\ResepDetailServiceInterface;
 
-class ResepDetailService
+class ResepDetailService extends BaseService implements ResepDetailServiceInterface
 {
-    private ResepDetailRepository $resepDetailRepository;
+    protected ResepDetailRepositoryInterface $resepDetailRepository;
 
-    /**
-     * Create a new class instance.
-     */
-    public function __construct(ResepDetailRepository $resepDetailRepository)
+    public function __construct(ResepDetailRepositoryInterface $resepDetailRepository)
     {
+        parent::__construct($resepDetailRepository);
         $this->resepDetailRepository = $resepDetailRepository;
     }
 
-    public function getAll(array $fields, int $perPage = 5, array $filters = [])
+    public function getAll(array $fields = ['*'], int $perPage = 15, array $filters = [])
     {
         return $this->resepDetailRepository->getAll($fields, $perPage, $filters);
-    }
-
-    public function getById(int $id, array $fields)
-    {
-        return $this->resepDetailRepository->getById($id, $fields);
-    }
-
-    public function create(array $data)
-    {
-        return $this->resepDetailRepository->create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        return $this->resepDetailRepository->update($id, $data);
-    }
-
-    public function delete(int $id)
-    {
-        return $this->resepDetailRepository->delete($id);
     }
 }

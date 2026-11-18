@@ -3,10 +3,16 @@
 namespace App\Repositories;
 
 use App\Models\AntrianDokter;
+use App\Repositories\Interfaces\AntrianDokterRepositoryInterface;
 
-class AntrianDokterRepository
+class AntrianDokterRepository extends BaseRepository implements AntrianDokterRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage, array $filters = [])
+    public function __construct()
+    {
+        parent::__construct(new AntrianDokter());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15, array $filters = [])
     {
         $query = AntrianDokter::with('dokter', 'pasien')->select($fields);
 
@@ -44,27 +50,8 @@ class AntrianDokterRepository
         return $query->latest('id')->paginate($perPage);
     }
 
-    public function getById(int $id, array $fields)
+    public function getById(int $id, array $fields = ['*'])
     {
         return AntrianDokter::with('dokter', 'pasien')->select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return AntrianDokter::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $antrianDokter = AntrianDokter::findOrFail($id);
-        $antrianDokter->update($data);
-
-        return $antrianDokter;
-    }
-
-    public function delete(int $id)
-    {
-        $antrianDokter = AntrianDokter::findOrFail($id);
-        $antrianDokter->delete();
     }
 }

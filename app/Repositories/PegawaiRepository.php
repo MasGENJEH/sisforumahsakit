@@ -3,35 +3,17 @@
 namespace App\Repositories;
 
 use App\Models\Pegawai;
+use App\Repositories\Interfaces\PegawaiRepositoryInterface;
 
-class PegawaiRepository
+class PegawaiRepository extends BaseRepository implements PegawaiRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new Pegawai());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return Pegawai::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
-    }
-
-    public function getById(int $id, array $fields = ['*'])
-    {
-        return Pegawai::select($fields)->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return Pegawai::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $pegawai = Pegawai::findOrFail($id);
-        $pegawai->update($data);
-
-        return $pegawai;
-    }
-
-    public function delete(int $id)
-    {
-        $pegawai = Pegawai::findOrFail($id);
-        $pegawai->delete();
     }
 }

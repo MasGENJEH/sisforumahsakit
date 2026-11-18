@@ -3,10 +3,16 @@
 namespace App\Repositories;
 
 use App\Models\PegawaiRuangan;
+use App\Repositories\Interfaces\PegawaiRuanganRepositoryInterface;
 
-class PegawaiRuanganRepository
+class PegawaiRuanganRepository extends BaseRepository implements PegawaiRuanganRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new PegawaiRuangan());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return PegawaiRuangan::select($fields)->with('pegawai', 'ruangRawatInap')->latest()->orderBy('id')->cursorPaginate($perPage);
     }
@@ -14,24 +20,5 @@ class PegawaiRuanganRepository
     public function getById(int $id, array $fields = ['*'])
     {
         return PegawaiRuangan::select($fields)->with('pegawai', 'ruangRawatInap')->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return PegawaiRuangan::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $pegawaiRuangan = PegawaiRuangan::findOrFail($id);
-        $pegawaiRuangan->update($data);
-
-        return $pegawaiRuangan;
-    }
-
-    public function delete(int $id)
-    {
-        $pegawaiRuangan = PegawaiRuangan::findOrFail($id);
-        $pegawaiRuangan->delete();
     }
 }

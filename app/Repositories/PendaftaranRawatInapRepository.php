@@ -3,10 +3,16 @@
 namespace App\Repositories;
 
 use App\Models\PendaftaranRawatInap;
+use App\Repositories\Interfaces\PendaftaranRawatInapRepositoryInterface;
 
-class PendaftaranRawatInapRepository
+class PendaftaranRawatInapRepository extends BaseRepository implements PendaftaranRawatInapRepositoryInterface
 {
-    public function getAll(array $fields, int $perPage)
+    public function __construct()
+    {
+        parent::__construct(new PendaftaranRawatInap());
+    }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15)
     {
         return PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap')->latest()->orderBy('id')->cursorPaginate($perPage);
     }
@@ -14,24 +20,5 @@ class PendaftaranRawatInapRepository
     public function getById(int $id, array $fields = ['*'])
     {
         return PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap')->findOrFail($id);
-    }
-
-    public function create(array $data)
-    {
-        return PendaftaranRawatInap::create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        $pegawaiRuangan = PendaftaranRawatInap::findOrFail($id);
-        $pegawaiRuangan->update($data);
-
-        return $pegawaiRuangan;
-    }
-
-    public function delete(int $id)
-    {
-        $pegawaiRuangan = PendaftaranRawatInap::findOrFail($id);
-        $pegawaiRuangan->delete();
     }
 }

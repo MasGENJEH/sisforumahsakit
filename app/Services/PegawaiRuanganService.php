@@ -2,39 +2,13 @@
 
 namespace App\Services;
 
-use App\Repositories\PegawaiRuanganRepository;
+use App\Repositories\Interfaces\PegawaiRuanganRepositoryInterface;
+use App\Services\Interfaces\PegawaiRuanganServiceInterface;
 
-class PegawaiRuanganService
+class PegawaiRuanganService extends BaseService implements PegawaiRuanganServiceInterface
 {
-    private PegawaiRuanganRepository $pegawaiRuanganRepository;
-
-    public function __construct(PegawaiRuanganRepository $pegawaiRuanganRepository)
+    public function __construct(PegawaiRuanganRepositoryInterface $pegawaiRuanganRepository)
     {
-        $this->pegawaiRuanganRepository = $pegawaiRuanganRepository;
-    }
-
-    public function getAll(array $fields, int $perPage)
-    {
-        return $this->pegawaiRuanganRepository->getAll($fields, $perPage);
-    }
-
-    public function getById(int $id, array $fields)
-    {
-        return $this->pegawaiRuanganRepository->getById($id, $fields);
-    }
-
-    public function create(array $data)
-    {
-        return $this->pegawaiRuanganRepository->create($data);
-    }
-
-    public function update(int $id, array $data)
-    {
-        return $this->pegawaiRuanganRepository->update($id, $data);
-    }
-
-    public function delete(int $id)
-    {
-        return $this->pegawaiRuanganRepository->delete($id);
+        parent::__construct($pegawaiRuanganRepository);
     }
 }
