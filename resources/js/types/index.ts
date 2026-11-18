@@ -33,6 +33,7 @@ export interface User {
     nip: string;
     nama: string;
     jabatan: string;
+    role?: string;
     no_hp: string;
     email: string;
     created_at: string;

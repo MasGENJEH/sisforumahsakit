@@ -7,7 +7,7 @@ export default function AppLogo() {
                 <AppLogoIcon className="size-5 fill-current text-white dark:text-[#DBEDF3]" />
             </div>
             <div className="ml-1 grid flex-1 text-left text-sm">
-                <span className="mb-0.5 truncate leading-none font-semibold text-sidebar-foreground">SIRS Rumah Sakit</span>
+                <span className="mb-0.5 truncate leading-none font-semibold text-sidebar-foreground">PARADISE HOSPITAL</span>
             </div>
         </>
     );

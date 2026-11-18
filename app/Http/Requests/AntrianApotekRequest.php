@@ -22,13 +22,19 @@ class AntrianApotekRequest extends FormRequest
      */
     public function rules(): array
     {
+        $isUpdate = $this->isMethod('put') || $this->isMethod('patch');
+
         return [
             'resep_id' => ['required', 'exists:resep_obat,id'],
             'pasien_id' => ['required', 'exists:pasien,id'],
             'pegawai_id' => [
                 'nullable',
-                Rule::exists('pegawai', 'id')->where(function ($query) {
-                    $query->where('jabatan', 'Apoteker')->whereNull('deleted_at');
+                Rule::exists('pegawai', 'id')->where(function ($query) use ($isUpdate) {
+                    if ($isUpdate) {
+                        $query->whereIn('jabatan', ['Apoteker', 'Admin'])->whereNull('deleted_at');
+                    } else {
+                        $query->where('jabatan', 'Apoteker')->whereNull('deleted_at');
+                    }
                 }),
             ],
             'status' => ['required', 'in:Menunggu Racik,Diproses,Siap Diambil,Selesai'],

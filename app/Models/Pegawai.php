@@ -27,6 +27,18 @@ class Pegawai extends Authenticatable
         'remember_token',
     ];
 
+    protected $appends = [
+        'role',
+    ];
+
+    /**
+     * Get the role attribute (alias for jabatan).
+     */
+    public function getRoleAttribute(): ?string
+    {
+        return $this->jabatan;
+    }
+
     /**
      * Get the attributes that should be cast.
      *

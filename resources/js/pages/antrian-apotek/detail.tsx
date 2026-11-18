@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import AppLayout from '@/layouts/app-layout';
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, CheckCircle2, Clock, Check, AlertCircle } from 'lucide-react';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { formatDateTime } from '@/lib/utils';
-import type { BreadcrumbItem } from '@/types';
+import type { BreadcrumbItem, SharedData } from '@/types';
 
 interface Pegawai {
   id: number;
@@ -71,11 +71,15 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function AntrianApotekDetail({ id }: Props) {
+  const { auth } = usePage<SharedData>().props;
+  const currentUser = auth?.user;
+
   const [loading, setLoading] = useState(true);
   const [antrian, setAntrian] = useState<AntrianApotek | null>(null);
   const [details, setDetails] = useState<ResepDetail[]>([]);
 
   const [status, setStatus] = useState<string>('Menunggu Racik');
+  const [pegawai, setPegawai] = useState<PegawaiInfo | null>(null);
   const [waktuMulai, setWaktuMulai] = useState<string>('');
   const [waktuSelesai, setWaktuSelesai] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
@@ -90,6 +94,7 @@ export default function AntrianApotekDetail({ id }: Props) {
       const item: AntrianApotek = data.data ?? data;
       setAntrian(item);
       setStatus(item.status);
+      setPegawai(item.pegawai ?? null);
       setWaktuMulai(item.waktu_mulai ?? '');
       setWaktuSelesai(item.waktu_selesai ?? '');
 
@@ -110,6 +115,18 @@ export default function AntrianApotekDetail({ id }: Props) {
 
   const handleStatusChange = (newStatus: string) => {
     setStatus(newStatus);
+
+    // Otomatis berganti ke user yang sedang login saat ada perubahan tahapan pengerjaan
+    if (currentUser) {
+      setPegawai({
+        id: currentUser.id,
+        nip: currentUser.nip,
+        nama: currentUser.nama,
+        jabatan: (currentUser.jabatan || currentUser.role || 'Apoteker') as string,
+        email: currentUser.email,
+      });
+    }
+
     const nowIso = new Date().toISOString().slice(0, 19).replace('T', ' ');
     if (newStatus === 'Diproses' && !waktuMulai) {
       setWaktuMulai(nowIso);
@@ -123,6 +140,10 @@ export default function AntrianApotekDetail({ id }: Props) {
     if (!antrian) return;
     setSubmitting(true);
     setNotification(null);
+
+    const targetPegawaiId =
+      pegawai?.id ?? (currentUser?.id ? Number(currentUser.id) : null) ?? antrian.pegawai_id ?? null;
+
     try {
       const res = await fetch(`/api/antrian-apotek/${antrian.id}`, {
         method: 'PUT',
@@ -138,12 +159,12 @@ export default function AntrianApotekDetail({ id }: Props) {
           status,
           waktu_mulai: waktuMulai || null,
           waktu_selesai: waktuSelesai || null,
-          // pegawai_id diabaikan — diisi otomatis oleh backend dari user login
+          pegawai_id: targetPegawaiId,
         }),
       });
 
       if (res.ok) {
-        setNotification({ type: 'success', message: 'Status penyiapan obat berhasil diperbarui.' });
+        setNotification({ type: 'success', message: 'Status penyiapan obat dan apoteker penanggung jawab berhasil diperbarui.' });
         loadData();
       } else {
         const err = await res.json();
@@ -313,9 +334,12 @@ export default function AntrianApotekDetail({ id }: Props) {
 
               {/* Status */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
-                  Tahapan Pengerjaan <span className="text-red-500">*</span>
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-sm font-medium text-slate-700 dark:text-foreground">
+                    Tahapan Pengerjaan <span className="text-red-500">*</span>
+                  </label>
+                  <StatusBadge status={status} />
+                </div>
                 <select
                   value={status}
                   onChange={(e) => handleStatusChange(e.target.value)}
@@ -328,25 +352,30 @@ export default function AntrianApotekDetail({ id }: Props) {
                 </select>
               </div>
 
-              {/* Apoteker Penanggung Jawab (Otomatis dari user login) */}
+              {/* Apoteker Penanggung Jawab */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-slate-700 dark:text-foreground mb-1">
                   Apoteker Penanggung Jawab
                 </label>
-                <input
-                  type="hidden"
-                  name="pegawai_id"
-                  value={antrian?.pegawai?.id || ''}
-                  className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-slate-50 dark:bg-muted/50"
-                />
                 <div className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-slate-50 dark:bg-muted/50">
-                  {antrian?.pegawai?.nama || 'Belum ditetapkan (akan diisi otomatis dari user login)'}
-                  {antrian?.pegawai?.jabatan && (
-                    <span className="text-xs text-slate-500 block mt-1 font-normal">Jabatan: {antrian.pegawai.jabatan}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium">
+                      {pegawai?.nama || 'Belum ditetapkan'}
+                    </span>
+                    {currentUser && pegawai?.id === currentUser.id && (
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-100 text-teal-800 dark:bg-[#00818A]/30 dark:text-[#DBEDF3]">
+                        Anda (Sedang Login)
+                      </span>
+                    )}
+                  </div>
+                  {pegawai?.jabatan && (
+                    <span className="text-xs font-mono text-slate-600 dark:text-muted-foreground block mt-1">
+                      Jabatan: {pegawai.jabatan}
+                    </span>
                   )}
                 </div>
                 <p className="text-xs text-slate-500 mt-1">
-                  Diisi otomatis berdasarkan user yang sedang login (cocokkan email)
+                  Otomatis berganti ke akun Anda ({currentUser?.nama ?? 'user login'}) saat tahapan pengerjaan diubah.
                 </p>
               </div>
 

@@ -40,10 +40,11 @@ class AntrianApotekController extends Controller
     {
         $data = $request->validated();
 
-        // Otomatis isi pegawai_id dari user yang sedang login (cocokkan email)
-        $data['pegawai_id'] = $this->resolvePegawaiIdFromAuthUser();
+        // Otomatis isi pegawai_id dari user yang sedang login jika ada, atau gunakan yang dikirim request
+        $data['pegawai_id'] = $this->resolvePegawaiIdFromAuthUser($data['pegawai_id'] ?? null);
 
         $antrianApotek = $this->antrianApotekService->create($data);
+        $antrianApotek->load(['pegawai', 'pasien', 'resepObat']);
 
         return response()->json(new AntrianApotekResource($antrianApotek), 201);
     }
@@ -73,10 +74,11 @@ class AntrianApotekController extends Controller
         try {
             $data = $request->validated();
 
-            // Otomatis isi pegawai_id dari user yang sedang login (cocokkan email)
-            $data['pegawai_id'] = $this->resolvePegawaiIdFromAuthUser();
+            // Otomatis isi pegawai_id dari user yang sedang login jika ada, atau gunakan yang dikirim request
+            $data['pegawai_id'] = $this->resolvePegawaiIdFromAuthUser($data['pegawai_id'] ?? null);
 
             $antrianApotek = $this->antrianApotekService->update($id, $data);
+            $antrianApotek->load(['pegawai', 'pasien', 'resepObat']);
 
             return response()->json(new AntrianApotekResource($antrianApotek));
         } catch (ModelNotFoundException $e) {
@@ -105,20 +107,22 @@ class AntrianApotekController extends Controller
     }
 
     /**
-     * Resolve pegawai_id dari user yang sedang login dengan mencocokkan email.
+     * Resolve pegawai_id dari user yang sedang login dengan mencocokkan email, atau gunakan fallback.
      */
-    private function resolvePegawaiIdFromAuthUser(): ?int
+    private function resolvePegawaiIdFromAuthUser(?int $fallback = null): ?int
     {
         $user = Auth::user();
 
-        if (!$user) {
-            return null;
+        if ($user) {
+            $pegawai = Pegawai::where('email', $user->email)
+                ->whereNull('deleted_at')
+                ->first();
+
+            if ($pegawai) {
+                return $pegawai->id;
+            }
         }
 
-        $pegawai = Pegawai::where('email', $user->email)
-            ->whereNull('deleted_at')
-            ->first();
-
-        return $pegawai?->id;
+        return $fallback;
     }
 }
