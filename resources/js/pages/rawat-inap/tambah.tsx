@@ -106,7 +106,7 @@ export default function RawatInapTambah() {
       } else {
         const err = await res.json().catch(() => ({}));
         setErrors(err.errors ?? {
-          general: err.message ?? 'Catatan: API backend pendaftaran rawat inap belum memiliki implementasi store.',
+          general: err.message ?? 'Gagal menyimpan data admisi',
         });
       }
     } catch {

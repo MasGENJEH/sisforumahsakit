@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { Plus, Eye, Info } from 'lucide-react';
+import { Plus, Eye } from 'lucide-react';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { formatDateTime } from '@/lib/utils';
 import type { BreadcrumbItem } from '@/types';
@@ -53,8 +53,7 @@ export default function RawatInapIndex() {
         setData(json.data ?? json ?? []);
       })
       .catch(() => {
-        // Backend controller may be empty or unrouted yet
-        setError('Endpoint pendaftaran rawat inap belum diimplementasikan di backend API.');
+        setError('Gagal memuat data pendaftaran rawat inap.');
       })
       .finally(() => setLoading(false));
   }, [statusFilter]);
@@ -80,14 +79,6 @@ export default function RawatInapIndex() {
               Admisi Pasien Baru
             </Button>
           </Link>
-        </div>
-
-        {/* Backend Note Banner (R-38 Honest Placeholder) */}
-        <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-md p-3 mb-6 flex items-start gap-2">
-          <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
-          <div>
-            <strong>Catatan Status Sistem:</strong> Modul backend <code>PendaftaranRawatInapController</code> masih dalam tahap pengembangan controller API. Antarmuka UI telah disiapkan sesuai spesifikasi database dan migrasi.
-          </div>
         </div>
 
         {/* Filter */}

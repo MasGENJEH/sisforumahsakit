@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PendaftaranRawatInapRequest;
 use App\Http\Resources\PendaftaranRawatInapResource;
 use App\Services\PendaftaranRawatInapService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 
 class PendaftaranRawatInapController extends Controller
@@ -27,8 +29,11 @@ class PendaftaranRawatInapController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(PendaftaranRawatInapRequest $request)
     {
+        $pendaftaranRawatInap = $this->pendaftaranRawatInapService->create($request->validated());
+
+        return response()->json(new PendaftaranRawatInapResource($pendaftaranRawatInap), 201);
     }
 
     /**
@@ -36,13 +41,32 @@ class PendaftaranRawatInapController extends Controller
      */
     public function show(string $id)
     {
+        $fields = ['*'];
+        try {
+            $pendaftaranRawatInap = $this->pendaftaranRawatInapService->getById($id, $fields);
+
+            return response()->json(new PendaftaranRawatInapResource($pendaftaranRawatInap));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'Pendaftaran rawat inap not found.',
+            ], 404);
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(PendaftaranRawatInapRequest $request, string $id)
     {
+        try {
+            $pendaftaranRawatInap = $this->pendaftaranRawatInapService->update((int) $id, $request->validated());
+
+            return response()->json(new PendaftaranRawatInapResource($pendaftaranRawatInap));
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'Pendaftaran rawat inap not found.',
+            ], 404);
+        }
     }
 
     /**
@@ -50,5 +74,16 @@ class PendaftaranRawatInapController extends Controller
      */
     public function destroy(string $id)
     {
+        try {
+            $this->pendaftaranRawatInapService->delete((int) $id);
+
+            return response()->json([
+                'message' => 'Pendaftaran rawat inap deleted successfully.',
+            ]);
+        } catch (ModelNotFoundException $e) {
+            return response()->json([
+                'message' => 'Pendaftaran rawat inap not found.',
+            ], 404);
+        }
     }
 }

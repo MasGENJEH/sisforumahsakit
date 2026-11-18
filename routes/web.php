@@ -72,6 +72,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('rawat-inap', fn() => Inertia::render('rawat-inap/index'))->name('rawat-inap.index');
     Route::get('rawat-inap/tambah', fn() => Inertia::render('rawat-inap/tambah'))->name('rawat-inap.tambah');
     Route::get('rawat-inap/{id}', fn($id) => Inertia::render('rawat-inap/detail', ['id' => $id]))->name('rawat-inap.show');
+    Route::get('rawat-inap/{id}/edit', fn($id) => Inertia::render('rawat-inap/edit', ['id' => $id]))->name('rawat-inap.edit');
 });
 
 require __DIR__.'/settings.php';

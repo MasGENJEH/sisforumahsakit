@@ -81,7 +81,7 @@ export default function RawatInapDetailView({ id }: Props) {
       if (res.ok) {
         setNotification('Status admisi berhasil diperbarui.');
       } else {
-        setNotification('Catatan: Controller backend sedang dalam penyelesaian.');
+        setNotification('Gagal memperbarui status.');
       }
     } catch {
       setNotification('Gagal terhubung ke API backend.');

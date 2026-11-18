@@ -26,8 +26,8 @@ class PendaftaranRawatInapRequest extends FormRequest
             'pasien_id' => ['required', 'exists:pasien,id'],
             'ruang_rawat_inap_id' => ['required', 'exists:ruang_rawat_inap,id'],
             'dokter_pj_id' => ['required', 'exists:dokter,id'],
-            'tgl_masuk' => ['required', 'date_format:d-m-Y H:i:s'],
-            'tgl_keluar' => ['nullable', 'date_format:d-m-Y H:i:s', 'after_or_equal:tgl_masuk'],
+            'tgl_masuk' => ['required', 'date'],
+            'tgl_keluar' => ['nullable', 'date', 'after_or_equal:tgl_masuk'],
             'status' => ['nullable', 'in:Dirawat,Selesai,Pulang,Rujuk'],
         ];
 
@@ -35,7 +35,7 @@ class PendaftaranRawatInapRequest extends FormRequest
             $rules['pasien_id'] = ['sometimes', 'required', 'exists:pasien,id'];
             $rules['ruang_rawat_inap_id'] = ['sometimes', 'required', 'exists:ruang_rawat_inap,id'];
             $rules['dokter_pj_id'] = ['sometimes', 'required', 'exists:dokter,id'];
-            $rules['tgl_masuk'] = ['sometimes', 'required', 'date_format:d-m-Y H:i:s'];
+            $rules['tgl_masuk'] = ['sometimes', 'required', 'date'];
         }
 
         return $rules;
