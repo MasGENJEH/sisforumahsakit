@@ -14,6 +14,6 @@ class SpesialisasiRepository extends BaseRepository implements SpesialisasiRepos
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return Spesialisasi::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
+        return Spesialisasi::select($fields)->latest()->orderBy('id')->paginate($perPage);
     }
 }

@@ -20,7 +20,7 @@ class ResepObatRepository extends BaseRepository implements ResepObatRepositoryI
             $query->where('antrian_dokter_id', $filters['antrian_dokter_id']);
         }
 
-        return $query->latest()->orderBy('id')->cursorPaginate($perPage);
+        return $query->latest()->orderBy('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

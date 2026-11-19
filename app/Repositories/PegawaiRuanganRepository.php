@@ -14,7 +14,7 @@ class PegawaiRuanganRepository extends BaseRepository implements PegawaiRuanganR
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return PegawaiRuangan::select($fields)->with('pegawai', 'ruangRawatInap')->latest()->orderBy('id')->cursorPaginate($perPage);
+        return PegawaiRuangan::select($fields)->with('pegawai', 'ruangRawatInap')->latest()->orderBy('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

@@ -14,7 +14,7 @@ class DokterRepository extends BaseRepository implements DokterRepositoryInterfa
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return Dokter::with('spesialisasi')->select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
+        return Dokter::with('spesialisasi')->select($fields)->latest()->orderBy('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

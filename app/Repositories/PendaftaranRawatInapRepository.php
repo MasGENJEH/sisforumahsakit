@@ -14,7 +14,7 @@ class PendaftaranRawatInapRepository extends BaseRepository implements Pendaftar
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap')->latest()->orderBy('id')->cursorPaginate($perPage);
+        return PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap')->latest()->orderBy('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

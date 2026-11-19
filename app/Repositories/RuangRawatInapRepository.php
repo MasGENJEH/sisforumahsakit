@@ -14,6 +14,6 @@ class RuangRawatInapRepository extends BaseRepository implements RuangRawatInapR
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return RuangRawatInap::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
+        return RuangRawatInap::select($fields)->latest()->orderBy('id')->paginate($perPage);
     }
 }

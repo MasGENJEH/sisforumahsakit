@@ -20,7 +20,7 @@ class RuangRawatInapController extends Controller
     public function index()
     {
         $fields = ['*'];
-        $ruangRawatInap = $this->ruangRawatInapService->getAll($fields, 10);
+        $ruangRawatInap = $this->ruangRawatInapService->getAll($fields, 20);
 
         return RuangRawatInapResource::collection($ruangRawatInap);
     }

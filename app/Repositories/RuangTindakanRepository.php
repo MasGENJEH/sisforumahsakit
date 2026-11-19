@@ -14,6 +14,6 @@ class RuangTindakanRepository extends BaseRepository implements RuangTindakanRep
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return RuangTindakan::select($fields)->latest()->orderBy('id')->cursorPaginate($perPage);
+        return RuangTindakan::select($fields)->latest()->orderBy('id')->paginate($perPage);
     }
 }

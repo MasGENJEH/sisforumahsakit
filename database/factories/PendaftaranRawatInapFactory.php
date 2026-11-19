@@ -21,7 +21,7 @@ class PendaftaranRawatInapFactory extends Factory
             'dokter_pj_id'        => Dokter::factory(),
             'tgl_masuk'           => $masuk->format('Y-m-d'),
             'tgl_keluar'          => fake()->optional()->dateTimeBetween($masuk, '+1 month')?->format('Y-m-d'),
-            'status'              => fake()->randomElement(['Aktif', 'Keluar']),
+            'status'              => 'Dirawat',
         ];
     }
 }

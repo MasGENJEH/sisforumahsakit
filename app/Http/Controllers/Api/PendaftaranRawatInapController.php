@@ -7,7 +7,6 @@ use App\Http\Requests\PendaftaranRawatInapRequest;
 use App\Http\Resources\PendaftaranRawatInapResource;
 use App\Services\PendaftaranRawatInapService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Http\Request;
 
 class PendaftaranRawatInapController extends Controller
 {
@@ -21,7 +20,7 @@ class PendaftaranRawatInapController extends Controller
     public function index()
     {
         $fields = ['*'];
-        $pendaftaranRawatInaps = $this->pendaftaranRawatInapService->getAll($fields, 5);
+        $pendaftaranRawatInaps = $this->pendaftaranRawatInapService->getAll($fields, 20);
 
         return PendaftaranRawatInapResource::collection($pendaftaranRawatInaps);
     }

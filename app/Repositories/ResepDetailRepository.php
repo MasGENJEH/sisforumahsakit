@@ -20,7 +20,7 @@ class ResepDetailRepository extends BaseRepository implements ResepDetailReposit
             $query->where('resep_id', $filters['resep_id']);
         }
 
-        return $query->latest()->orderBy('id')->cursorPaginate($perPage);
+        return $query->latest()->orderBy('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

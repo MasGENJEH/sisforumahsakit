@@ -11,7 +11,7 @@ class RuangRawatInapFactory extends Factory
 
     public function definition(): array
     {
-        $kelas = fake()->randomElement(['VIP', 'Kelas I', 'Kelas II', 'Kelas III']);
+        $kelas = fake()->randomElement(['VVIP', 'VIP', 'Kelas 1', 'Kelas 2', 'Kelas 3']);
         return [
             'kode_ruang'     => 'RRI-' . fake()->unique()->numerify('###'),
             'nama_ruangan'   => 'Ruang ' . fake()->lastName(),
