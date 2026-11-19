@@ -34,13 +34,33 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function RuangRawatInapIndex() {
+  interface SummaryKelas {
+    kelas: string;
+    total_rooms: number;
+    total_kapasitas: number;
+    total_terisi: number;
+  }
+
   const [data, setData] = useState<RuangRawatInap[]>([]);
+  const [summaryData, setSummaryData] = useState<SummaryKelas[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({ current_page: 1, last_page: 1, per_page: 10, total: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const [deleteTarget, setDeleteTarget] = useState<RuangRawatInap | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  const fetchSummary = useCallback(() => {
+    fetch('/api/ruang-rawat-inap/summary')
+      .then((r) => r.json())
+      .then((json) => {
+        setSummaryData(json ?? []);
+      })
+      .catch(() => {
+        // Summary gagal tidak boleh menghentikan aplikasi; biarkan classSummary kosong
+        setSummaryData([]);
+      });
+  }, []);
 
   const fetchData = useCallback(() => {
     setLoading(true);
@@ -67,7 +87,8 @@ export default function RuangRawatInapIndex() {
 
   useEffect(() => {
     fetchData();
-  }, [fetchData]);
+    fetchSummary();
+  }, [fetchData, fetchSummary]);
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
@@ -81,6 +102,7 @@ export default function RuangRawatInapIndex() {
       if (res.ok) {
         setDeleteTarget(null);
         fetchData();
+        fetchSummary();
       } else {
         setError('Gagal menghapus ruang rawat inap');
         setDeleteTarget(null);
@@ -90,15 +112,15 @@ export default function RuangRawatInapIndex() {
     }
   };
 
-  // Group summary per class
+  // Group summary per class (from full dataset via summary endpoint)
   const classSummary = KELAS_RAWAT_INAP.map((kls) => {
-    const rooms = data.filter((r) => r.kelas === kls);
-    const totalKapasitas = rooms.reduce((acc, r) => acc + Number(r.kapasitas), 0);
-    const totalTerisi = rooms.reduce((acc, r) => acc + Number(r.terisi), 0);
+    const summary = summaryData.find((s) => s.kelas === kls);
+    const totalKapasitas = summary ? Number(summary.total_kapasitas) : 0;
+    const totalTerisi = summary ? Number(summary.total_terisi) : 0;
     const sisa = totalKapasitas - totalTerisi;
     return {
       kelas: kls,
-      totalRooms: rooms.length,
+      totalRooms: summary ? Number(summary.total_rooms) : 0,
       totalKapasitas,
       totalTerisi,
       sisa: Math.max(0, sisa),

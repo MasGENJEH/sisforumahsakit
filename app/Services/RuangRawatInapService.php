@@ -43,4 +43,9 @@ class RuangRawatInapService extends BaseService implements RuangRawatInapService
 
         return $this->ruangRawatInapRepository->update((int) $id, is_array($data) ? $data : []);
     }
+
+    public function getSummaryByKelas()
+    {
+        return $this->ruangRawatInapRepository->getSummaryByKelas();
+    }
 }

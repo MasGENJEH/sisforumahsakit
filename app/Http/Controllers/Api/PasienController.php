@@ -23,7 +23,7 @@ class PasienController extends Controller
     public function index()
     {
         $fields = ['*'];
-        $pasiens = $this->pasienService->getAll($fields, 5);
+        $pasiens = $this->pasienService->getAll($fields, 50);
 
         return PasienResource::collection($pasiens);
     }

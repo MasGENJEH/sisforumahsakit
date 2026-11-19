@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Plus, Eye } from 'lucide-react';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { formatDateTime } from '@/lib/utils';
+import { Pagination } from '@/components/shared/Pagination';
 import type { BreadcrumbItem } from '@/types';
 
 interface RawatInapItem {
@@ -40,23 +41,43 @@ export default function RawatInapIndex() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(1);
+
+  interface PaginationMeta {
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    total: number;
+  }
+
+  const [meta, setMeta] = useState<PaginationMeta>({ current_page: 1, last_page: 1, per_page: 15, total: 0 });
 
   const fetchData = useCallback(() => {
     setLoading(true);
     setError(null);
     const params = new URLSearchParams();
     if (statusFilter) params.set('status', statusFilter);
+    params.set('page', String(page));
 
     fetch(`/api/pendaftaran-rawat-inap?${params}`)
       .then((r) => r.json())
       .then((json) => {
         setData(json.data ?? json ?? []);
+        if (json.meta) setMeta(json.meta);
+        else if (json.current_page) {
+          setMeta({
+            current_page: json.current_page,
+            last_page: json.last_page,
+            per_page: json.per_page,
+            total: json.total,
+          });
+        }
       })
       .catch(() => {
         setError('Gagal memuat data pendaftaran rawat inap.');
       })
       .finally(() => setLoading(false));
-  }, [statusFilter]);
+  }, [statusFilter, page]);
 
   useEffect(() => {
     fetchData();
@@ -178,6 +199,12 @@ export default function RawatInapIndex() {
             </tbody>
           </table>
         </div>
+
+        {!loading && meta.last_page > 1 && (
+          <div className="mt-4 flex items-center justify-between">
+            <Pagination meta={meta} onPageChange={(p) => setPage(p)} />
+          </div>
+        )}
       </div>
     </AppLayout>
   );

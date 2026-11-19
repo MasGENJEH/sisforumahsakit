@@ -25,6 +25,13 @@ class RuangRawatInapController extends Controller
         return RuangRawatInapResource::collection($ruangRawatInap);
     }
 
+    public function summary()
+    {
+        $summary = $this->ruangRawatInapService->getSummaryByKelas();
+
+        return response()->json($summary);
+    }
+
     /**
      * Store a newly created resource in storage.
      */

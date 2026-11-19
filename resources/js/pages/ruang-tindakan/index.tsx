@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Plus, Pencil, Activity, Trash2 } from 'lucide-react';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { ConfirmModal } from '@/components/shared/ConfirmModal';
+import { Pagination } from '@/components/shared/Pagination';
 import type { BreadcrumbItem } from '@/types';
 
 interface RuangTindakan {
@@ -27,16 +28,38 @@ export default function RuangTindakanIndex() {
   const [error, setError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<RuangTindakan | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [page, setPage] = useState(1);
+
+  interface PaginationMeta {
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    total: number;
+  }
+
+  const [meta, setMeta] = useState<PaginationMeta>({ current_page: 1, last_page: 1, per_page: 15, total: 0 });
 
   const fetchData = useCallback(() => {
     setLoading(true);
     setError(null);
-    fetch('/api/ruang-tindakan')
+    const params = new URLSearchParams({ page: String(page) });
+    fetch(`/api/ruang-tindakan?${params}`)
       .then((r) => r.json())
-      .then((json) => setData(json.data ?? []))
+      .then((json) => {
+        setData(json.data ?? []);
+        if (json.meta) setMeta(json.meta);
+        else if (json.current_page) {
+          setMeta({
+            current_page: json.current_page,
+            last_page: json.last_page,
+            per_page: json.per_page,
+            total: json.total,
+          });
+        }
+      })
       .catch(() => setError('Gagal memuat data ruang tindakan'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [page]);
 
   useEffect(() => {
     fetchData();
@@ -148,6 +171,12 @@ export default function RuangTindakanIndex() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {!loading && meta.last_page > 1 && (
+          <div className="mt-4 flex items-center justify-between">
+            <Pagination meta={meta} onPageChange={(p) => setPage(p)} />
           </div>
         )}
       </div>

@@ -23,7 +23,7 @@ class DokterController extends Controller
     public function index()
     {
         $fields = ['*'];
-        $dokters = $this->dokterService->getAll($fields, 5);
+        $dokters = $this->dokterService->getAll($fields, 20);
 
         return DokterResource::collection($dokters);
     }

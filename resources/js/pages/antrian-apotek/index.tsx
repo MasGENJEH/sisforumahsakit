@@ -151,7 +151,7 @@ export default function AntrianApotekIndex() {
                 <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. Antrian</th>
                 <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Pasien</th>
                 <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Status</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Mulai Racik</th>
+                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Resep Masuk</th>
                 <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Selesai</th>
                 <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Apoteker</th>
                 <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>

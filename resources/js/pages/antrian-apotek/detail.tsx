@@ -386,7 +386,7 @@ export default function AntrianApotekDetail({ id }: Props) {
                 </span>
 
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">Waktu Mulai Diracik:</label>
+                  <label className="block text-xs text-slate-500 mb-1">Waktu Resep Masuk:</label>
                   <div className="text-sm font-mono text-slate-800 bg-slate-50 px-3 py-2 rounded border border-slate-200">
                     {waktuMulai ? formatDateTime(waktuMulai) : 'Belum dimulai'}
                   </div>

@@ -27,6 +27,7 @@ Route::apiResource('pegawai', PegawaiController::class);
 Route::apiResource('obat', ObatController::class);
 Route::apiResource('antrian-dokter', AntrianDokterController::class);
 Route::apiResource('spesialisasi', SpesialisasiController::class);
+Route::get('ruang-rawat-inap/summary', [RuangRawatInapController::class, 'summary']);
 Route::apiResource('ruang-rawat-inap', RuangRawatInapController::class);
 Route::apiResource('pasien-tindakan', PasienTindakanController::class);
 Route::apiResource('ruang-tindakan', RuangTindakanController::class);

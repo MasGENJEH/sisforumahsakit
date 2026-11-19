@@ -20,7 +20,7 @@ class PegawaiController extends Controller
     public function index()
     {
         $fields = ['*'];
-        $pegawais = $this->pegawaiService->getAll($fields, 5);
+        $pegawais = $this->pegawaiService->getAll($fields, 20);
 
         return PegawaiResource::collection($pegawais);
     }
