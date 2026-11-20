@@ -7,8 +7,8 @@ use App\Models\AntrianDokter;
 use App\Models\Dokter;
 use App\Models\Obat;
 use App\Models\Pasien;
-use App\Models\Pegawai;
 use App\Models\PasienTindakan;
+use App\Models\Pegawai;
 use App\Models\PegawaiRuangan;
 use App\Models\PendaftaranRawatInap;
 use App\Models\ResepDetail;
@@ -16,6 +16,7 @@ use App\Models\ResepObat;
 use App\Models\RuangRawatInap;
 use App\Models\RuangTindakan;
 use App\Models\Spesialisasi;
+use App\Models\User;
 use App\Policies\AntrianApotekPolicy;
 use App\Policies\AntrianDokterPolicy;
 use App\Policies\DokterPolicy;
@@ -64,24 +65,24 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         // Define Gates for role-based checks
-        \Illuminate\Support\Facades\Gate::define('isAdmin', function (Pegawai $pegawai) {
-            return $pegawai->isAdmin();
+        \Illuminate\Support\Facades\Gate::define('isAdmin', function (User $user) {
+            return $user->isAdmin();
         });
 
-        \Illuminate\Support\Facades\Gate::define('isDokter', function (Pegawai $pegawai) {
-            return $pegawai->hasRole('Dokter');
+        \Illuminate\Support\Facades\Gate::define('isDokter', function (User $user) {
+            return $user->hasRole('Dokter');
         });
 
-        \Illuminate\Support\Facades\Gate::define('isApoteker', function (Pegawai $pegawai) {
-            return $pegawai->hasRole('Apoteker');
+        \Illuminate\Support\Facades\Gate::define('isApoteker', function (User $user) {
+            return $user->hasRole('Apoteker');
         });
 
-        \Illuminate\Support\Facades\Gate::define('isPerawat', function (Pegawai $pegawai) {
-            return $pegawai->hasRole('Perawat');
+        \Illuminate\Support\Facades\Gate::define('isPerawat', function (User $user) {
+            return $user->hasRole('Perawat');
         });
 
-        \Illuminate\Support\Facades\Gate::define('isAdministrasi', function (Pegawai $pegawai) {
-            return $pegawai->hasRole('Administrasi');
+        \Illuminate\Support\Facades\Gate::define('isAdministrasi', function (User $user) {
+            return $user->hasRole('Administrasi');
         });
     }
 }

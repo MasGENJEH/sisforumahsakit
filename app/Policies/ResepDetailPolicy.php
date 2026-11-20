@@ -1,36 +1,36 @@
 <?php
 namespace App\Policies;
-use App\Models\Pegawai;
 use App\Models\ResepDetail;
+use App\Models\User;
 
 class ResepDetailPolicy
 {
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi']);
     }
-    public function view(Pegawai $pegawai, ResepDetail $resepDetail): bool
+    public function view(User $user, ResepDetail $resepDetail): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi']);
     }
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Dokter']);
     }
-    public function update(Pegawai $pegawai, ResepDetail $resepDetail): bool
+    public function update(User $user, ResepDetail $resepDetail): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Dokter']);
     }
-    public function delete(Pegawai $pegawai, ResepDetail $resepDetail): bool
+    public function delete(User $user, ResepDetail $resepDetail): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function restore(Pegawai $pegawai, ResepDetail $resepDetail): bool
+    public function restore(User $user, ResepDetail $resepDetail): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function forceDelete(Pegawai $pegawai, ResepDetail $resepDetail): bool
+    public function forceDelete(User $user, ResepDetail $resepDetail): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

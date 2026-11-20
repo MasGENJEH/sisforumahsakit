@@ -1,36 +1,36 @@
 <?php
 namespace App\Policies;
-use App\Models\Pegawai;
 use App\Models\RuangTindakan;
+use App\Models\User;
 
 class RuangTindakanPolicy
 {
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
     }
-    public function view(Pegawai $pegawai, RuangTindakan $ruangTindakan): bool
+    public function view(User $user, RuangTindakan $ruangTindakan): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
     }
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function update(Pegawai $pegawai, RuangTindakan $ruangTindakan): bool
+    public function update(User $user, RuangTindakan $ruangTindakan): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function delete(Pegawai $pegawai, RuangTindakan $ruangTindakan): bool
+    public function delete(User $user, RuangTindakan $ruangTindakan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function restore(Pegawai $pegawai, RuangTindakan $ruangTindakan): bool
+    public function restore(User $user, RuangTindakan $ruangTindakan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function forceDelete(Pegawai $pegawai, RuangTindakan $ruangTindakan): bool
+    public function forceDelete(User $user, RuangTindakan $ruangTindakan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

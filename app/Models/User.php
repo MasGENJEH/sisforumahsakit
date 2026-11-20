@@ -24,6 +24,19 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $appends = [
+        'role',
+        'nama',
+    ];
+
+    /**
+     * Get the nama attribute (alias for name).
+     */
+    public function getNamaAttribute(): string
+    {
+        return $this->attributes['nama'] ?? $this->attributes['name'] ?? '';
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -35,5 +48,67 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the role attribute based on related pegawai jabatan or dokter.
+     */
+    public function getRoleAttribute(): ?string
+    {
+        if ($this->dokter) {
+            return 'Dokter';
+        }
+
+        if ($this->pegawai) {
+            return $this->pegawai->jabatan;
+        }
+
+        return null;
+    }
+
+    /**
+     * Check if the user has a specific role.
+     */
+    public function hasRole(string $role): bool
+    {
+        return strtolower($this->role) === strtolower($role);
+    }
+
+    /**
+     * Check if the user has any of the given roles.
+     */
+    public function hasAnyRole(array $roles): bool
+    {
+        foreach ($roles as $role) {
+            if ($this->hasRole($role)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Check if the user is an admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->hasRole('Admin');
+    }
+
+    /**
+     * Get the pegawai associated with the user.
+     */
+    public function pegawai()
+    {
+        return $this->hasOne(Pegawai::class, 'user_id');
+    }
+
+    /**
+     * Get the dokter associated with the user.
+     */
+    public function dokter()
+    {
+        return $this->hasOne(Dokter::class, 'user_id');
     }
 }

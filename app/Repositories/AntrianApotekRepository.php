@@ -37,4 +37,40 @@ class AntrianApotekRepository extends BaseRepository implements AntrianApotekRep
     {
         return AntrianApotek::with('resepObat', 'pasien', 'pegawai')->select($fields)->findOrFail($id);
     }
+
+    public function getDisplayApotekData(?string $date = null): array
+    {
+        $targetDate = $date ?: date('Y-m-d');
+
+        $siapDiambilAktif = AntrianApotek::with('pasien', 'pegawai')
+            ->whereDate('created_at', $targetDate)
+            ->where('status', 'Siap Diambil')
+            ->latest('updated_at')
+            ->first();
+
+        $menunggu = AntrianApotek::with('pasien', 'pegawai')
+            ->whereDate('created_at', $targetDate)
+            ->whereIn('status', ['Menunggu Racik', 'Diproses'])
+            ->orderBy('id', 'asc')
+            ->limit(4)
+            ->get();
+
+        $riwayatQuery = AntrianApotek::with('pasien', 'pegawai')
+            ->whereDate('created_at', $targetDate);
+
+        if ($siapDiambilAktif) {
+            $riwayatQuery->where('id', '!=', $siapDiambilAktif->id);
+        }
+
+        $riwayat = $riwayatQuery->whereIn('status', ['Siap Diambil', 'Selesai'])
+            ->latest('updated_at')
+            ->limit(4)
+            ->get();
+
+        return [
+            'siap_diambil_aktif' => $siapDiambilAktif,
+            'menunggu' => $menunggu,
+            'siap_diambil_riwayat' => $riwayat,
+        ];
+    }
 }

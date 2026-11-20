@@ -57,7 +57,9 @@ export interface Obat {
 export type StatusAntrian =
     | 'Menunggu'
     | 'Dipanggil'
+    | 'Diproses'
     | 'Selesai'
+    | 'Dilewati'
     | 'Batal';
 
 export interface AntrianDokter {

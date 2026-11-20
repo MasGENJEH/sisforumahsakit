@@ -3,42 +3,42 @@
 namespace App\Policies;
 
 use App\Models\PasienTindakan;
-use App\Models\Pegawai;
+use App\Models\User;
 
 class PasienTindakanPolicy
 {
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
     }
 
-    public function view(Pegawai $pegawai, PasienTindakan $pasienTindakan): bool
+    public function view(User $user, PasienTindakan $pasienTindakan): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
     }
 
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat']);
     }
 
-    public function update(Pegawai $pegawai, PasienTindakan $pasienTindakan): bool
+    public function update(User $user, PasienTindakan $pasienTindakan): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat']);
     }
 
-    public function delete(Pegawai $pegawai, PasienTindakan $pasienTindakan): bool
+    public function delete(User $user, PasienTindakan $pasienTindakan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 
-    public function restore(Pegawai $pegawai, PasienTindakan $pasienTindakan): bool
+    public function restore(User $user, PasienTindakan $pasienTindakan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 
-    public function forceDelete(Pegawai $pegawai, PasienTindakan $pasienTindakan): bool
+    public function forceDelete(User $user, PasienTindakan $pasienTindakan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

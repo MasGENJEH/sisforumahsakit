@@ -157,7 +157,7 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
                                 <Button variant="ghost" className="size-10 rounded-full p-1">
                                     <Avatar className="size-8 overflow-hidden rounded-full">
                                         <AvatarFallback className="rounded-lg bg-neutral-200 text-foreground dark:bg-secondary dark:text-[#DBEDF3]">
-                                            {getInitials(auth.user.nama)}
+                                            {getInitials(auth.user?.nama || auth.user?.name || auth.user?.email || '')}
                                         </AvatarFallback>
                                     </Avatar>
                                 </Button>

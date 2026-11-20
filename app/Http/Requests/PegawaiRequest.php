@@ -22,9 +22,13 @@ class PegawaiRequest extends FormRequest
      */
     public function rules(): array
     {
-        $pegawaiId = $this->route('pegawai') ? $this->route('pegawai')->id ?? $this->route('pegawai') : null;
+         $pegawaiId = $this->route('pegawai') ? $this->route('pegawai')->id ?? $this->route('pegawai') : null;
 
         return [
+            'user_id' => [
+                'nullable',
+                'exists:users,id',
+            ],
             'nip' => [
                 'required',
                 'string',
@@ -37,7 +41,7 @@ class PegawaiRequest extends FormRequest
                 'required',
                 'string',
                 'max:15',
-                'regex:/^([0-9\s\-\+\(\)]*)$/',
+                'regex:/^([0-9\-\+\(\)]*)$/',
             ],
             'email' => [
                 'required',
@@ -45,29 +49,22 @@ class PegawaiRequest extends FormRequest
                 'max:100',
                 Rule::unique('pegawai', 'email')->ignore($pegawaiId),
             ],
-            'password' => [
-                $this->isMethod('post') ? 'required' : 'nullable',
-                'string',
-                'min:8',
-            ],
         ];
     }
 
     public function attributes(): array
     {
         return [
+            'user_id' => 'User',
             'nip' => 'Nomor Induk Pegawai',
             'nama' => 'Nama Pegawai',
             'jabatan' => 'Jabatan Pegawai',
             'no_hp' => 'Nomor HP',
             'email' => 'Alamat Email',
-            'password' => 'Kata Sandi',
         ];
     }
 
-    /**
-     * Kustomisasi pesan validasi.
-     */
+    /** Kustomisasi pesan validasi. */
     public function messages(): array
     {
         return [
@@ -75,6 +72,7 @@ class PegawaiRequest extends FormRequest
             'unique' => ':attribute sudah terdaftar di sistem.',
             'in' => ':attribute yang dipilih tidak valid (Admin, Resepsionis, Apoteker, Perawat).',
             'regex' => 'Format :attribute tidak valid.',
+            'exists' => ':attribute tidak valid.',
         ];
     }
 }

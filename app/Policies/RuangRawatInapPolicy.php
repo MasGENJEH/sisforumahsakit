@@ -1,36 +1,36 @@
 <?php
 namespace App\Policies;
-use App\Models\Pegawai;
 use App\Models\RuangRawatInap;
+use App\Models\User;
 
 class RuangRawatInapPolicy
 {
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker']);
     }
-    public function view(Pegawai $pegawai, RuangRawatInap $ruangRawatInap): bool
+    public function view(User $user, RuangRawatInap $ruangRawatInap): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker']);
     }
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function update(Pegawai $pegawai, RuangRawatInap $ruangRawatInap): bool
+    public function update(User $user, RuangRawatInap $ruangRawatInap): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function delete(Pegawai $pegawai, RuangRawatInap $ruangRawatInap): bool
+    public function delete(User $user, RuangRawatInap $ruangRawatInap): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function restore(Pegawai $pegawai, RuangRawatInap $ruangRawatInap): bool
+    public function restore(User $user, RuangRawatInap $ruangRawatInap): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function forceDelete(Pegawai $pegawai, RuangRawatInap $ruangRawatInap): bool
+    public function forceDelete(User $user, RuangRawatInap $ruangRawatInap): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

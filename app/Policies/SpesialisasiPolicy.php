@@ -1,36 +1,36 @@
 <?php
 namespace App\Policies;
-use App\Models\Pegawai;
 use App\Models\Spesialisasi;
+use App\Models\User;
 
 class SpesialisasiPolicy
 {
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Perawat', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Perawat', 'Apoteker']);
     }
-    public function view(Pegawai $pegawai, Spesialisasi $spesialisasi): bool
+    public function view(User $user, Spesialisasi $spesialisasi): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Perawat', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Perawat', 'Apoteker']);
     }
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function update(Pegawai $pegawai, Spesialisasi $spesialisasi): bool
+    public function update(User $user, Spesialisasi $spesialisasi): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function delete(Pegawai $pegawai, Spesialisasi $spesialisasi): bool
+    public function delete(User $user, Spesialisasi $spesialisasi): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function restore(Pegawai $pegawai, Spesialisasi $spesialisasi): bool
+    public function restore(User $user, Spesialisasi $spesialisasi): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function forceDelete(Pegawai $pegawai, Spesialisasi $spesialisasi): bool
+    public function forceDelete(User $user, Spesialisasi $spesialisasi): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

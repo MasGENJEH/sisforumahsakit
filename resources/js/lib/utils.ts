@@ -53,6 +53,7 @@ export function getStatusColor(status: string): string {
         case 'Selesai':
             return 'bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600';
         case 'Batal':
+        case 'Dilewati':
         case 'Pemeliharaan':
             return 'bg-red-100 text-red-950 border-red-400 dark:bg-red-950/80 dark:text-red-200 dark:border-red-600';
         case 'Tersedia':

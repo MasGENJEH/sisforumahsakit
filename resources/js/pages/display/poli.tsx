@@ -1,0 +1,537 @@
+import { useEffect, useState, useRef, useCallback } from 'react';
+import { Head, Link } from '@inertiajs/react';
+import {
+  Volume2,
+  VolumeX,
+  Maximize2,
+  Minimize2,
+  Clock,
+  Calendar,
+  Building2,
+  Stethoscope,
+  Users,
+  Radio,
+  ArrowRight,
+  AlertCircle,
+} from 'lucide-react';
+
+interface Pasien {
+  id: number;
+  nama: string;
+  no_rm?: string;
+}
+
+interface Spesialisasi {
+  id: number;
+  nama_spesialisasi: string;
+}
+
+interface Dokter {
+  id: number;
+  nama: string;
+  sip: string;
+  spesialisasi?: Spesialisasi;
+}
+
+interface AntrianItem {
+  id: number;
+  no_antrian: string;
+  status: string;
+  pasien?: Pasien;
+}
+
+interface SinglePoliData {
+  dokter: Dokter | null;
+  dipanggil_aktif: AntrianItem | null;
+  menunggu: AntrianItem[];
+  dipanggil_riwayat: AntrianItem[];
+}
+
+interface MultiPoliItem {
+  dokter: Dokter;
+  dipanggil_aktif: AntrianItem | null;
+  menunggu_count: number;
+  menunggu: AntrianItem[];
+}
+
+interface Props {
+  dokterId?: string | number | null;
+}
+
+export default function DisplayPoli({ dokterId }: Props) {
+  const [data, setData] = useState<SinglePoliData | null>(null);
+  const [multiData, setMultiData] = useState<MultiPoliItem[] | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [currentTime, setCurrentTime] = useState<Date>(new Date());
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+
+  const prevCalledNumberRef = useRef<string | null>(null);
+
+  // Live ticking clock
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Audio Chime synthesizer for hospital queue calls
+  const playCallChime = useCallback(() => {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const audioCtx = new AudioCtx();
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const osc3 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = 'triangle';
+      osc2.type = 'triangle';
+      osc3.type = 'sine';
+
+      // 3-tone hospital chime: G4 (392.00Hz) -> B4 (493.88Hz) -> D5 (587.33Hz)
+      const now = audioCtx.currentTime;
+      osc1.frequency.setValueAtTime(392.00, now);
+      osc2.frequency.setValueAtTime(493.88, now + 0.2);
+      osc3.frequency.setValueAtTime(587.33, now + 0.4);
+
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      osc3.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc1.stop(now + 0.25);
+      osc2.start(now + 0.2);
+      osc2.stop(now + 0.45);
+      osc3.start(now + 0.4);
+      osc3.stop(now + 1.2);
+    } catch {
+      // Audio autoplay blocked by browser policy
+    }
+  }, [soundEnabled]);
+
+  const fetchData = useCallback(() => {
+    const url = dokterId ? `/api/display/poli?dokter_id=${dokterId}` : '/api/display/poli/semua';
+    fetch(url, { headers: { 'Accept': 'application/json' } })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Gagal memuat data antrian poliklinik');
+        }
+        return res.json();
+      })
+      .then((json) => {
+        setError(null);
+        if (dokterId) {
+          setData(json);
+          const newCalledNumber = json.dipanggil_aktif?.no_antrian || null;
+          if (newCalledNumber && newCalledNumber !== prevCalledNumberRef.current) {
+            if (prevCalledNumberRef.current !== null) {
+              playCallChime();
+            }
+            prevCalledNumberRef.current = newCalledNumber;
+          }
+        } else {
+          setMultiData(json);
+        }
+      })
+      .catch((err) => {
+        setError(err.message || 'Koneksi terputus. Mencoba menghubungkan kembali...');
+      })
+      .finally(() => setLoading(false));
+  }, [dokterId, playCallChime]);
+
+  // Polling every 5 seconds
+  useEffect(() => {
+    fetchData();
+    const interval = setInterval(fetchData, 5000);
+    return () => clearInterval(interval);
+  }, [fetchData]);
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+      setIsFullscreen(true);
+    } else {
+      document.exitFullscreen().catch(() => {});
+      setIsFullscreen(false);
+    }
+  };
+
+  const formattedTime = currentTime.toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+
+  const formattedDate = currentTime.toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between overflow-x-hidden font-sans select-none antialiased">
+      <Head title="Layar Display Panggilan Antrian Poli" />
+
+      {/* Top Header Bar */}
+      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
+        <div className="flex items-center gap-4">
+          <div className="size-12 rounded-xl bg-teal-700 flex items-center justify-center text-white shadow-xs">
+            <Building2 className="size-6" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold tracking-wider uppercase text-teal-800">
+                Sistem Panggilan Antrian Pasien
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                <span className="size-2 rounded-full bg-teal-600" />
+                Terhubung
+              </span>
+            </div>
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+              RS UMAH SAKIT: {dokterId && data?.dokter?.spesialisasi ? data.dokter.spesialisasi.nama_spesialisasi : 'POLIKLINIK RAWAT JALAN'}
+            </h1>
+          </div>
+        </div>
+
+        {/* Doctor Info & Control Buttons */}
+        <div className="flex items-center gap-4">
+          {dokterId && data?.dokter && (
+            <div className="hidden md:flex flex-col text-right">
+              <span className="text-sm font-bold text-slate-900">{data.dokter.nama}</span>
+              <span className="text-xs text-slate-500 font-mono">SIP: {data.dokter.sip}</span>
+            </div>
+          )}
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 cursor-pointer"
+              aria-label={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel'}
+              title={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel (Klik untuk mengaktifkan)'}
+            >
+              {soundEnabled ? (
+                <>
+                  <Volume2 className="size-4 text-teal-700" />
+                  <span className="hidden sm:inline">Suara Aktif</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="size-4 text-slate-400" />
+                  <span className="hidden sm:inline">Suara Nonaktif</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 cursor-pointer"
+              aria-label={isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
+              title="Layar Penuh (Fullscreen)"
+            >
+              {isFullscreen ? (
+                <>
+                  <Minimize2 className="size-4" />
+                  <span className="hidden sm:inline">Keluar</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="size-4" />
+                  <span className="hidden sm:inline">Layar Penuh</span>
+                </>
+              )}
+            </button>
+
+            {dokterId && (
+              <Link
+                href="/display/poli"
+                className="min-h-[44px] px-3.5 py-2 text-xs font-semibold rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
+              >
+                Semua Poli
+              </Link>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Network Alert (Error State) */}
+      {error && (
+        <div className="bg-amber-50 border-b border-amber-300 px-6 py-2.5 text-xs text-amber-900 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="size-4 text-amber-700 shrink-0" />
+            <span className="font-medium">{error}</span>
+          </div>
+          <span className="text-[11px] text-amber-800">Menghubungkan ulang otomatis...</span>
+        </div>
+      )}
+
+      {/* Main Display Body */}
+      <main className="flex-1 p-4 md:p-6 lg:p-8 flex flex-col justify-center max-w-[1920px] mx-auto w-full">
+        {dokterId ? (
+          /* ======================================================== */
+          /* SINGLE DOCTOR DISPLAY (Dedicated Room Display Screen)    */
+          /* ======================================================== */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Column 1: Waiting Queue (4 nomor sebelum/menunggu) */}
+            <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
+              <div>
+                <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+                  <div className="flex items-center gap-2">
+                    <div className="size-2.5 rounded-full bg-amber-500" />
+                    <h2 className="font-bold text-sm tracking-wide uppercase text-slate-800">
+                      Antrian Menunggu
+                    </h2>
+                  </div>
+                  <span className="text-xs font-medium text-slate-500">4 Antrian Berikutnya</span>
+                </div>
+
+                <div className="mt-4 space-y-3">
+                  {data?.menunggu && data.menunggu.length > 0 ? (
+                    data.menunggu.slice(0, 4).map((item, idx) => (
+                      <div
+                        key={item.id}
+                        className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between transition-colors"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="size-7 rounded-lg bg-white border border-slate-300 font-bold text-xs flex items-center justify-center text-slate-700 shrink-0">
+                            {idx + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <span className="text-2xl font-black font-mono text-slate-900 tracking-wider block">
+                              {item.no_antrian}
+                            </span>
+                            <p className="text-xs text-slate-600 font-medium truncate max-w-[140px]">
+                              {item.pasien?.nama ?? 'Pasien'}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-300 shrink-0">
+                          Menunggu
+                        </span>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-12 text-slate-400 text-sm">
+                      <Users className="size-8 mx-auto mb-2 opacity-40 text-slate-400" />
+                      <p className="font-medium text-slate-600">Tidak ada antrian menunggu</p>
+                      <p className="text-xs text-slate-400 mt-1">Semua antrian telah dipanggil atau belum ada pasien baru.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+                Harap bersiap jika nomor antrian Anda tertera di atas.
+              </div>
+            </div>
+
+            {/* Column 2: Currently Called Number (NOMOR PALING BESAR) */}
+            <div className="lg:col-span-6 bg-white border-2 border-teal-600/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden">
+              <div className="w-full">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-300 text-teal-800 font-bold text-xs tracking-wider uppercase">
+                  <Radio className="size-3.5 text-teal-700" />
+                  Nomor Antrian Dipanggil
+                </div>
+                <h2 className="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wide mt-2">
+                  {data?.dokter?.spesialisasi?.nama_spesialisasi ?? 'Ruang Poliklinik'}
+                </h2>
+              </div>
+
+              {/* The Grand Highlighted Number */}
+              <div className="my-6 md:my-8 w-full">
+                {data?.dipanggil_aktif ? (
+                  <div className="space-y-3">
+                    <div className="text-8xl sm:text-9xl md:text-[11rem] lg:text-[12rem] font-black font-mono tracking-tighter text-teal-700 leading-none py-1 select-all">
+                      {data.dipanggil_aktif.no_antrian}
+                    </div>
+
+                    <div className="pt-2">
+                      <div className="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                        {data.dipanggil_aktif.pasien?.nama ?? 'Nama Pasien'}
+                      </div>
+                      <div className="inline-block mt-3 px-5 py-2 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-sm md:text-base font-bold">
+                        Silakan Masuk ke Ruang Pemeriksaan Dokter
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="py-12 space-y-3">
+                    <div className="size-16 rounded-2xl bg-slate-100 mx-auto flex items-center justify-center text-slate-400">
+                      <Stethoscope className="size-8" />
+                    </div>
+                    <div className="text-2xl font-bold text-slate-700">
+                      Menunggu Panggilan Dokter
+                    </div>
+                    <p className="text-xs md:text-sm text-slate-500 max-w-sm mx-auto">
+                      Dokter belum memanggil antrian berikutnya. Harap menunggu dengan tertib di ruang tunggu.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Doctor Name at Bottom of Center Card */}
+              <div className="w-full pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
+                <span>Dokter Pemeriksa:</span>
+                <span className="font-bold text-slate-900 text-sm">
+                  {data?.dokter?.nama ?? '-'}
+                </span>
+              </div>
+            </div>
+
+            {/* Column 3: Called History (Maks 4 nomor status Dipanggil/Diproses) */}
+            <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
+              <div>
+                <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+                  <div className="flex items-center gap-2">
+                    <div className="size-2.5 rounded-full bg-teal-600" />
+                    <h2 className="font-bold text-sm tracking-wide uppercase text-slate-800">
+                      Riwayat Panggilan
+                    </h2>
+                  </div>
+                  <span className="text-xs font-medium text-slate-500">4 Nomor Terakhir</span>
+                </div>
+
+                <div className="mt-4 space-y-3">
+                  {data?.dipanggil_riwayat && data.dipanggil_riwayat.length > 0 ? (
+                    data.dipanggil_riwayat.slice(0, 4).map((item) => (
+                      <div
+                        key={item.id}
+                        className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between"
+                      >
+                        <div className="min-w-0">
+                          <span className="text-2xl font-black font-mono text-slate-800 tracking-wider block">
+                            {item.no_antrian}
+                          </span>
+                          <p className="text-xs text-slate-600 font-medium truncate max-w-[140px]">
+                            {item.pasien?.nama ?? 'Pasien'}
+                          </p>
+                        </div>
+                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-300 shrink-0">
+                          {item.status}
+                        </span>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-12 text-slate-400 text-sm">
+                      <Clock className="size-8 mx-auto mb-2 opacity-40 text-slate-400" />
+                      <p className="font-medium text-slate-600">Belum ada riwayat panggilan</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+                Pasien yang telah dipanggil sebelumnya.
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* ======================================================== */
+          /* MULTI-POLIKLINIK OVERVIEW GRID (Public Multi-TV screen)  */
+          /* ======================================================== */
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Status Antrian Seluruh Poliklinik</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Pilih salah satu poliklinik untuk membuka layar display per-ruangan dokter</p>
+              </div>
+              <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shadow-2xs">
+                Total {multiData?.length ?? 0} Dokter Bertugas
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {multiData && multiData.length > 0 ? (
+                multiData.map((item) => (
+                  <Link
+                    key={item.dokter.id}
+                    href={`/display/poli/${item.dokter.id}`}
+                    className="group bg-white border border-slate-200 hover:border-teal-600 rounded-2xl p-5 flex flex-col justify-between transition-all hover:shadow-md cursor-pointer relative overflow-hidden"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
+                          {item.dokter.spesialisasi?.nama_spesialisasi ?? 'Poli Spesialis'}
+                        </span>
+                        <ArrowRight className="size-4 text-slate-400 group-hover:text-teal-700 transition-colors" />
+                      </div>
+                      <h3 className="font-bold text-slate-900 text-base truncate group-hover:text-teal-700 mt-1">
+                        {item.dokter.nama}
+                      </h3>
+                    </div>
+
+                    {/* Active Called Queue Card */}
+                    <div className="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                        Sedang Dipanggil
+                      </span>
+                      {item.dipanggil_aktif ? (
+                        <>
+                          <div className="text-4xl font-black font-mono text-teal-700">
+                            {item.dipanggil_aktif.no_antrian}
+                          </div>
+                          <p className="text-xs text-slate-700 font-medium truncate mt-1">
+                            {item.dipanggil_aktif.pasien?.nama}
+                          </p>
+                        </>
+                      ) : (
+                        <div className="text-slate-400 font-medium text-sm py-2">
+                          Belum Ada Panggilan
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs text-slate-600 border-t border-slate-100 pt-3">
+                      <span>Antrian Menunggu:</span>
+                      <span className="font-bold text-amber-700 font-mono text-sm">
+                        {item.menunggu_count} Pasien
+                      </span>
+                    </div>
+                  </Link>
+                ))
+              ) : (
+                <div className="col-span-full py-16 text-center text-slate-400 bg-white border border-slate-200 rounded-2xl">
+                  <Stethoscope className="size-12 mx-auto mb-3 opacity-40 text-slate-400" />
+                  <p className="font-medium text-slate-600">Belum ada dokter yang bertugas hari ini</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Bottom Footer Info Bar */}
+      <footer className="bg-white border-t border-slate-200 px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs text-slate-600 font-medium shadow-2xs">
+        <div className="flex items-center gap-3">
+          <span className="font-bold text-teal-800 uppercase tracking-wider shrink-0">
+            Informasi Pelayanan:
+          </span>
+          <span className="truncate max-w-3xl text-slate-700">
+            Harap memperhatikan nomor antrian dan segera menuju ruang poliklinik ketika nomor Anda dipanggil oleh dokter pemeriksa.
+          </span>
+        </div>
+
+        <div className="flex items-center gap-4 shrink-0 font-mono">
+          <div className="flex items-center gap-1.5 text-slate-700 font-medium">
+            <Calendar className="size-3.5 text-teal-700" />
+            <span>{formattedDate}</span>
+          </div>
+          <div className="flex items-center gap-1.5 text-teal-800 font-bold text-sm">
+            <Clock className="size-3.5 text-teal-700" />
+            <span>{formattedTime} WIB</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -3,33 +3,39 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class Pegawai extends Authenticatable
+class Pegawai extends Model
 {
     use HasFactory, Notifiable, SoftDeletes;
 
     protected $table = 'pegawai';
 
     protected $fillable = [
+        'user_id',
         'nip',
         'nama',
         'jabatan',
         'no_hp',
         'email',
-        'password',
     ];
 
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = [];
 
     protected $appends = [
         'role',
+        'name',
     ];
+
+    /**
+     * Get the name attribute (alias for nama).
+     */
+    public function getNameAttribute(): string
+    {
+        return $this->attributes['nama'] ?? '';
+    }
 
     /**
      * Get the role attribute (alias for jabatan).
@@ -46,9 +52,7 @@ class Pegawai extends Authenticatable
      */
     protected function casts(): array
     {
-        return [
-            'password' => 'hashed',
-        ];
+        return [];
     }
 
     /**
@@ -81,9 +85,22 @@ class Pegawai extends Authenticatable
         return $this->hasRole('Admin');
     }
 
+    /**
+     * Get the user associated with the pegawai.
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function antrianApotek()
     {
         return $this->hasMany(AntrianApotek::class);
+    }
+
+    public function dokter()
+    {
+        return $this->hasOne(Dokter::class);
     }
 
     public function pegawaiRuangan()

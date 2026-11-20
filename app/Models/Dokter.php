@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Dokter extends Model
 {
@@ -13,6 +13,8 @@ class Dokter extends Model
     protected $table = 'dokter';
 
     protected $fillable = [
+        'user_id',
+        'pegawai_id',
         'spesialisasi_id',
         'sip',
         'nama',
@@ -23,6 +25,19 @@ class Dokter extends Model
     protected $casts = [
         'jadwal_praktik' => 'array',
     ];
+
+    /**
+     * Get the user associated with the dokter.
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function pegawai()
+    {
+        return $this->belongsTo(Pegawai::class);
+    }
 
     public function antrianDokter()
     {

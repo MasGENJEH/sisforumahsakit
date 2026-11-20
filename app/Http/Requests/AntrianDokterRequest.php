@@ -43,7 +43,7 @@ class AntrianDokterRequest extends FormRequest
             'tanggal_kunjungan' => ['required'],
             'keluhan' => ['required', 'string'],
             'diagnosa' => ['nullable', 'string'],
-            'status' => ['nullable', 'in:Menunggu,Dipanggil,Selesai,Batal'],
+            'status' => ['nullable', 'in:Menunggu,Dipanggil,Diproses,Selesai,Dilewati,Batal'],
         ];
 
         if ($this->isMethod('put') || $this->isMethod('patch')) {

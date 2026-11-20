@@ -1,36 +1,36 @@
 <?php
 namespace App\Policies;
-use App\Models\Pegawai;
 use App\Models\PendaftaranRawatInap;
+use App\Models\User;
 
 class PendaftaranRawatInapPolicy
 {
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
     }
-    public function view(Pegawai $pegawai, PendaftaranRawatInap $pendaftaranRawatInap): bool
+    public function view(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
     }
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
     }
-    public function update(Pegawai $pegawai, PendaftaranRawatInap $pendaftaranRawatInap): bool
+    public function update(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function delete(Pegawai $pegawai, PendaftaranRawatInap $pendaftaranRawatInap): bool
+    public function delete(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function restore(Pegawai $pegawai, PendaftaranRawatInap $pendaftaranRawatInap): bool
+    public function restore(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function forceDelete(Pegawai $pegawai, PendaftaranRawatInap $pendaftaranRawatInap): bool
+    public function forceDelete(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

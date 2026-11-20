@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pegawai;
+use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,19 +33,28 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'nama' => 'required|string|max:255',
-            'email' => 'required|string|lowercase|email|max:255|unique:'.Pegawai::class,
+            'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $pegawai = Pegawai::create([
-            'nama' => $request->nama,
+        $user = User::create([
+            'name' => $request->nama,
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);
 
-        event(new Registered($pegawai));
+        $pegawai = Pegawai::create([
+            'user_id' => $user->id,
+            'nama' => $request->nama,
+            'email' => $request->email,
+            'jabatan' => 'Resepsionis',
+            'nip' => 'OTOMATIS-' . strtoupper(substr('Resepsionis', 0, 3)),
+            'no_hp' => '08' . substr(md5($request->email), 0, 8),
+        ]);
 
-        Auth::login($pegawai);
+        event(new Registered($user));
+
+        Auth::login($user);
 
         return to_route('dashboard');
     }

@@ -24,8 +24,10 @@ import {
     FileText,
     HeartPulse,
     LayoutDashboard,
+    Monitor,
     Pill,
     Stethoscope,
+    Tv,
     UserCheck,
     UserPlus,
     Users,
@@ -46,6 +48,11 @@ const navGroups: NavGroup[] = [
     {
         title: 'Rawat Jalan',
         items: [
+            {
+                title: 'Panggil Pasien',
+                url: '/dashboard-dokter',
+                icon: Stethoscope,
+            },
             {
                 title: 'Antrian Dokter',
                 url: '/antrian-dokter',
@@ -105,6 +112,21 @@ const navGroups: NavGroup[] = [
                 title: 'Pendaftaran Rawat Inap',
                 url: '/rawat-inap',
                 icon: UserPlus,
+            },
+        ],
+    },
+    {
+        title: 'Layar Display',
+        items: [
+            {
+                title: 'Display Poli',
+                url: '/display/poli',
+                icon: Monitor,
+            },
+            {
+                title: 'Display Apotek',
+                url: '/display/apotek',
+                icon: Tv,
             },
         ],
     },

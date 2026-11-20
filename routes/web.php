@@ -7,10 +7,19 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
+// Display Publik (Tanpa Autentikasi)
+Route::get('display/poli/{dokter_id?}', fn($dokter_id = null) => Inertia::render('display/poli', ['dokterId' => $dokter_id]))->name('display.poli');
+Route::get('display/apotek', fn() => Inertia::render('display/apotek'))->name('display.apotek');
+
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
+
+    // Dashboard Dokter (Khusus Dokter & Admin)
+    Route::get('dashboard-dokter', fn() => Inertia::render('dashboard-dokter/index'))
+        ->middleware('role:Dokter,Admin')
+        ->name('dashboard-dokter.index');
 
     // Pasien
     Route::get('pasien', fn() => Inertia::render('pasien/index'))->name('pasien.index');

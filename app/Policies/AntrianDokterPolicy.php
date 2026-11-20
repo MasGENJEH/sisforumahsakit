@@ -3,63 +3,63 @@
 namespace App\Policies;
 
 use App\Models\AntrianDokter;
-use App\Models\Pegawai;
+use App\Models\User;
 
 class AntrianDokterPolicy
 {
     /**
      * Determine whether the user can view any models.
      */
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
     }
 
     /**
      * Determine whether the user can view the model.
      */
-    public function view(Pegawai $pegawai, AntrianDokter $antrianDokter): bool
+    public function view(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
     }
 
     /**
      * Determine whether the user can create models.
      */
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
     }
 
     /**
      * Determine whether the user can update the model.
      */
-    public function update(Pegawai $pegawai, AntrianDokter $antrianDokter): bool
+    public function update(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(Pegawai $pegawai, AntrianDokter $antrianDokter): bool
+    public function delete(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(Pegawai $pegawai, AntrianDokter $antrianDokter): bool
+    public function restore(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(Pegawai $pegawai, AntrianDokter $antrianDokter): bool
+    public function forceDelete(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

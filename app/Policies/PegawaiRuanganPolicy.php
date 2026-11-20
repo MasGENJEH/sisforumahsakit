@@ -1,36 +1,36 @@
 <?php
 namespace App\Policies;
-use App\Models\Pegawai;
 use App\Models\PegawaiRuangan;
+use App\Models\User;
 
 class PegawaiRuanganPolicy
 {
-    public function viewAny(Pegawai $pegawai): bool
+    public function viewAny(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Perawat', 'Administrasi']);
     }
-    public function view(Pegawai $pegawai, PegawaiRuangan $pegawaiRuangan): bool
+    public function view(User $user, PegawaiRuangan $pegawaiRuangan): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Perawat', 'Administrasi']);
     }
-    public function create(Pegawai $pegawai): bool
+    public function create(User $user): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function update(Pegawai $pegawai, PegawaiRuangan $pegawaiRuangan): bool
+    public function update(User $user, PegawaiRuangan $pegawaiRuangan): bool
     {
-        return $pegawai->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi']);
     }
-    public function delete(Pegawai $pegawai, PegawaiRuangan $pegawaiRuangan): bool
+    public function delete(User $user, PegawaiRuangan $pegawaiRuangan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function restore(Pegawai $pegawai, PegawaiRuangan $pegawaiRuangan): bool
+    public function restore(User $user, PegawaiRuangan $pegawaiRuangan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
-    public function forceDelete(Pegawai $pegawai, PegawaiRuangan $pegawaiRuangan): bool
+    public function forceDelete(User $user, PegawaiRuangan $pegawaiRuangan): bool
     {
-        return $pegawai->isAdmin();
+        return $user->isAdmin();
     }
 }

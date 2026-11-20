@@ -28,4 +28,9 @@ class AntrianApotekService extends BaseService implements AntrianApotekServiceIn
 
         return $this->antrianApotekRepository->create($data);
     }
+
+    public function getDisplayApotekData(?string $date = null): array
+    {
+        return $this->antrianApotekRepository->getDisplayApotekData($date);
+    }
 }

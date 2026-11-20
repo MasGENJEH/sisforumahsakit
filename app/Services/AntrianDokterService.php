@@ -28,4 +28,29 @@ class AntrianDokterService extends BaseService implements AntrianDokterServiceIn
 
         return $this->antrianDokterRepository->create($data);
     }
+
+    public function getDashboardDokterData(int $dokterId, ?string $date = null): array
+    {
+        return $this->antrianDokterRepository->getTodayQueueByDokter($dokterId, $date);
+    }
+
+    public function getDisplayPoliData(int $dokterId, ?string $date = null): array
+    {
+        return $this->antrianDokterRepository->getDisplayPoli($dokterId, $date);
+    }
+
+    public function getAllDisplayPoliData(?string $date = null): array
+    {
+        return $this->antrianDokterRepository->getAllDisplayPoli($date);
+    }
+
+    public function callPatient(int $id)
+    {
+        return $this->antrianDokterRepository->callPatient($id);
+    }
+
+    public function updateStatus(int $id, string $status)
+    {
+        return $this->antrianDokterRepository->updateStatus($id, $status);
+    }
 }
