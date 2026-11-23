@@ -107,18 +107,16 @@ class AntrianApotekController extends Controller
     }
 
     /**
-     * Resolve pegawai_id dari user yang sedang login dengan mencocokkan email, atau gunakan fallback.
+     * Resolve pegawai_id dari user yang login (jika sesi tersedia) atau dari
+     * nilai yang dikirim request. Nilai request boleh berupa pegawai.id maupun users.id.
      */
     private function resolvePegawaiIdFromAuthUser(?int $fallback = null): ?int
     {
         $user = Auth::user();
 
         if ($user) {
-            // Prioritaskan FK langsung: apoteker memiliki user_id ke tabel users.
-            // Fallback email untuk pegawai yang diminta via request kosong.
             $pegawai = Pegawai::where('user_id', $user->id)
-                ->whereNull('deleted_at')
-                ->first() ?? Pegawai::where('email', $user->email)
+                ->whereIn('jabatan', ['Apoteker', 'Admin'])
                 ->whereNull('deleted_at')
                 ->first();
 
@@ -127,6 +125,17 @@ class AntrianApotekController extends Controller
             }
         }
 
-        return $fallback;
+        if ($fallback === null) {
+            return null;
+        }
+
+        return Pegawai::where('id', $fallback)
+            ->whereIn('jabatan', ['Apoteker', 'Admin'])
+            ->whereNull('deleted_at')
+            ->value('id')
+            ?? Pegawai::where('user_id', $fallback)
+            ->whereIn('jabatan', ['Apoteker', 'Admin'])
+            ->whereNull('deleted_at')
+            ->value('id');
     }
 }

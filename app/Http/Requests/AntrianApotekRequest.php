@@ -2,8 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Pegawai;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class AntrianApotekRequest extends FormRequest
 {
@@ -29,13 +30,25 @@ class AntrianApotekRequest extends FormRequest
             'pasien_id' => ['required', 'exists:pasien,id'],
             'pegawai_id' => [
                 'nullable',
-                Rule::exists('pegawai', 'id')->where(function ($query) use ($isUpdate) {
-                    if ($isUpdate) {
-                        $query->whereIn('jabatan', ['Apoteker', 'Admin'])->whereNull('deleted_at');
-                    } else {
-                        $query->where('jabatan', 'Apoteker')->whereNull('deleted_at');
+                'integer',
+                function (string $attribute, mixed $value, Closure $fail) use ($isUpdate) {
+                    $jabatan = $isUpdate ? ['Apoteker', 'Admin'] : ['Apoteker'];
+
+                    // Terima baik pegawai.id maupun users.id yang terhubung ke pegawai,
+                    // karena controller tetap me-resolve ulang dari user yang login.
+                    $valid = Pegawai::where('id', $value)
+                        ->whereIn('jabatan', $jabatan)
+                        ->whereNull('deleted_at')
+                        ->exists()
+                        || Pegawai::where('user_id', $value)
+                        ->whereIn('jabatan', $jabatan)
+                        ->whereNull('deleted_at')
+                        ->exists();
+
+                    if (! $valid) {
+                        $fail('Pegawai yang didaftarkan harus memiliki jabatan Apoteker.');
                     }
-                }),
+                },
             ],
             'status' => ['required', 'in:Menunggu Racik,Diproses,Siap Diambil,Selesai'],
             'waktu_mulai' => ['nullable', 'date_format:Y-m-d H:i:s'],
@@ -63,7 +76,6 @@ class AntrianApotekRequest extends FormRequest
             'in' => 'Pilihan :attribute tidak valid.',
             'date_format' => 'Format :attribute harus DD-MM-YYYY HH:mm:ss.',
             'after_or_equal' => ':attribute tidak boleh mendahului Waktu Mulai.',
-            'pegawai_id.exists' => 'Pegawai yang didaftarkan harus memiliki jabatan Apoteker.',
         ];
     }
 }

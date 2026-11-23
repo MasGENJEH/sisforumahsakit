@@ -28,10 +28,11 @@ interface ResepDetail {
 
 interface PegawaiInfo {
   id: number;
+  user_id?: number | null;
   nip: string;
   nama: string;
   jabatan: string;
-  email: string;
+  email?: string | null;
 }
 
 interface AntrianApotek {
@@ -116,15 +117,17 @@ export default function AntrianApotekDetail({ id }: Props) {
   const handleStatusChange = (newStatus: string) => {
     setStatus(newStatus);
 
-    // Otomatis berganti ke user yang sedang login saat ada perubahan tahapan pengerjaan
+    // Otomatis berganti ke apoteker yang sedang login saat tahapan pengerjaan diubah.
+    // currentUser.id = users.id, sedangkan antrian butuh pegawai.id (currentUser.pegawai_id).
     if (currentUser) {
-      setPegawai({
-        id: currentUser.id,
-        nip: currentUser.nip,
+      setPegawai((prev) => ({
+        id: currentUser.pegawai_id ?? prev?.id ?? antrian?.pegawai_id ?? 0,
+        user_id: currentUser.id,
+        nip: currentUser.nip ?? '',
         nama: currentUser.nama,
         jabatan: (currentUser.jabatan || currentUser.role || 'Apoteker') as string,
         email: currentUser.email,
-      });
+      }));
     }
 
     const nowIso = new Date().toISOString().slice(0, 19).replace('T', ' ');
@@ -141,8 +144,10 @@ export default function AntrianApotekDetail({ id }: Props) {
     setSubmitting(true);
     setNotification(null);
 
+    // Kirim pegawai.id milik user login (bukan users.id), atau pegawai yang
+    // sudah tercatat pada antrian. Null berarti biarkan backend menentukan.
     const targetPegawaiId =
-      pegawai?.id ?? (currentUser?.id ? Number(currentUser.id) : null) ?? antrian.pegawai_id ?? null;
+      currentUser?.pegawai_id ?? antrian.pegawai_id ?? (pegawai?.id ? pegawai.id : null);
 
     try {
       const res = await fetch(`/api/antrian-apotek/${antrian.id}`, {
@@ -362,7 +367,7 @@ export default function AntrianApotekDetail({ id }: Props) {
                     <span className="font-medium">
                       {pegawai?.nama || 'Belum ditetapkan'}
                     </span>
-                    {currentUser && pegawai?.id === currentUser.id && (
+                    {currentUser && pegawai?.user_id === currentUser.id && (
                       <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-100 text-teal-800 dark:bg-[#00818A]/30 dark:text-[#DBEDF3]">
                         Anda (Sedang Login)
                       </span>

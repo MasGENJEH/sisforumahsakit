@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AntrianApotekController;
 use App\Http\Controllers\Api\AntrianDokterController;
+use App\Http\Controllers\Api\CsrfCookieController;
 use App\Http\Controllers\Api\DashboardDokterController;
 use App\Http\Controllers\Api\DisplayController;
 use App\Http\Controllers\Api\DokterController;

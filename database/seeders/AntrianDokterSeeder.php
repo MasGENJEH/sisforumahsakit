@@ -13,6 +13,7 @@ class AntrianDokterSeeder extends Seeder
         $faker = Faker::create('id_ID');
         $total = 1000;
         $chunkSize = 200;
+        $today = date('Y-m-d');
         
         $keluhanList = [
             'Demam tinggi sejak 2 hari',
@@ -46,15 +47,45 @@ class AntrianDokterSeeder extends Seeder
             null
         ];
 
+        // Buat antrian hari ini untuk dokter agar dashboard dokter langsung memiliki antrian aktif hari ini
+        $dokterIds = \App\Models\Dokter::pluck('id')->toArray();
+        if (empty($dokterIds)) {
+            $dokterIds = range(1, 15);
+        }
+
+        $antrianHariIni = [];
+        $antrianIndex = 1;
+        foreach (array_slice($dokterIds, 0, 10) as $dId) {
+            // Berikan 5-8 antrian untuk setiap dokter di hari ini
+            $jumlahHariIni = rand(5, 8);
+            for ($k = 1; $k <= $jumlahHariIni; $k++) {
+                $status = ($k === 1) ? 'Dipanggil' : (($k === 2) ? 'Menunggu' : $faker->randomElement(['Menunggu', 'Menunggu', 'Diproses', 'Selesai']));
+                $antrianHariIni[] = [
+                    'no_antrian' => 'POLI-' . str_pad($antrianIndex++, 4, '0', STR_PAD_LEFT),
+                    'pasien_id' => $faker->numberBetween(1, 100),
+                    'dokter_id' => $dId,
+                    'tanggal_kunjungan' => $today,
+                    'keluhan' => $faker->randomElement($keluhanList),
+                    'diagnosa' => ($status === 'Selesai' || $status === 'Diproses') ? $faker->randomElement(array_filter($diagnosaList)) : null,
+                    'status' => $status,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+        }
+        if (!empty($antrianHariIni)) {
+            DB::table('antrian_dokter')->insert($antrianHariIni);
+        }
+
         for ($i = 0; $i < $total; $i += $chunkSize) {
             $data = [];
             for ($j = 1; $j <= $chunkSize; $j++) {
-                $nomor = $i + $j;
+                $nomor = $antrianIndex++;
                 $data[] = [
                     'no_antrian' => 'POLI-' . str_pad($nomor, 4, '0', STR_PAD_LEFT),
                     'pasien_id' => $faker->numberBetween(1, 1000),
-                    'dokter_id' => $faker->numberBetween(1, 15),
-                    'tanggal_kunjungan' => $faker->dateTimeBetween('-1 month', 'now')->format('Y-m-d'),
+                    'dokter_id' => $faker->randomElement($dokterIds),
+                    'tanggal_kunjungan' => $faker->dateTimeBetween('-1 month', '-1 day')->format('Y-m-d'),
                     'keluhan' => $faker->randomElement($keluhanList),
                     'diagnosa' => $faker->randomElement($diagnosaList),
                     'status' => $faker->randomElement(['Menunggu', 'Dipanggil', 'Selesai', 'Batal']),

@@ -43,7 +43,18 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user()
+                    ? (function () use ($request) {
+                        $user = $request->user()->load('pegawai', 'dokter');
+                        return [
+                            ...$user->toArray(),
+                            'pegawai_id' => $user->pegawai?->id,
+                            'nama' => $user->nama, // nama asli dari pegawai/dokter
+                            'role' => $user->role, // role dari pegawai/dokter
+                            'jabatan' => $user->pegawai?->jabatan,
+                        ];
+                    })()
+                    : null,
             ],
         ]);
     }

@@ -23,10 +23,11 @@ class AntrianApotekResource extends JsonResource
             'pegawai' => $this->whenLoaded('pegawai', function () {
                 return [
                     'id' => $this->pegawai->id,
+                    'user_id' => $this->pegawai->user_id,
                     'nip' => $this->pegawai->nip,
                     'nama' => $this->pegawai->nama,
                     'jabatan' => $this->pegawai->jabatan,
-                    'email' => $this->pegawai->email,
+                    'email' => $this->pegawai->user?->email ?? null,
                 ];
             }),
             'pasien' => $this->whenLoaded('pasien', function () {

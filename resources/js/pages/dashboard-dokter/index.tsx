@@ -3,7 +3,6 @@ import AppLayout from '@/layouts/app-layout';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
-import { formatDate } from '@/lib/utils';
 import type { BreadcrumbItem, SharedData } from '@/types';
 import {
   Stethoscope,
@@ -108,7 +107,19 @@ export default function DashboardDokter() {
   };
 
   const getCsrfToken = () => {
-    return (document.querySelector('meta[name=csrf-token]') as HTMLMetaElement)?.content ?? '';
+    // 1. Ambil dari meta tag <meta name="csrf-token" content="..."> yang selalu dirender oleh Blade
+    const metaToken = (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement)?.content;
+    if (metaToken) {
+      return metaToken;
+    }
+
+    // 2. Fallback: baca cookie XSRF-TOKEN jika tersedia
+    const cookieMatch = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/);
+    if (cookieMatch) {
+      return decodeURIComponent(cookieMatch[1]);
+    }
+
+    return '';
   };
 
   const fetchDashboardData = useCallback(() => {
@@ -172,6 +183,7 @@ export default function DashboardDokter() {
           'Accept': 'application/json',
           'X-CSRF-TOKEN': getCsrfToken(),
         },
+        credentials: 'same-origin',
       });
 
       const json = await res.json();

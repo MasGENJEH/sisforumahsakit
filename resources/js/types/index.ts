@@ -31,6 +31,7 @@ export interface SharedData {
 export interface User {
     id: number;
     user_id?: number;
+    pegawai_id?: number | null;
     name: string;
     nip?: string;
     nama: string;

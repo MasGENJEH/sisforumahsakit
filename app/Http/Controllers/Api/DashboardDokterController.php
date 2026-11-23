@@ -21,37 +21,67 @@ class DashboardDokterController extends Controller
     /**
      * Get associated Dokter for the given Pegawai user.
      */
+    /**
+     * Get associated Dokter for the given user (User or Pegawai).
+     */
     private function resolveDokter($user, ?int $requestedDokterId = null): ?Dokter
     {
-        if ($user && $user->isAdmin()) {
-            if ($requestedDokterId) {
-                return Dokter::with('spesialisasi')->find($requestedDokterId);
-            }
-            return Dokter::with('spesialisasi')->first();
-        }
-
         if (!$user) {
             return null;
         }
 
-        // Try direct relation
+        if ($user->isAdmin()) {
+            if ($requestedDokterId) {
+                return Dokter::with('spesialisasi')->find($requestedDokterId);
+            }
+
+            return Dokter::with('spesialisasi')->first();
+        }
+
+        // 1. Direct relation: $user->dokter (if $user is User model: dokter() hasOne via user_id; if Pegawai: dokter() hasOne)
         if ($user->dokter) {
             return $user->dokter->load('spesialisasi');
         }
 
-        // Try pegawai_id lookup
-        $dokter = Dokter::with('spesialisasi')->where('pegawai_id', $user->id)->first();
+        // 2. If authenticated entity is Pegawai, check if related User has dokter
+        if ($user instanceof \App\Models\Pegawai && $user->user_id) {
+            $dokter = Dokter::with('spesialisasi')->where('user_id', $user->user_id)->first();
+            if ($dokter) {
+                return $dokter;
+            }
+        }
+
+        // 3. Lookup by user_id directly
+        $dokter = Dokter::with('spesialisasi')->where('user_id', $user->id)->first();
         if ($dokter) {
             return $dokter;
         }
 
-        // Fallback: match by name
-        $name = trim(preg_replace('/^(dr\.|drg\.|prof\.)\s*/i', '', $user->nama));
-        $dokter = Dokter::with('spesialisasi')->where('nama', 'LIKE', "%{$name}%")->first();
-        if ($dokter) {
-            // Auto-link pegawai_id for future efficiency
-            $dokter->update(['pegawai_id' => $user->id]);
-            return $dokter;
+        // 4. Try legacy pegawai_id lookup if column exists
+        if (\Illuminate\Support\Facades\Schema::hasColumn('dokter', 'pegawai_id')) {
+            $pegawaiId = ($user instanceof \App\Models\Pegawai) ? $user->id : ($user->pegawai?->id ?? null);
+            if ($pegawaiId) {
+                $dokter = Dokter::with('spesialisasi')->where('pegawai_id', $pegawaiId)->first();
+                if ($dokter) {
+                    return $dokter;
+                }
+            }
+        }
+
+        // 5. Fallback: match by name
+        $rawName = $user->nama ?? $user->name ?? '';
+        $name = trim(preg_replace('/^(dr\.|drg\.|prof\.)\s*/i', '', $rawName));
+        if (!empty($name)) {
+            $dokter = Dokter::with('spesialisasi')->where('nama', 'LIKE', "%{$name}%")->first();
+            if ($dokter) {
+                // Auto-link user_id for future efficiency
+                $targetUserId = ($user instanceof \App\Models\User) ? $user->id : ($user->user_id ?? null);
+                if ($targetUserId && !$dokter->user_id) {
+                    $dokter->update(['user_id' => $targetUserId]);
+                }
+
+                return $dokter;
+            }
         }
 
         return null;
@@ -125,6 +155,7 @@ class DashboardDokterController extends Controller
         }
 
         $dokter = $this->resolveDokter($user);
+
         return $dokter && $dokter->id === $antrian->dokter_id;
     }
 

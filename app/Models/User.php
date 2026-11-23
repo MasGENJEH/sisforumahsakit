@@ -30,19 +30,18 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the nama attribute (alias for name) from related pegawai or dokter.
+     * Get the nama attribute from the related dokter/pegawai record.
+     * Falls back to users.name only when no real name is available.
      */
     public function getNamaAttribute(): string
     {
-        if ($this->dokter) {
-            return $this->dokter->nama ?? '';
+        $nama = trim((string) ($this->dokter?->nama ?: $this->pegawai?->nama));
+
+        if ($nama !== '') {
+            return $nama;
         }
 
-        if ($this->pegawai) {
-            return $this->pegawai->nama ?? '';
-        }
-
-        return $this->attributes['name'] ?? '';
+        return (string) ($this->attributes['name'] ?? '');
     }
 
     /**
