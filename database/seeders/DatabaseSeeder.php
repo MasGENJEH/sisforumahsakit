@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,23 +11,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            UserSeeder::class,
-            RoleSeeder::class,
-            PegawaiSeeder::class,
-            SpesialisasiSeeder::class,
-            DokterSeeder::class,
-            PasienSeeder::class,
-            RuangRawatInapSeeder::class,
-            PegawaiRuanganSeeder::class,
-            RuangTindakanSeeder::class,
-            ObatSeeder::class,
-            AntrianDokterSeeder::class,
-            PasienTindakanSeeder::class,
-            ResepObatSeeder::class,
-            ResepDetailSeeder::class,
-            AntrianApotekSeeder::class,
-            PendaftaranRawatInapSeeder::class,
-        ]);
+        // 1. Data Master (User, Pegawai, Dokter, Pasien, Obat, Ruangan, dsb)
+        $this->call(MasterDataSeeder::class);
+
+        // 2. Data Transaksional & Relasi Operasional (Antrian, Resep, Tindakan, Rawat Inap, dsb)
+        $this->call(TransaksionalDataSeeder::class);
     }
 }

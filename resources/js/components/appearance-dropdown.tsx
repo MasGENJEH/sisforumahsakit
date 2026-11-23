@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useAppearance } from '@/hooks/use-appearance';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Monitor, Moon, Sparkles, Sun } from 'lucide-react';
 import { HTMLAttributes } from 'react';
 
 export default function AppearanceToggleDropdown({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -11,6 +11,8 @@ export default function AppearanceToggleDropdown({ className = '', ...props }: H
         switch (appearance) {
             case 'dark':
                 return <Moon className="h-5 w-5" />;
+            case 'neon':
+                return <Sparkles className="h-5 w-5" />;
             case 'light':
                 return <Sun className="h-5 w-5" />;
             default:
@@ -38,6 +40,12 @@ export default function AppearanceToggleDropdown({ className = '', ...props }: H
                         <span className="flex items-center gap-2">
                             <Moon className="h-5 w-5" />
                             Dark
+                        </span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => updateAppearance('neon')}>
+                        <span className="flex items-center gap-2">
+                            <Sparkles className="h-5 w-5" />
+                            Neon
                         </span>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => updateAppearance('system')}>

@@ -5,6 +5,7 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant neon (&:is(.neon *));
 
 @theme {
     --font-sans:
@@ -56,6 +57,11 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-neon-cyan: hsl(187, 100%, 56%);
+    --color-neon-magenta: hsl(300, 90%, 66%);
+    --color-neon-lime: hsl(130, 90%, 60%);
+    --color-neon-purple: hsl(260, 100%, 72%);
 }
 
 /*
@@ -149,6 +155,68 @@
     --sidebar-ring: hsl(184, 100%, 35%);
 }
 
+.neon {
+    color-scheme: dark;
+
+    --background: hsl(230, 32%, 6%);
+    --foreground: hsl(188, 100%, 88%);
+
+    --card: hsl(232, 28%, 10%);
+    --card-foreground: hsl(188, 100%, 88%);
+    --popover: hsl(232, 28%, 10%);
+    --popover-foreground: hsl(188, 100%, 88%);
+
+    --primary: hsl(187, 100%, 56%);
+    --primary-foreground: hsl(230, 32%, 6%);
+
+    --secondary: hsl(232, 24%, 16%);
+    --secondary-foreground: hsl(188, 100%, 88%);
+
+    --muted: hsl(232, 22%, 14%);
+    --muted-foreground: hsl(195, 45%, 66%);
+
+    --accent: hsl(300, 70%, 26%);
+    --accent-foreground: hsl(0, 0%, 100%);
+
+    --destructive: hsl(350, 100%, 62%);
+    --destructive-foreground: hsl(0, 0%, 100%);
+
+    --border: hsl(187, 90%, 38%);
+    --input: hsl(187, 70%, 32%);
+    --ring: hsl(187, 100%, 60%);
+
+    --chart-1: hsl(187, 100%, 56%);
+    --chart-2: hsl(300, 90%, 66%);
+    --chart-3: hsl(130, 90%, 60%);
+    --chart-4: hsl(45, 100%, 62%);
+    --chart-5: hsl(260, 100%, 72%);
+
+    --sidebar-background: hsl(236, 34%, 8%);
+    --sidebar-foreground: hsl(188, 100%, 88%);
+    --sidebar-primary: hsl(187, 100%, 56%);
+    --sidebar-primary-foreground: hsl(230, 32%, 6%);
+    --sidebar-accent: hsl(300, 60%, 20%);
+    --sidebar-accent-foreground: hsl(0, 0%, 100%);
+    --sidebar-border: hsl(187, 80%, 30%);
+    --sidebar-ring: hsl(187, 100%, 60%);
+
+    --neon-cyan: hsl(187, 100%, 56%);
+    --neon-magenta: hsl(300, 90%, 66%);
+    --neon-lime: hsl(130, 90%, 60%);
+    --neon-purple: hsl(260, 100%, 72%);
+    --neon-glow: hsl(187, 100%, 56%);
+}
+
+@utility neon-glow {
+    box-shadow:
+        0 0 6px color-mix(in oklab, var(--neon-glow) 65%, transparent),
+        0 0 20px color-mix(in oklab, var(--neon-glow) 30%, transparent);
+}
+
+@utility neon-text {
+    text-shadow: 0 0 10px color-mix(in oklab, var(--neon-glow) 65%, transparent);
+}
+
 @layer base {
     * {
         @apply border-border;
@@ -156,5 +224,12 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    .neon body {
+        background-image:
+            radial-gradient(circle at 12% 0%, color-mix(in oklab, var(--neon-purple) 14%, transparent), transparent 38%),
+            radial-gradient(circle at 88% 100%, color-mix(in oklab, var(--neon-cyan) 12%, transparent), transparent 42%);
+        background-attachment: fixed;
     }
 }

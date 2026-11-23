@@ -14,7 +14,6 @@ class Dokter extends Model
 
     protected $fillable = [
         'user_id',
-        'pegawai_id',
         'spesialisasi_id',
         'sip',
         'nama',
@@ -32,11 +31,6 @@ class Dokter extends Model
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
-    }
-
-    public function pegawai()
-    {
-        return $this->belongsTo(Pegawai::class);
     }
 
     public function antrianDokter()

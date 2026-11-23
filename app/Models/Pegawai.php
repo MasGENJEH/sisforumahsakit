@@ -19,7 +19,6 @@ class Pegawai extends Model
         'nama',
         'jabatan',
         'no_hp',
-        'email',
     ];
 
     protected $hidden = [];

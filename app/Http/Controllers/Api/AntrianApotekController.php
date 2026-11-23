@@ -114,7 +114,11 @@ class AntrianApotekController extends Controller
         $user = Auth::user();
 
         if ($user) {
-            $pegawai = Pegawai::where('email', $user->email)
+            // Prioritaskan FK langsung: apoteker memiliki user_id ke tabel users.
+            // Fallback email untuk pegawai yang diminta via request kosong.
+            $pegawai = Pegawai::where('user_id', $user->id)
+                ->whereNull('deleted_at')
+                ->first() ?? Pegawai::where('email', $user->email)
                 ->whereNull('deleted_at')
                 ->first();
 

@@ -3,35 +3,31 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Faker\Factory as Faker;
+use App\Models\User;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $faker = Faker::create('id_ID');
-        $data = [
-            [
-                'name' => 'Administrator',
-                'email' => 'admin@admin.com',
-                'password' => Hash::make('password'),
-                'created_at' => '2026-01-01 00:00:00',
-                'updated_at' => '2026-01-01 00:00:00',
-            ]
+        $roles = [
+            'Admin',
+            'Dokter',
+            'Resepsionis',
+            'Apoteker',
+            'Perawat',
         ];
 
-        for ($i = 2; $i <= 20; $i++) {
-            $data[] = [
-                'name' => $faker->name,
-                'email' => $faker->unique()->safeEmail,
-                'password' => Hash::make('password'),
-                'created_at' => '2026-01-01 00:00:00',
-                'updated_at' => '2026-01-01 00:00:00',
-            ];
-        }
+        $usersPerRole = 30;
+        $dokterUsersPerRole = 100; // Cukup untuk semua dokter yang dibuat oleh factory di seeders lain
 
-        DB::table('users')->insert($data);
+        foreach ($roles as $role) {
+            $count = ($role === 'Dokter') ? $dokterUsersPerRole : $usersPerRole;
+            for ($i = 1; $i <= $count; $i++) {
+                User::factory()->create([
+                    'name' => $role . ' ' . str_pad($i, 2, '0', STR_PAD_LEFT),
+                    'email' => strtolower($role) . str_pad($i, 2, '0', STR_PAD_LEFT) . '@sisforumahsakit.com',
+                ]);
+            }
+        }
     }
 }
