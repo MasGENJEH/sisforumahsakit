@@ -7,6 +7,7 @@ use App\Http\Requests\DokterRequest;
 use App\Http\Resources\DokterResource;
 use App\Services\DokterService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class DokterController extends Controller
 {
@@ -20,10 +21,12 @@ class DokterController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $fields = ['*'];
-        $dokters = $this->dokterService->getAll($fields, 20);
+        $search = $request->query('search') ?? $request->query('q') ?? $request->query('nama');
+        $perPage = (int) $request->query('per_page', 50);
+        $dokters = $this->dokterService->getAll($fields, $perPage, $search);
 
         return DokterResource::collection($dokters);
     }

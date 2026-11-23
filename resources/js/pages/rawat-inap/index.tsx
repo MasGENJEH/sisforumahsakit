@@ -60,9 +60,13 @@ export default function RawatInapIndex() {
     params.set('page', String(page));
 
     fetch(`/api/pendaftaran-rawat-inap?${params}`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP error ${r.status}`);
+        return r.json();
+      })
       .then((json) => {
-        setData(json.data ?? json ?? []);
+        const list = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+        setData(list);
         if (json.meta) setMeta(json.meta);
         else if (json.current_page) {
           setMeta({
@@ -73,8 +77,9 @@ export default function RawatInapIndex() {
           });
         }
       })
-      .catch(() => {
-        setError('Gagal memuat data pendaftaran rawat inap.');
+      .catch((err) => {
+        setData([]);
+        setError(err instanceof Error ? err.message : 'Gagal memuat data pendaftaran rawat inap.');
       })
       .finally(() => setLoading(false));
   }, [statusFilter, page]);
@@ -143,7 +148,7 @@ export default function RawatInapIndex() {
                     <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-16 ml-auto" /></td>
                   </tr>
                 ))
-              ) : data.length === 0 ? (
+              ) : (!Array.isArray(data) || data.length === 0) ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
                     Belum ada data pendaftaran rawat inap aktif.{' '}

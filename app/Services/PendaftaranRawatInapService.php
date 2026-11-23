@@ -22,6 +22,11 @@ class PendaftaranRawatInapService extends BaseService implements PendaftaranRawa
         parent::__construct($pendaftaranRawatInapRepository);
     }
 
+    public function getAll(array $fields = ['*'], int $perPage = 15, ?string $status = null)
+    {
+        return $this->repository->getAll($fields, $perPage, $status);
+    }
+
     /**
      * {@inheritDoc}
      *

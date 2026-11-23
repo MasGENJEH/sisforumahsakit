@@ -5,6 +5,7 @@ import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ChevronLeft, Info } from 'lucide-react';
+import { SearchableSelect } from '@/components/shared/SearchableSelect';
 import type { BreadcrumbItem } from '@/types';
 
 interface Pasien {
@@ -144,28 +145,36 @@ export default function RawatInapTambah() {
         <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
           {/* Pasien */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-slate-700 dark:text-foreground mb-1">
               Pasien <span className="text-red-500">*</span>
             </label>
-            <select
+            <SearchableSelect
               value={form.pasien_id}
-              onChange={setField('pasien_id')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+              onChange={(val) => {
+                setForm(f => ({ ...f, pasien_id: val }));
+                setErrors(err => ({ ...err, pasien_id: '' }));
+              }}
+              placeholder="Pilih Pasien..."
+              searchPlaceholder="Ketik nama, no RM, atau NIK pasien..."
+              fetchUrl="/api/pasien"
+              formatOption={(p: any) => ({
+                value: p.id,
+                label: p.nama,
+                sublabel: p.no_rm ? `RM: ${p.no_rm}` : undefined,
+              })}
+              options={pasienList.map((p) => ({
+                value: p.id,
+                label: p.nama,
+                sublabel: p.no_rm ? `RM: ${p.no_rm}` : undefined,
+              }))}
               required
-            >
-              <option value="">Pilih Pasien...</option>
-              {pasienList.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.nama} ({p.no_rm})
-                </option>
-              ))}
-            </select>
-            {errors.pasien_id && <p className="text-sm text-red-600 mt-1">{errors.pasien_id}</p>}
+              error={errors.pasien_id}
+            />
           </div>
 
           {/* Ruang Rawat Inap */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-slate-700 dark:text-foreground mb-1">
               Kamar Rawat Inap (Bed Kosong) <span className="text-red-500">*</span>
             </label>
             <select
@@ -186,23 +195,31 @@ export default function RawatInapTambah() {
 
           {/* Dokter DPJP */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-slate-700 dark:text-foreground mb-1">
               Dokter Penanggung Jawab Pelayanan (DPJP) <span className="text-red-500">*</span>
             </label>
-            <select
+            <SearchableSelect
               value={form.dokter_pj_id}
-              onChange={setField('dokter_pj_id')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+              onChange={(val) => {
+                setForm(f => ({ ...f, dokter_pj_id: val }));
+                setErrors(err => ({ ...err, dokter_pj_id: '' }));
+              }}
+              placeholder="Pilih Dokter DPJP..."
+              searchPlaceholder="Ketik nama dokter atau spesialisasi..."
+              fetchUrl="/api/dokter"
+              formatOption={(d: any) => ({
+                value: d.id,
+                label: d.nama,
+                sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+              })}
+              options={dokterList.map((d) => ({
+                value: d.id,
+                label: d.nama,
+                sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+              }))}
               required
-            >
-              <option value="">Pilih Dokter...</option>
-              {dokterList.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.nama}
-                </option>
-              ))}
-            </select>
-            {errors.dokter_pj_id && <p className="text-sm text-red-600 mt-1">{errors.dokter_pj_id}</p>}
+              error={errors.dokter_pj_id}
+            />
           </div>
 
           {/* Tanggal Masuk */}

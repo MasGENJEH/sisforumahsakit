@@ -12,9 +12,15 @@ class PendaftaranRawatInapRepository extends BaseRepository implements Pendaftar
         parent::__construct(new PendaftaranRawatInap());
     }
 
-    public function getAll(array $fields = ['*'], int $perPage = 15)
+    public function getAll(array $fields = ['*'], int $perPage = 15, ?string $status = null)
     {
-        return PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap')->latest()->orderBy('id')->paginate($perPage);
+        $query = PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap', 'dokterPj')->latest()->orderBy('id');
+
+        if (!empty($status)) {
+            $query->where('status', $status);
+        }
+
+        return $query->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

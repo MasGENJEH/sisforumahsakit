@@ -17,10 +17,11 @@ class PendaftaranRawatInapController extends Controller
         $this->pendaftaranRawatInapService = $pendaftaranRawatInapService;
     }
 
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
         $fields = ['*'];
-        $pendaftaranRawatInaps = $this->pendaftaranRawatInapService->getAll($fields, 20);
+        $status = $request->query('status');
+        $pendaftaranRawatInaps = $this->pendaftaranRawatInapService->getAll($fields, 20, $status);
 
         return PendaftaranRawatInapResource::collection($pendaftaranRawatInaps);
     }

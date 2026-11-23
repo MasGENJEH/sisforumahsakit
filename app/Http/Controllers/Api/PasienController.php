@@ -7,6 +7,7 @@ use App\Http\Requests\PasienRequest;
 use App\Http\Resources\PasienResource;
 use App\Services\PasienService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class PasienController extends Controller
 {
@@ -20,10 +21,12 @@ class PasienController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $fields = ['*'];
-        $pasiens = $this->pasienService->getAll($fields, 50);
+        $search = $request->query('search') ?? $request->query('q') ?? $request->query('nama');
+        $perPage = (int) $request->query('per_page', 50);
+        $pasiens = $this->pasienService->getAll($fields, $perPage, $search);
 
         return PasienResource::collection($pasiens);
     }

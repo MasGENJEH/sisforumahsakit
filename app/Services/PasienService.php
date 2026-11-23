@@ -11,4 +11,9 @@ class PasienService extends BaseService implements PasienServiceInterface
     {
         parent::__construct($pasienRepository);
     }
+
+    public function getAll(array $fields = ['*'], int $perPage = 15, $search = null)
+    {
+        return $this->repository->getAll($fields, $perPage, $search);
+    }
 }

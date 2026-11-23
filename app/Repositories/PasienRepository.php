@@ -12,8 +12,18 @@ class PasienRepository extends BaseRepository implements PasienRepositoryInterfa
         parent::__construct(new Pasien());
     }
 
-    public function getAll(array $fields = ['*'], int $perPage = 15)
+    public function getAll(array $fields = ['*'], int $perPage = 15, $search = null)
     {
-        return Pasien::select($fields)->latest()->orderBy('id')->paginate($perPage);
+        $query = Pasien::select($fields);
+
+        if ($search && is_string($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                  ->orWhere('no_rm', 'like', "%{$search}%")
+                  ->orWhere('nik', 'like', "%{$search}%");
+            });
+        }
+
+        return $query->latest('id')->paginate($perPage);
     }
 }

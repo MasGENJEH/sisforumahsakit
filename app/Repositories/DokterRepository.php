@@ -12,9 +12,20 @@ class DokterRepository extends BaseRepository implements DokterRepositoryInterfa
         parent::__construct(new Dokter());
     }
 
-    public function getAll(array $fields = ['*'], int $perPage = 15)
+    public function getAll(array $fields = ['*'], int $perPage = 15, $search = null)
     {
-        return Dokter::with('spesialisasi')->select($fields)->latest()->orderBy('id')->paginate($perPage);
+        $query = Dokter::with('spesialisasi')->select($fields);
+
+        if ($search && is_string($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                  ->orWhereHas('spesialisasi', function ($qs) use ($search) {
+                      $qs->where('nama_spesialisasi', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        return $query->latest('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])
