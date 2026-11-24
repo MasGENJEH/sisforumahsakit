@@ -94,8 +94,8 @@ export default function RawatInapIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Pendaftaran Pasien Rawat Inap</h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <h1 className="text-xl font-semibold text-foreground">Pendaftaran Pasien Rawat Inap</h1>
+            <p className="text-sm text-muted-foreground mt-1">
               Catatan admisi rawat inap, kamar perawatan, dan dokter penanggung jawab pelayanan (DPJP)
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function RawatInapIndex() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="border border-border rounded-md px-3 py-2 text-sm text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-primary/30"
           >
             <option value="">Semua Status Admisi</option>
             <option value="Dirawat">Dirawat</option>
@@ -122,69 +122,69 @@ export default function RawatInapIndex() {
           </select>
         </div>
 
-        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
+        <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs bg-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Pasien</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kamar & Kelas</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Dokter PJ (DPJP)</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tanggal Masuk</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tanggal Keluar</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Status</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
+              <tr className="bg-secondary/60 border-b border-border">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nama Pasien</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Kamar & Kelas</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Dokter PJ (DPJP)</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Tanggal Masuk</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Tanggal Keluar</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Status</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
-                  <tr key={i} className="border-b border-slate-100 animate-pulse">
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-32" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-28" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-28" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-16 ml-auto" /></td>
+                  <tr key={i} className="border-b border-border/60 animate-pulse">
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-32" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-28" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-28" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-8 bg-muted rounded w-16 ml-auto" /></td>
                   </tr>
                 ))
               ) : (!Array.isArray(data) || data.length === 0) ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-10 text-center text-muted-foreground">
                     Belum ada data pendaftaran rawat inap aktif.{' '}
                     <Link href="/rawat-inap/tambah" className="text-primary underline">Admisi pasien baru</Link>
                   </td>
                 </tr>
               ) : (
                 data.map((item) => (
-                  <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                  <tr key={item.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-foreground">
+                      <div className="font-medium text-foreground">
                         {item.pasien?.nama ?? `Pasien #${item.pasien_id}`}
                       </div>
                       {item.pasien?.no_rm && (
-                        <div className="text-xs font-mono text-slate-500 dark:text-muted-foreground">
+                        <div className="text-xs font-mono text-muted-foreground">
                           {item.pasien.no_rm}
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-foreground">
+                    <td className="px-4 py-3 text-foreground">
                       <div className="font-medium">
                         {item.ruang_rawat_inap?.nama_ruangan ?? `Kamar #${item.ruang_rawat_inap_id}`}
                       </div>
                       {item.ruang_rawat_inap?.kelas && (
-                        <div className="text-xs text-slate-500 dark:text-muted-foreground">
+                        <div className="text-xs text-muted-foreground">
                           {item.ruang_rawat_inap.kelas}
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-foreground">
+                    <td className="px-4 py-3 text-foreground">
                       {item.dokter_pj?.nama ?? `Dokter #${item.dokter_pj_id}`}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs font-mono">
+                    <td className="px-4 py-3 text-muted-foreground text-xs font-mono">
                       {formatDateTime(item.tgl_masuk)}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs font-mono">
+                    <td className="px-4 py-3 text-muted-foreground text-xs font-mono">
                       {item.tgl_keluar ? formatDateTime(item.tgl_keluar) : '-'}
                     </td>
                     <td className="px-4 py-3">

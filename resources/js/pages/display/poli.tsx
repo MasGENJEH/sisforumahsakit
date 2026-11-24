@@ -177,26 +177,26 @@ export default function DisplayPoli({ dokterId }: Props) {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between overflow-x-hidden font-sans select-none antialiased">
+    <div className="min-h-screen bg-background text-foreground flex flex-col justify-between overflow-x-hidden font-sans select-none antialiased">
       <Head title="Layar Display Panggilan Antrian Poli" />
 
       {/* Top Header Bar */}
-      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
+      <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
         <div className="flex items-center gap-4">
-          <div className="size-12 rounded-xl bg-teal-700 flex items-center justify-center text-white shadow-xs">
+          <div className="size-12 rounded-xl bg-primary flex items-center justify-center text-white shadow-xs">
             <Building2 className="size-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold tracking-wider uppercase text-teal-800">
+              <span className="text-xs font-bold tracking-wider uppercase text-primary">
                 Sistem Panggilan Antrian Pasien
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
-                <span className="size-2 rounded-full bg-teal-600" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-teal-50 text-primary border border-primary/30">
+                <span className="size-2 rounded-full bg-primary" />
                 Terhubung
               </span>
             </div>
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
               RS UMAH SAKIT: {dokterId && data?.dokter?.spesialisasi ? data.dokter.spesialisasi.nama_spesialisasi : 'POLIKLINIK RAWAT JALAN'}
             </h1>
           </div>
@@ -206,8 +206,8 @@ export default function DisplayPoli({ dokterId }: Props) {
         <div className="flex items-center gap-4">
           {dokterId && data?.dokter && (
             <div className="hidden md:flex flex-col text-right">
-              <span className="text-sm font-bold text-slate-900">{data.dokter.nama}</span>
-              <span className="text-xs text-slate-500 font-mono">SIP: {data.dokter.sip}</span>
+              <span className="text-sm font-bold text-foreground">{data.dokter.nama}</span>
+              <span className="text-xs text-muted-foreground font-mono">SIP: {data.dokter.sip}</span>
             </div>
           )}
 
@@ -215,18 +215,18 @@ export default function DisplayPoli({ dokterId }: Props) {
             <button
               type="button"
               onClick={() => setSoundEnabled(!soundEnabled)}
-              className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 cursor-pointer"
+              className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-card hover:bg-accent/40 text-foreground border border-border transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
               aria-label={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel'}
               title={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel (Klik untuk mengaktifkan)'}
             >
               {soundEnabled ? (
                 <>
-                  <Volume2 className="size-4 text-teal-700" />
+                  <Volume2 className="size-4 text-primary" />
                   <span className="hidden sm:inline">Suara Aktif</span>
                 </>
               ) : (
                 <>
-                  <VolumeX className="size-4 text-slate-400" />
+                  <VolumeX className="size-4 text-muted-foreground" />
                   <span className="hidden sm:inline">Suara Nonaktif</span>
                 </>
               )}
@@ -235,7 +235,7 @@ export default function DisplayPoli({ dokterId }: Props) {
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 cursor-pointer"
+              className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-card hover:bg-accent/40 text-foreground border border-border transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
               aria-label={isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
               title="Layar Penuh (Fullscreen)"
             >
@@ -255,7 +255,7 @@ export default function DisplayPoli({ dokterId }: Props) {
             {dokterId && (
               <Link
                 href="/display/poli"
-                className="min-h-[44px] px-3.5 py-2 text-xs font-semibold rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
+                className="min-h-[44px] px-3.5 py-2 text-xs font-semibold rounded-lg bg-card hover:bg-accent/40 text-foreground border border-border flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Semua Poli
               </Link>
@@ -283,16 +283,16 @@ export default function DisplayPoli({ dokterId }: Props) {
           /* ======================================================== */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Column 1: Waiting Queue (4 nomor sebelum/menunggu) */}
-            <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
+            <div className="lg:col-span-3 bg-card border border-border rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
               <div>
-                <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+                <div className="flex items-center justify-between pb-3.5 border-b border-border">
                   <div className="flex items-center gap-2">
                     <div className="size-2.5 rounded-full bg-amber-500" />
-                    <h2 className="font-bold text-sm tracking-wide uppercase text-slate-800">
+                    <h2 className="font-bold text-sm tracking-wide uppercase text-foreground">
                       Antrian Menunggu
                     </h2>
                   </div>
-                  <span className="text-xs font-medium text-slate-500">4 Antrian Berikutnya</span>
+                  <span className="text-xs font-medium text-muted-foreground">4 Antrian Berikutnya</span>
                 </div>
 
                 <div className="mt-4 space-y-3">
@@ -300,17 +300,17 @@ export default function DisplayPoli({ dokterId }: Props) {
                     data.menunggu.slice(0, 4).map((item, idx) => (
                       <div
                         key={item.id}
-                        className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between transition-colors"
+                        className="bg-secondary/40 border border-border rounded-xl p-3.5 flex items-center justify-between transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="size-7 rounded-lg bg-white border border-slate-300 font-bold text-xs flex items-center justify-center text-slate-700 shrink-0">
+                          <span className="size-7 rounded-lg bg-card border border-border font-bold text-xs flex items-center justify-center text-foreground/90 shrink-0">
                             {idx + 1}
                           </span>
                           <div className="min-w-0">
-                            <span className="text-2xl font-black font-mono text-slate-900 tracking-wider block">
+                            <span className="text-2xl font-black font-mono text-foreground tracking-wider block">
                               {item.no_antrian}
                             </span>
-                            <p className="text-xs text-slate-600 font-medium truncate max-w-[140px]">
+                            <p className="text-xs text-muted-foreground font-medium truncate max-w-[140px]">
                               {item.pasien?.nama ?? 'Pasien'}
                             </p>
                           </div>
@@ -321,28 +321,28 @@ export default function DisplayPoli({ dokterId }: Props) {
                       </div>
                     ))
                   ) : (
-                    <div className="text-center py-12 text-slate-400 text-sm">
-                      <Users className="size-8 mx-auto mb-2 opacity-40 text-slate-400" />
-                      <p className="font-medium text-slate-600">Tidak ada antrian menunggu</p>
-                      <p className="text-xs text-slate-400 mt-1">Semua antrian telah dipanggil atau belum ada pasien baru.</p>
+                    <div className="text-center py-12 text-muted-foreground text-sm">
+                      <Users className="size-8 mx-auto mb-2 opacity-40 text-muted-foreground" />
+                      <p className="font-medium text-muted-foreground">Tidak ada antrian menunggu</p>
+                      <p className="text-xs text-muted-foreground mt-1">Semua antrian telah dipanggil atau belum ada pasien baru.</p>
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+              <div className="pt-4 border-t border-border/60 text-xs text-muted-foreground text-center">
                 Harap bersiap jika nomor antrian Anda tertera di atas.
               </div>
             </div>
 
             {/* Column 2: Currently Called Number (NOMOR PALING BESAR) */}
-            <div className="lg:col-span-6 bg-white border-2 border-teal-600/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden">
+            <div className="lg:col-span-6 bg-card border-2 border-teal-600/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden">
               <div className="w-full">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-300 text-teal-800 font-bold text-xs tracking-wider uppercase">
-                  <Radio className="size-3.5 text-teal-700" />
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-300 text-primary font-bold text-xs tracking-wider uppercase">
+                  <Radio className="size-3.5 text-primary" />
                   Nomor Antrian Dipanggil
                 </div>
-                <h2 className="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wide mt-2">
+                <h2 className="text-xs md:text-sm font-semibold text-muted-foreground uppercase tracking-wide mt-2">
                   {data?.dokter?.spesialisasi?.nama_spesialisasi ?? 'Ruang Poliklinik'}
                 </h2>
               </div>
@@ -351,12 +351,12 @@ export default function DisplayPoli({ dokterId }: Props) {
               <div className="my-6 md:my-8 w-full">
                 {data?.dipanggil_aktif ? (
                   <div className="space-y-3">
-                    <div className="text-8xl sm:text-9xl md:text-[11rem] lg:text-[12rem] font-black font-mono tracking-tighter text-teal-700 leading-none py-1 select-all">
+                    <div className="text-8xl sm:text-9xl md:text-[11rem] lg:text-[12rem] font-black font-mono tracking-tighter text-primary leading-none py-1 select-all">
                       {data.dipanggil_aktif.no_antrian}
                     </div>
 
                     <div className="pt-2">
-                      <div className="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                      <div className="text-2xl md:text-4xl font-extrabold text-foreground tracking-tight">
                         {data.dipanggil_aktif.pasien?.nama ?? 'Nama Pasien'}
                       </div>
                       <div className="inline-block mt-3 px-5 py-2 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-sm md:text-base font-bold">
@@ -366,13 +366,13 @@ export default function DisplayPoli({ dokterId }: Props) {
                   </div>
                 ) : (
                   <div className="py-12 space-y-3">
-                    <div className="size-16 rounded-2xl bg-slate-100 mx-auto flex items-center justify-center text-slate-400">
+                    <div className="size-16 rounded-2xl bg-muted mx-auto flex items-center justify-center text-muted-foreground">
                       <Stethoscope className="size-8" />
                     </div>
-                    <div className="text-2xl font-bold text-slate-700">
+                    <div className="text-2xl font-bold text-foreground/90">
                       Menunggu Panggilan Dokter
                     </div>
-                    <p className="text-xs md:text-sm text-slate-500 max-w-sm mx-auto">
+                    <p className="text-xs md:text-sm text-muted-foreground max-w-sm mx-auto">
                       Dokter belum memanggil antrian berikutnya. Harap menunggu dengan tertib di ruang tunggu.
                     </p>
                   </div>
@@ -380,25 +380,25 @@ export default function DisplayPoli({ dokterId }: Props) {
               </div>
 
               {/* Doctor Name at Bottom of Center Card */}
-              <div className="w-full pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
+              <div className="w-full pt-4 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground font-medium">
                 <span>Dokter Pemeriksa:</span>
-                <span className="font-bold text-slate-900 text-sm">
+                <span className="font-bold text-foreground text-sm">
                   {data?.dokter?.nama ?? '-'}
                 </span>
               </div>
             </div>
 
             {/* Column 3: Called History (Maks 4 nomor status Dipanggil/Diproses) */}
-            <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
+            <div className="lg:col-span-3 bg-card border border-border rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
               <div>
-                <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+                <div className="flex items-center justify-between pb-3.5 border-b border-border">
                   <div className="flex items-center gap-2">
-                    <div className="size-2.5 rounded-full bg-teal-600" />
-                    <h2 className="font-bold text-sm tracking-wide uppercase text-slate-800">
+                    <div className="size-2.5 rounded-full bg-primary" />
+                    <h2 className="font-bold text-sm tracking-wide uppercase text-foreground">
                       Riwayat Panggilan
                     </h2>
                   </div>
-                  <span className="text-xs font-medium text-slate-500">4 Nomor Terakhir</span>
+                  <span className="text-xs font-medium text-muted-foreground">4 Nomor Terakhir</span>
                 </div>
 
                 <div className="mt-4 space-y-3">
@@ -406,31 +406,31 @@ export default function DisplayPoli({ dokterId }: Props) {
                     data.dipanggil_riwayat.slice(0, 4).map((item) => (
                       <div
                         key={item.id}
-                        className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between"
+                        className="bg-secondary/40 border border-border rounded-xl p-3.5 flex items-center justify-between"
                       >
                         <div className="min-w-0">
-                          <span className="text-2xl font-black font-mono text-slate-800 tracking-wider block">
+                          <span className="text-2xl font-black font-mono text-foreground tracking-wider block">
                             {item.no_antrian}
                           </span>
-                          <p className="text-xs text-slate-600 font-medium truncate max-w-[140px]">
+                          <p className="text-xs text-muted-foreground font-medium truncate max-w-[140px]">
                             {item.pasien?.nama ?? 'Pasien'}
                           </p>
                         </div>
-                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-300 shrink-0">
+                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-muted text-foreground/90 border border-border shrink-0">
                           {item.status}
                         </span>
                       </div>
                     ))
                   ) : (
-                    <div className="text-center py-12 text-slate-400 text-sm">
-                      <Clock className="size-8 mx-auto mb-2 opacity-40 text-slate-400" />
-                      <p className="font-medium text-slate-600">Belum ada riwayat panggilan</p>
+                    <div className="text-center py-12 text-muted-foreground text-sm">
+                      <Clock className="size-8 mx-auto mb-2 opacity-40 text-muted-foreground" />
+                      <p className="font-medium text-muted-foreground">Belum ada riwayat panggilan</p>
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+              <div className="pt-4 border-t border-border/60 text-xs text-muted-foreground text-center">
                 Pasien yang telah dipanggil sebelumnya.
               </div>
             </div>
@@ -442,10 +442,10 @@ export default function DisplayPoli({ dokterId }: Props) {
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Status Antrian Seluruh Poliklinik</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Pilih salah satu poliklinik untuk membuka layar display per-ruangan dokter</p>
+                <h2 className="text-2xl font-bold text-foreground tracking-tight">Status Antrian Seluruh Poliklinik</h2>
+                <p className="text-xs text-muted-foreground mt-0.5">Pilih salah satu poliklinik untuk membuka layar display per-ruangan dokter</p>
               </div>
-              <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 shadow-2xs">
+              <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-card text-foreground/90 border border-border shadow-2xs">
                 Total {multiData?.length ?? 0} Dokter Bertugas
               </span>
             </div>
@@ -456,42 +456,42 @@ export default function DisplayPoli({ dokterId }: Props) {
                   <Link
                     key={item.dokter.id}
                     href={`/display/poli/${item.dokter.id}`}
-                    className="group bg-white border border-slate-200 hover:border-teal-600 rounded-2xl p-5 flex flex-col justify-between transition-all hover:shadow-md cursor-pointer relative overflow-hidden"
+                    className="group bg-card border border-border hover:border-teal-600 rounded-2xl p-5 flex flex-col justify-between transition-all hover:shadow-md cursor-pointer relative overflow-hidden"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
+                        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-primary border border-primary/30">
                           {item.dokter.spesialisasi?.nama_spesialisasi ?? 'Poli Spesialis'}
                         </span>
-                        <ArrowRight className="size-4 text-slate-400 group-hover:text-teal-700 transition-colors" />
+                        <ArrowRight className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
-                      <h3 className="font-bold text-slate-900 text-base truncate group-hover:text-teal-700 mt-1">
+                      <h3 className="font-bold text-foreground text-base truncate group-hover:text-primary mt-1">
                         {item.dokter.nama}
                       </h3>
                     </div>
 
                     {/* Active Called Queue Card */}
-                    <div className="my-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                    <div className="my-4 p-4 rounded-xl bg-secondary/40 border border-border text-center">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">
                         Sedang Dipanggil
                       </span>
                       {item.dipanggil_aktif ? (
                         <>
-                          <div className="text-4xl font-black font-mono text-teal-700">
+                          <div className="text-4xl font-black font-mono text-primary">
                             {item.dipanggil_aktif.no_antrian}
                           </div>
-                          <p className="text-xs text-slate-700 font-medium truncate mt-1">
+                          <p className="text-xs text-foreground/90 font-medium truncate mt-1">
                             {item.dipanggil_aktif.pasien?.nama}
                           </p>
                         </>
                       ) : (
-                        <div className="text-slate-400 font-medium text-sm py-2">
+                        <div className="text-muted-foreground font-medium text-sm py-2">
                           Belum Ada Panggilan
                         </div>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-slate-600 border-t border-slate-100 pt-3">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border/60 pt-3">
                       <span>Antrian Menunggu:</span>
                       <span className="font-bold text-amber-700 font-mono text-sm">
                         {item.menunggu_count} Pasien
@@ -500,9 +500,9 @@ export default function DisplayPoli({ dokterId }: Props) {
                   </Link>
                 ))
               ) : (
-                <div className="col-span-full py-16 text-center text-slate-400 bg-white border border-slate-200 rounded-2xl">
-                  <Stethoscope className="size-12 mx-auto mb-3 opacity-40 text-slate-400" />
-                  <p className="font-medium text-slate-600">Belum ada dokter yang bertugas hari ini</p>
+                <div className="col-span-full py-16 text-center text-muted-foreground bg-card border border-border rounded-2xl">
+                  <Stethoscope className="size-12 mx-auto mb-3 opacity-40 text-muted-foreground" />
+                  <p className="font-medium text-muted-foreground">Belum ada dokter yang bertugas hari ini</p>
                 </div>
               )}
             </div>
@@ -511,23 +511,23 @@ export default function DisplayPoli({ dokterId }: Props) {
       </main>
 
       {/* Bottom Footer Info Bar */}
-      <footer className="bg-white border-t border-slate-200 px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs text-slate-600 font-medium shadow-2xs">
+      <footer className="bg-card border-t border-border px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs text-muted-foreground font-medium shadow-2xs">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-teal-800 uppercase tracking-wider shrink-0">
+          <span className="font-bold text-primary uppercase tracking-wider shrink-0">
             Informasi Pelayanan:
           </span>
-          <span className="truncate max-w-3xl text-slate-700">
+          <span className="truncate max-w-3xl text-foreground/90">
             Harap memperhatikan nomor antrian dan segera menuju ruang poliklinik ketika nomor Anda dipanggil oleh dokter pemeriksa.
           </span>
         </div>
 
         <div className="flex items-center gap-4 shrink-0 font-mono">
-          <div className="flex items-center gap-1.5 text-slate-700 font-medium">
-            <Calendar className="size-3.5 text-teal-700" />
+          <div className="flex items-center gap-1.5 text-foreground/90 font-medium">
+            <Calendar className="size-3.5 text-primary" />
             <span>{formattedDate}</span>
           </div>
-          <div className="flex items-center gap-1.5 text-teal-800 font-bold text-sm">
-            <Clock className="size-3.5 text-teal-700" />
+          <div className="flex items-center gap-1.5 text-primary font-bold text-sm">
+            <Clock className="size-3.5 text-primary" />
             <span>{formattedTime} WIB</span>
           </div>
         </div>

@@ -121,8 +121,8 @@ export default function AntrianDokterIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Antrian Pelayanan Dokter</h1>
-            <p className="text-sm text-slate-500 mt-1">Daftar antrian pemeriksaan pasien poliklinik rawat jalan</p>
+            <h1 className="text-xl font-semibold text-foreground">Antrian Pelayanan Dokter</h1>
+            <p className="text-sm text-muted-foreground mt-1">Daftar antrian pemeriksaan pasien poliklinik rawat jalan</p>
           </div>
           <Link href="/antrian-dokter/tambah">
             <Button>
@@ -136,7 +136,7 @@ export default function AntrianDokterIndex() {
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <form onSubmit={handleSearch} className="flex gap-2">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -147,19 +147,19 @@ export default function AntrianDokterIndex() {
             <Button type="submit" variant="outline">Cari</Button>
           </form>
 
-          <div className="flex items-center gap-1.5 bg-white dark:bg-card border border-slate-200 dark:border-border rounded-md px-2.5 py-1">
-            <span className="text-xs text-slate-500 dark:text-muted-foreground">Tanggal:</span>
+          <div className="flex items-center gap-1.5 bg-card border border-border rounded-md px-2.5 py-1">
+            <span className="text-xs text-muted-foreground">Tanggal:</span>
             <input
               type="date"
               value={tanggalFilter}
               onChange={(e) => { setTanggalFilter(e.target.value); setPage(1); }}
-              className="text-sm text-slate-800 dark:text-foreground bg-transparent focus:outline-none"
+              className="text-sm text-foreground bg-transparent focus:outline-none"
             />
             {tanggalFilter && (
               <button
                 type="button"
                 onClick={() => { setTanggalFilter(''); setPage(1); }}
-                className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-foreground ml-1 px-1"
+                className="text-xs text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground ml-1 px-1"
                 title="Hapus filter tanggal"
               >
                 ✕
@@ -170,7 +170,7 @@ export default function AntrianDokterIndex() {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="border border-slate-200 dark:border-border rounded-md px-3 py-2 text-sm text-slate-800 dark:text-foreground bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="border border-border rounded-md px-3 py-2 text-sm text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-primary/30"
           >
             <option value="">Semua Status</option>
             <option value="Menunggu">Menunggu</option>
@@ -210,50 +210,50 @@ export default function AntrianDokterIndex() {
           </div>
         )}
 
-        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs">
+        <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. Antrian</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Pasien</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Dokter</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tanggal</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Keluhan</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Status</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Pemeriksaan</th>
+              <tr className="bg-secondary/60 border-b border-border">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">No. Antrian</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nama Pasien</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Dokter</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Tanggal</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Keluhan</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Status</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Pemeriksaan</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
-                  <tr key={i} className="border-b border-slate-100 animate-pulse">
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-16" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-24" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-48" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-20 ml-auto" /></td>
+                  <tr key={i} className="border-b border-border/60 animate-pulse">
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-16" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-24" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-48" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-8 bg-muted rounded w-20 ml-auto" /></td>
                   </tr>
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-10 text-center text-muted-foreground">
                     Belum ada antrian dokter pada kriteria ini.{' '}
                     <Link href="/antrian-dokter/tambah" className="text-primary underline">Buat antrian baru</Link>
                   </td>
                 </tr>
               ) : (
                 data.map((item) => (
-                  <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
-                    <td className="px-4 py-3 font-mono font-bold text-sm text-slate-900 dark:text-foreground">{item.no_antrian}</td>
+                  <tr key={item.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                    <td className="px-4 py-3 font-mono font-bold text-sm text-foreground">{item.no_antrian}</td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-foreground">{item.pasien?.nama ?? `Pasien #${item.pasien_id}`}</div>
-                      {item.pasien?.no_rm && <div className="text-xs text-slate-500 font-mono">{item.pasien.no_rm}</div>}
+                      <div className="font-medium text-foreground">{item.pasien?.nama ?? `Pasien #${item.pasien_id}`}</div>
+                      {item.pasien?.no_rm && <div className="text-xs text-muted-foreground font-mono">{item.pasien.no_rm}</div>}
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-foreground">{item.dokter?.nama ?? `Dokter #${item.dokter_id}`}</td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs">{formatDate(item.tanggal_kunjungan)}</td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs max-w-xs truncate" title={item.keluhan}>
+                    <td className="px-4 py-3 text-foreground">{item.dokter?.nama ?? `Dokter #${item.dokter_id}`}</td>
+                    <td className="px-4 py-3 text-muted-foreground text-xs">{formatDate(item.tanggal_kunjungan)}</td>
+                    <td className="px-4 py-3 text-muted-foreground text-xs max-w-xs truncate" title={item.keluhan}>
                       {item.keluhan || '-'}
                     </td>
                     <td className="px-4 py-3">

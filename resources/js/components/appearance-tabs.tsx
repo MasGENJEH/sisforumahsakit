@@ -1,6 +1,6 @@
 import { Appearance, useAppearance } from '@/hooks/use-appearance';
 import { cn } from '@/lib/utils';
-import { LucideIcon, Monitor, Moon, Sparkles, Sun } from 'lucide-react';
+import { LucideIcon, Monitor, Moon, Sparkles, Sun, SunMedium } from 'lucide-react';
 import { HTMLAttributes } from 'react';
 
 export default function AppearanceToggleTab({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -10,11 +10,12 @@ export default function AppearanceToggleTab({ className = '', ...props }: HTMLAt
         { value: 'light', icon: Sun, label: 'Light' },
         { value: 'dark', icon: Moon, label: 'Dark' },
         { value: 'neon', icon: Sparkles, label: 'Neon' },
+        { value: 'custom', icon: SunMedium, label: 'Summer' },
         { value: 'system', icon: Monitor, label: 'System' },
     ];
 
     return (
-        <div className={cn('inline-flex gap-1 rounded-lg bg-neutral-100 p-1 dark:bg-secondary', className)} {...props}>
+        <div className={cn('inline-flex gap-1 rounded-lg bg-muted p-1', className)} {...props}>
             {tabs.map(({ value, icon: Icon, label }) => (
                 <button
                     key={value}
@@ -22,8 +23,8 @@ export default function AppearanceToggleTab({ className = '', ...props }: HTMLAt
                     className={cn(
                         'flex items-center rounded-md px-3.5 py-1.5 transition-colors',
                         appearance === value
-                            ? 'bg-white shadow-xs dark:bg-card dark:text-[#DBEDF3]'
-                            : 'text-neutral-500 hover:bg-neutral-200/60 hover:text-black dark:text-muted-foreground dark:hover:bg-secondary/60 dark:hover:text-[#DBEDF3]',
+                            ? 'bg-card text-foreground shadow-xs'
+                            : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
                     )}
                 >
                     <Icon className="-ml-1 h-4 w-4" />

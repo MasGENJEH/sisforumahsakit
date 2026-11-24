@@ -109,8 +109,8 @@ export default function PegawaiIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Data Pegawai Rumah Sakit</h1>
-            <p className="text-sm text-slate-500 mt-1">Kelola staf medis, paramedis, apoteker, dan administrasi</p>
+            <h1 className="text-xl font-semibold text-foreground">Data Pegawai Rumah Sakit</h1>
+            <p className="text-sm text-muted-foreground mt-1">Kelola staf medis, paramedis, apoteker, dan administrasi</p>
           </div>
           <Link href="/pegawai/tambah">
             <Button>
@@ -124,7 +124,7 @@ export default function PegawaiIndex() {
         <div className="mb-4 flex flex-col gap-2 sm:flex-row">
           <form onSubmit={handleSearch} className="flex gap-2 w-full max-w-sm">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -152,49 +152,49 @@ export default function PegawaiIndex() {
           </div>
         )}
 
-        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
+        <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs bg-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">NIP</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Pegawai</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Jabatan</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Email</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. HP</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
+              <tr className="bg-secondary/60 border-b border-border">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">NIP</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nama Pegawai</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Jabatan</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Email</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">No. HP</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
-                  <tr key={i} className="border-b border-slate-100 animate-pulse">
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-24" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-40" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-24" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-16 ml-auto" /></td>
+                  <tr key={i} className="border-b border-border/60 animate-pulse">
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-24" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-40" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-24" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-8 bg-muted rounded w-16 ml-auto" /></td>
                   </tr>
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                  <td colSpan={6} className="px-4 py-10 text-center text-muted-foreground">
                     Belum ada data pegawai.{' '}
                     <Link href="/pegawai/tambah" className="text-primary underline">Tambah sekarang</Link>
                   </td>
                 </tr>
               ) : (
                 data.map((item) => (
-                  <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
-                    <td className="px-4 py-3 font-mono text-xs text-slate-700 dark:text-foreground">{item.nip}</td>
-                    <td className="px-4 py-3 font-medium text-slate-900 dark:text-foreground">{item.nama}</td>
+                  <tr key={item.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                    <td className="px-4 py-3 font-mono text-xs text-foreground">{item.nip}</td>
+                    <td className="px-4 py-3 font-medium text-foreground">{item.nama}</td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${JABATAN_BADGE_STYLE[item.jabatan] ?? 'bg-slate-100 text-slate-700 dark:text-foreground'}`}>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${JABATAN_BADGE_STYLE[item.jabatan] ?? 'bg-muted text-foreground'}`}>
                         {item.jabatan}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground">{item.email}</td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground">{item.no_hp || '-'}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{item.email}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{item.no_hp || '-'}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
                         <Link href={`/pegawai/${item.id}/edit`}>

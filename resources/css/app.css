@@ -6,6 +6,7 @@
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant neon (&:is(.neon *));
+@custom-variant custom (&:is(.custom *));
 
 @theme {
     --font-sans:
@@ -207,6 +208,58 @@
     --neon-glow: hsl(187, 100%, 56%);
 }
 
+.custom {
+    /* Base canvas & typography (#6C3428 & #CEE6F3) */
+    --background: hsl(10, 40%, 52%);
+    --foreground: hsl(203, 60%, 88%);
+
+    /* Cards & Elevated Containers (#7E4035) */
+    --card: hsl(12, 40%, 36%);
+    --card-foreground: hsl(203, 60%, 88%);
+    --popover: hsl(12, 40%, 36%);
+    --popover-foreground: hsl(203, 60%, 88%);
+
+    /* Primary Brand - Terracotta (#BA704F) */
+    --primary: hsl(18, 44%, 52%);
+    --primary-foreground: hsl(0, 0%, 100%);
+
+    /* Secondary & Highlight (#733B30 & #F2D9C0) */
+    --secondary: hsl(14, 38%, 32%);
+    --secondary-foreground: hsl(203, 60%, 88%);
+    --muted: hsl(14, 36%, 30%);
+    --muted-foreground: hsl(29, 70%, 85%);
+
+    /* Accent - Gold Cream (#DFA878) */
+    --accent: hsl(29, 65%, 67%);
+    --accent-foreground: hsl(10, 46%, 20%);
+
+    /* Destructive */
+    --destructive: hsl(0, 72%, 51%);
+    --destructive-foreground: hsl(0, 0%, 98%);
+
+    /* Form Borders & Rings (#956048 & #88563E) */
+    --border: hsl(16, 38%, 44%);
+    --input: hsl(16, 35%, 40%);
+    --ring: hsl(18, 44%, 60%);
+
+    /* Chart Colors */
+    --chart-1: hsl(18, 44%, 52%);
+    --chart-2: hsl(29, 65%, 67%);
+    --chart-3: hsl(203, 60%, 88%);
+    --chart-4: hsl(10, 46%, 45%);
+    --chart-5: hsl(39, 70%, 72%);
+
+    /* Sidebar Navigation (#5C2820) */
+    --sidebar-background: hsl(0, 0%, 0%);
+    --sidebar-foreground: hsl(203, 60%, 88%);
+    --sidebar-primary: hsl(18, 44%, 52%);
+    --sidebar-primary-foreground: hsl(0, 0%, 100%);
+    --sidebar-accent: hsl(14, 42%, 32%);
+    --sidebar-accent-foreground: hsl(203, 60%, 88%);
+    --sidebar-border: hsl(14, 36%, 36%);
+    --sidebar-ring: hsl(18, 44%, 60%);
+}
+
 @utility neon-glow {
     box-shadow:
         0 0 6px color-mix(in oklab, var(--neon-glow) 65%, transparent),
@@ -224,6 +277,15 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    thead {
+        background-color: color-mix(in oklab, var(--secondary) 60%, transparent);
+        color: var(--muted-foreground);
+    }
+
+    tbody tr:hover {
+        background-color: color-mix(in oklab, var(--accent) 30%, transparent);
     }
 
     .neon body {

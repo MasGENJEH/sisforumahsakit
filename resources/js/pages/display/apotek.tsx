@@ -145,26 +145,26 @@ export default function DisplayApotek() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between overflow-x-hidden font-sans select-none antialiased">
+    <div className="min-h-screen bg-background text-foreground flex flex-col justify-between overflow-x-hidden font-sans select-none antialiased">
       <Head title="Layar Display Panggilan Antrian Apotek" />
 
       {/* Top Header Bar */}
-      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
+      <header className="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
         <div className="flex items-center gap-4">
-          <div className="size-12 rounded-xl bg-teal-700 flex items-center justify-center text-white shadow-xs">
+          <div className="size-12 rounded-xl bg-primary flex items-center justify-center text-white shadow-xs">
             <Pill className="size-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold tracking-wider uppercase text-teal-800">
+              <span className="text-xs font-bold tracking-wider uppercase text-primary">
                 Instalasi Farmasi dan Apotek
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
-                <span className="size-2 rounded-full bg-teal-600" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-teal-50 text-primary border border-primary/30">
+                <span className="size-2 rounded-full bg-primary" />
                 Terhubung
               </span>
             </div>
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
               RS UMAH SAKIT: LOKET PENGAMBILAN OBAT
             </h1>
           </div>
@@ -175,18 +175,18 @@ export default function DisplayApotek() {
           <button
             type="button"
             onClick={() => setSoundEnabled(!soundEnabled)}
-            className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 cursor-pointer"
+            className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-card hover:bg-accent/40 text-foreground border border-border transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
             aria-label={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel'}
             title={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel (Klik untuk mengaktifkan)'}
           >
             {soundEnabled ? (
               <>
-                <Volume2 className="size-4 text-teal-700" />
+                <Volume2 className="size-4 text-primary" />
                 <span className="hidden sm:inline">Suara Aktif</span>
               </>
             ) : (
               <>
-                <VolumeX className="size-4 text-slate-400" />
+                <VolumeX className="size-4 text-muted-foreground" />
                 <span className="hidden sm:inline">Suara Nonaktif</span>
               </>
             )}
@@ -195,7 +195,7 @@ export default function DisplayApotek() {
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 cursor-pointer"
+            className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-card hover:bg-accent/40 text-foreground border border-border transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
             aria-label={isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
             title="Layar Penuh (Fullscreen)"
           >
@@ -229,16 +229,16 @@ export default function DisplayApotek() {
       <main className="flex-1 p-4 md:p-6 lg:p-8 flex flex-col justify-center max-w-[1920px] mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Column 1: Waiting Queue (Menunggu Racik / Diproses) */}
-          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
+          <div className="lg:col-span-3 bg-card border border-border rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
             <div>
-              <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+              <div className="flex items-center justify-between pb-3.5 border-b border-border">
                 <div className="flex items-center gap-2">
                   <div className="size-2.5 rounded-full bg-amber-500" />
-                  <h2 className="font-bold text-sm tracking-wide uppercase text-slate-800">
+                  <h2 className="font-bold text-sm tracking-wide uppercase text-foreground">
                     Sedang Disiapkan
                   </h2>
                 </div>
-                <span className="text-xs font-medium text-slate-500">4 Antrian Berikutnya</span>
+                <span className="text-xs font-medium text-muted-foreground">4 Antrian Berikutnya</span>
               </div>
 
               <div className="mt-4 space-y-3">
@@ -246,17 +246,17 @@ export default function DisplayApotek() {
                   data.menunggu.slice(0, 4).map((item, idx) => (
                     <div
                       key={item.id}
-                      className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between transition-colors"
+                      className="bg-secondary/40 border border-border rounded-xl p-3.5 flex items-center justify-between transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="size-7 rounded-lg bg-white border border-slate-300 font-bold text-xs flex items-center justify-center text-slate-700 shrink-0">
+                        <span className="size-7 rounded-lg bg-card border border-border font-bold text-xs flex items-center justify-center text-foreground/90 shrink-0">
                           {idx + 1}
                         </span>
                         <div className="min-w-0">
-                          <span className="text-2xl font-black font-mono text-slate-900 tracking-wider block">
+                          <span className="text-2xl font-black font-mono text-foreground tracking-wider block">
                             {item.no_antrian_apotek}
                           </span>
-                          <p className="text-xs text-slate-600 font-medium truncate max-w-[140px]">
+                          <p className="text-xs text-muted-foreground font-medium truncate max-w-[140px]">
                             {item.pasien?.nama ?? 'Pasien'}
                           </p>
                         </div>
@@ -273,28 +273,28 @@ export default function DisplayApotek() {
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-12 text-slate-400 text-sm">
-                    <Users className="size-8 mx-auto mb-2 opacity-40 text-slate-400" />
-                    <p className="font-medium text-slate-600">Tidak ada obat dalam antrian</p>
-                    <p className="text-xs text-slate-400 mt-1">Semua resep telah selesai diproses.</p>
+                  <div className="text-center py-12 text-muted-foreground text-sm">
+                    <Users className="size-8 mx-auto mb-2 opacity-40 text-muted-foreground" />
+                    <p className="font-medium text-muted-foreground">Tidak ada obat dalam antrian</p>
+                    <p className="text-xs text-muted-foreground mt-1">Semua resep telah selesai diproses.</p>
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+            <div className="pt-4 border-t border-border/60 text-xs text-muted-foreground text-center">
               Resep sedang disiapkan dan diverifikasi oleh tim apoteker.
             </div>
           </div>
 
           {/* Column 2: Currently Called Number (Siap Diambil - THE PROMINENT MAIN CARD) */}
-          <div className="lg:col-span-6 bg-white border-2 border-emerald-500/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden">
+          <div className="lg:col-span-6 bg-card border-2 border-emerald-500/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden">
             <div className="w-full">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-xs tracking-wider uppercase">
                 <CheckCircle2 className="size-3.5 text-emerald-700" />
                 Panggilan Pengambilan Obat
               </div>
-              <h2 className="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wide mt-2">
+              <h2 className="text-xs md:text-sm font-semibold text-muted-foreground uppercase tracking-wide mt-2">
                 Silakan Menuju ke Loket Farmasi
               </h2>
             </div>
@@ -308,7 +308,7 @@ export default function DisplayApotek() {
                   </div>
 
                   <div className="pt-2">
-                    <div className="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    <div className="text-2xl md:text-4xl font-extrabold text-foreground tracking-tight">
                       {data.siap_diambil_aktif.pasien?.nama ?? 'Nama Pasien'}
                     </div>
                     <div className="inline-block mt-3 px-5 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm md:text-base font-bold">
@@ -318,13 +318,13 @@ export default function DisplayApotek() {
                 </div>
               ) : (
                 <div className="py-12 space-y-3">
-                  <div className="size-16 rounded-2xl bg-slate-100 mx-auto flex items-center justify-center text-slate-400">
+                  <div className="size-16 rounded-2xl bg-muted mx-auto flex items-center justify-center text-muted-foreground">
                     <Pill className="size-8" />
                   </div>
-                  <div className="text-2xl font-bold text-slate-700">
+                  <div className="text-2xl font-bold text-foreground/90">
                     Belum Ada Panggilan Obat
                   </div>
-                  <p className="text-xs md:text-sm text-slate-500 max-w-sm mx-auto">
+                  <p className="text-xs md:text-sm text-muted-foreground max-w-sm mx-auto">
                     Apoteker sedang menyiapkan resep obat. Nomor antrian Anda akan tertera di sini saat obat siap diserahkan.
                   </p>
                 </div>
@@ -332,25 +332,25 @@ export default function DisplayApotek() {
             </div>
 
             {/* Apoteker PJ Info */}
-            <div className="w-full pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
+            <div className="w-full pt-4 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground font-medium">
               <span>Apoteker Penanggung Jawab:</span>
-              <span className="font-bold text-slate-900 text-sm">
+              <span className="font-bold text-foreground text-sm">
                 {data?.siap_diambil_aktif?.pegawai?.nama ?? 'Petugas Farmasi'}
               </span>
             </div>
           </div>
 
           {/* Column 3: Ready History (Maksimal 4 Nomor Siap Diambil Sebelumnya) */}
-          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
+          <div className="lg:col-span-3 bg-card border border-border rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
             <div>
-              <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+              <div className="flex items-center justify-between pb-3.5 border-b border-border">
                 <div className="flex items-center gap-2">
-                  <div className="size-2.5 rounded-full bg-teal-600" />
-                  <h2 className="font-bold text-sm tracking-wide uppercase text-slate-800">
+                  <div className="size-2.5 rounded-full bg-primary" />
+                  <h2 className="font-bold text-sm tracking-wide uppercase text-foreground">
                     Sudah Dipanggil
                   </h2>
                 </div>
-                <span className="text-xs font-medium text-slate-500">4 Nomor Terakhir</span>
+                <span className="text-xs font-medium text-muted-foreground">4 Nomor Terakhir</span>
               </div>
 
               <div className="mt-4 space-y-3">
@@ -358,31 +358,31 @@ export default function DisplayApotek() {
                   data.siap_diambil_riwayat.slice(0, 4).map((item) => (
                     <div
                       key={item.id}
-                      className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between"
+                      className="bg-secondary/40 border border-border rounded-xl p-3.5 flex items-center justify-between"
                     >
                       <div className="min-w-0">
-                        <span className="text-2xl font-black font-mono text-slate-800 tracking-wider block">
+                        <span className="text-2xl font-black font-mono text-foreground tracking-wider block">
                           {item.no_antrian_apotek}
                         </span>
-                        <p className="text-xs text-slate-600 font-medium truncate max-w-[140px]">
+                        <p className="text-xs text-muted-foreground font-medium truncate max-w-[140px]">
                           {item.pasien?.nama ?? 'Pasien'}
                         </p>
                       </div>
-                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-300 shrink-0">
+                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-muted text-foreground/90 border border-border shrink-0">
                         {item.status}
                       </span>
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-12 text-slate-400 text-sm">
-                    <Clock className="size-8 mx-auto mb-2 opacity-40 text-slate-400" />
-                    <p className="font-medium text-slate-600">Belum ada riwayat panggilan</p>
+                  <div className="text-center py-12 text-muted-foreground text-sm">
+                    <Clock className="size-8 mx-auto mb-2 opacity-40 text-muted-foreground" />
+                    <p className="font-medium text-muted-foreground">Belum ada riwayat panggilan</p>
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+            <div className="pt-4 border-t border-border/60 text-xs text-muted-foreground text-center">
               Pasien yang terlewat dapat langsung melapor ke loket apotek.
             </div>
           </div>
@@ -390,23 +390,23 @@ export default function DisplayApotek() {
       </main>
 
       {/* Bottom Footer Info Bar */}
-      <footer className="bg-white border-t border-slate-200 px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs text-slate-600 font-medium shadow-2xs">
+      <footer className="bg-card border-t border-border px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs text-muted-foreground font-medium shadow-2xs">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-teal-800 uppercase tracking-wider shrink-0">
+          <span className="font-bold text-primary uppercase tracking-wider shrink-0">
             Informasi Pelayanan:
           </span>
-          <span className="truncate max-w-3xl text-slate-700">
+          <span className="truncate max-w-3xl text-foreground/90">
             Periksa kembali kesesuaian nama pasien, jumlah obat, dan aturan pakai bersama petugas apotek sebelum meninggalkan loket.
           </span>
         </div>
 
         <div className="flex items-center gap-4 shrink-0 font-mono">
-          <div className="flex items-center gap-1.5 text-slate-700 font-medium">
-            <Calendar className="size-3.5 text-teal-700" />
+          <div className="flex items-center gap-1.5 text-foreground/90 font-medium">
+            <Calendar className="size-3.5 text-primary" />
             <span>{formattedDate}</span>
           </div>
-          <div className="flex items-center gap-1.5 text-teal-800 font-bold text-sm">
-            <Clock className="size-3.5 text-teal-700" />
+          <div className="flex items-center gap-1.5 text-primary font-bold text-sm">
+            <Clock className="size-3.5 text-primary" />
             <span>{formattedTime} WIB</span>
           </div>
         </div>

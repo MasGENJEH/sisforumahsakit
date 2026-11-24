@@ -78,8 +78,8 @@ export default function RuangRawatInapTambah() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Tambah Kamar Rawat Inap</h1>
-            <p className="text-sm text-slate-500 mt-0.5">Daftarkan kamar baru, kelas perawatan, dan jumlah bed</p>
+            <h1 className="text-xl font-semibold text-foreground">Tambah Kamar Rawat Inap</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">Daftarkan kamar baru, kelas perawatan, dan jumlah bed</p>
           </div>
         </div>
 
@@ -87,10 +87,10 @@ export default function RuangRawatInapTambah() {
           <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
           {/* Kode Ruang */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Kode Kamar <span className="text-red-500">*</span>
             </label>
             <Input
@@ -105,7 +105,7 @@ export default function RuangRawatInapTambah() {
 
           {/* Nama Ruangan */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Nama Ruangan / Gedung <span className="text-red-500">*</span>
             </label>
             <Input
@@ -120,13 +120,13 @@ export default function RuangRawatInapTambah() {
 
           {/* Kelas */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Kelas Perawatan <span className="text-red-500">*</span>
             </label>
             <select
               value={form.kelas}
               onChange={setField('kelas')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               {KELAS_RAWAT_INAP.map((kls) => (
@@ -139,7 +139,7 @@ export default function RuangRawatInapTambah() {
           {/* Kapasitas Bed */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-foreground/90 mb-1">
                 Kapasitas Bed <span className="text-red-500">*</span>
               </label>
               <Input
@@ -153,7 +153,7 @@ export default function RuangRawatInapTambah() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-foreground/90 mb-1">
                 Bed Terisi Saat Ini
               </label>
               <Input
@@ -169,7 +169,7 @@ export default function RuangRawatInapTambah() {
 
           {/* Tarif per Hari */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Tarif Menginap per Hari (Rupiah) <span className="text-red-500">*</span>
             </label>
             <Input

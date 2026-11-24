@@ -66,8 +66,8 @@ export default function SpesialisasiTambah() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Tambah Spesialisasi</h1>
-            <p className="text-sm text-slate-500 mt-0.5">Daftarkan spesialisasi kedokteran baru</p>
+            <h1 className="text-xl font-semibold text-foreground">Tambah Spesialisasi</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">Daftarkan spesialisasi kedokteran baru</p>
           </div>
         </div>
 
@@ -75,9 +75,9 @@ export default function SpesialisasiTambah() {
           <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Kode Spesialisasi <span className="text-red-500">*</span>
             </label>
             <Input
@@ -90,7 +90,7 @@ export default function SpesialisasiTambah() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Nama Spesialisasi <span className="text-red-500">*</span>
             </label>
             <Input
@@ -103,7 +103,7 @@ export default function SpesialisasiTambah() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Gelar (Opsional)
             </label>
             <Input

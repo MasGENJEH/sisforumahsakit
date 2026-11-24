@@ -30,7 +30,7 @@ export function UserInfo({
             <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{displayName}</span>
                 {showRole && role && (
-                    <span className="font-mono text-xs text-slate-600 dark:text-muted-foreground truncate">
+                    <span className="font-mono text-xs text-muted-foreground truncate">
                         {role}
                     </span>
                 )}

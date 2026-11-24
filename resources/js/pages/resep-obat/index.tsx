@@ -78,8 +78,8 @@ export default function ResepObatIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Arsip Resep Obat Pasien</h1>
-            <p className="text-sm text-slate-500 mt-1">Daftar resep yang diterbitkan dokter selama rawat jalan</p>
+            <h1 className="text-xl font-semibold text-foreground">Arsip Resep Obat Pasien</h1>
+            <p className="text-sm text-muted-foreground mt-1">Daftar resep yang diterbitkan dokter selama rawat jalan</p>
           </div>
         </div>
 
@@ -90,64 +90,64 @@ export default function ResepObatIndex() {
           </div>
         )}
 
-        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
+        <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs bg-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">ID Resep</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. Antrian</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Pasien</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Dokter</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tanggal</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Catatan</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
+              <tr className="bg-secondary/60 border-b border-border">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">ID Resep</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">No. Antrian</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Pasien</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Dokter</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Tanggal</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Catatan</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
-                  <tr key={i} className="border-b border-slate-100 animate-pulse">
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-16" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-24" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-44" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-16 ml-auto" /></td>
+                  <tr key={i} className="border-b border-border/60 animate-pulse">
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-16" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-24" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-44" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-8 bg-muted rounded w-16 ml-auto" /></td>
                   </tr>
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-10 text-center text-muted-foreground">
                     Belum ada data resep obat tercatat.
                   </td>
                 </tr>
               ) : (
                 data.map((item) => (
-                  <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
-                    <td className="px-4 py-3 font-mono font-bold text-xs text-slate-800 dark:text-foreground">
+                  <tr key={item.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                    <td className="px-4 py-3 font-mono font-bold text-xs text-foreground">
                       RSP-{String(item.id).padStart(4, '0')}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-slate-700 dark:text-foreground">
+                    <td className="px-4 py-3 font-mono text-xs text-foreground">
                       {item.antrian_dokter?.no_antrian ?? `#${item.antrian_dokter_id}`}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-foreground">
+                      <div className="font-medium text-foreground">
                         {item.antrian_dokter?.pasien?.nama ?? '-'}
                       </div>
                       {item.antrian_dokter?.pasien?.no_rm && (
-                        <div className="text-xs font-mono text-slate-500 dark:text-muted-foreground">
+                        <div className="text-xs font-mono text-muted-foreground">
                           {item.antrian_dokter.pasien.no_rm}
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-foreground">
+                    <td className="px-4 py-3 text-foreground">
                       {item.antrian_dokter?.dokter?.nama ?? '-'}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs">
+                    <td className="px-4 py-3 text-muted-foreground text-xs">
                       {formatDate(item.created_at)}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground text-xs max-w-xs truncate" title={item.catatan_dokter ?? ''}>
+                    <td className="px-4 py-3 text-muted-foreground text-xs max-w-xs truncate" title={item.catatan_dokter ?? ''}>
                       {item.catatan_dokter || '-'}
                     </td>
                     <td className="px-4 py-3 text-right">

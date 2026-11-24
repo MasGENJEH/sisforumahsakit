@@ -11,7 +11,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { type NavGroup } from '@/types';
+import { type NavGroup, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import {
     Activity,
@@ -52,16 +52,19 @@ const navGroups: NavGroup[] = [
                 title: 'Panggil Pasien',
                 url: '/dashboard-dokter',
                 icon: Stethoscope,
+                roles: ['dokter', 'admin'],
             },
             {
                 title: 'Antrian Dokter',
                 url: '/antrian-dokter',
                 icon: ClipboardList,
+                roles: ['dokter', 'admin'],
             },
             {
                 title: 'Resep Obat',
                 url: '/resep-obat',
                 icon: FileText,
+                roles: ['dokter', 'admin'],
             },
         ],
     },
@@ -72,11 +75,13 @@ const navGroups: NavGroup[] = [
                 title: 'Antrian Apotek',
                 url: '/antrian-apotek',
                 icon: Pill,
+                roles: ['apoteker', 'admin'],
             },
             {
                 title: 'Katalog Obat',
                 url: '/obat',
                 icon: Boxes,
+                roles: ['apoteker', 'admin'],
             },
         ],
     },
@@ -87,11 +92,13 @@ const navGroups: NavGroup[] = [
                 title: 'Ruang Tindakan',
                 url: '/ruang-tindakan',
                 icon: Activity,
+                roles: ['dokter', 'admin'],
             },
             {
                 title: 'Pasien Tindakan',
                 url: '/pasien-tindakan',
                 icon: Stethoscope,
+                roles: ['dokter', 'admin'],
             },
         ],
     },
@@ -102,16 +109,19 @@ const navGroups: NavGroup[] = [
                 title: 'Ruang Rawat Inap',
                 url: '/ruang-rawat-inap',
                 icon: BedDouble,
+                roles: ['resepsionis', 'admin'],
             },
             {
                 title: 'Jadwal Shift',
                 url: '/pegawai-ruangan',
                 icon: CalendarCheck,
+                roles: ['resepsionis', 'admin'],
             },
             {
                 title: 'Pendaftaran Rawat Inap',
                 url: '/rawat-inap',
                 icon: UserPlus,
+                roles: ['resepsionis', 'admin'],
             },
         ],
     },
@@ -137,28 +147,38 @@ const navGroups: NavGroup[] = [
                 title: 'Data Pasien',
                 url: '/pasien',
                 icon: Users,
+                roles: ['admin'],
             },
             {
                 title: 'Data Dokter',
                 url: '/dokter',
                 icon: UserCheck,
+                roles: ['admin'],
             },
             {
                 title: 'Spesialisasi',
                 url: '/spesialisasi',
                 icon: Award,
+                roles: ['admin'],
             },
             {
                 title: 'Data Pegawai',
                 url: '/pegawai',
                 icon: Briefcase,
+                roles: ['admin'],
             },
         ],
     },
 ];
 
 export function AppSidebar() {
-    const page = usePage();
+    const page = usePage<SharedData>();
+    const userRole = page.props.auth.user?.role?.toLowerCase() ?? '';
+
+    const isAllowed = (roles?: string[]): boolean => {
+        if (!roles || roles.length === 0) return true;
+        return roles.some((r) => r.toLowerCase() === userRole);
+    };
 
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -175,40 +195,44 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                {navGroups.map((group) => (
-                    <SidebarGroup key={group.title} className="px-2 py-1">
-                        <SidebarGroupLabel className="text-xs font-semibold text-slate-500 dark:text-muted-foreground uppercase tracking-wider">
-                            {group.title}
-                        </SidebarGroupLabel>
-                        <SidebarMenu>
-                            {group.items.map((item) => {
-                                const isActive =
-                                    item.url === '/dashboard'
-                                        ? page.url === '/dashboard'
-                                        : page.url.startsWith(item.url);
-                                return (
-                                    <SidebarMenuItem key={item.title}>
-                                        <SidebarMenuButton
-                                            asChild
-                                            isActive={isActive}
-                                            tooltip={item.title}
-                                            className={
-                                                isActive
-                                                    ? 'bg-teal-50 text-teal-800 dark:bg-[#00818A]/25 dark:text-[#DBEDF3] dark:border-l-2 dark:border-[#00818A] font-medium'
-                                                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-muted-foreground dark:hover:text-[#DBEDF3] dark:hover:bg-sidebar-accent/60'
-                                            }
-                                        >
-                                            <Link href={item.url} prefetch>
-                                                {item.icon && <item.icon className="h-4 w-4" />}
-                                                <span>{item.title}</span>
-                                            </Link>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                );
-                            })}
-                        </SidebarMenu>
-                    </SidebarGroup>
-                ))}
+                {navGroups.map((group) => {
+                    const allowedItems = group.items.filter((item) => isAllowed(item.roles));
+                    if (allowedItems.length === 0) return null;
+                    return (
+                        <SidebarGroup key={group.title} className="px-2 py-1">
+                            <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                                {group.title}
+                            </SidebarGroupLabel>
+                            <SidebarMenu>
+                                {allowedItems.map((item) => {
+                                    const isActive =
+                                        item.url === '/dashboard'
+                                            ? page.url === '/dashboard'
+                                            : page.url.startsWith(item.url);
+                                    return (
+                                        <SidebarMenuItem key={item.title}>
+                                            <SidebarMenuButton
+                                                asChild
+                                                isActive={isActive}
+                                                tooltip={item.title}
+                                                className={
+                                                    isActive
+                                                        ? 'bg-primary/20 text-primary border-l-2 border-primary font-medium'
+                                                        : 'text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/60'
+                                                }
+                                            >
+                                                <Link href={item.url} prefetch>
+                                                    {item.icon && <item.icon className="h-4 w-4" />}
+                                                    <span>{item.title}</span>
+                                                </Link>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    );
+                                })}
+                            </SidebarMenu>
+                        </SidebarGroup>
+                    );
+                })}
             </SidebarContent>
 
             <SidebarFooter>

@@ -52,10 +52,10 @@ function ConfirmModal({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-lg p-6 w-full max-w-sm mx-4">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-foreground mb-2">Hapus Pasien</h2>
-        <p className="text-sm text-slate-600 dark:text-muted-foreground mb-6">
-          Yakin ingin menghapus pasien <span className="font-medium text-slate-900 dark:text-foreground">{name}</span>? Tindakan ini tidak dapat dibatalkan.
+      <div className="bg-card border border-border rounded-lg shadow-lg p-6 w-full max-w-sm mx-4">
+        <h2 className="text-base font-semibold text-foreground mb-2">Hapus Pasien</h2>
+        <p className="text-sm text-muted-foreground mb-6">
+          Yakin ingin menghapus pasien <span className="font-medium text-foreground">{name}</span>? Tindakan ini tidak dapat dibatalkan.
         </p>
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={onClose} disabled={loading}>Batal</Button>
@@ -138,8 +138,8 @@ export default function PasienIndex() {
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Manajemen Pasien</h1>
-            <p className="text-sm text-slate-500 mt-1">Kelola data pasien rumah sakit</p>
+            <h1 className="text-xl font-semibold text-foreground">Manajemen Pasien</h1>
+            <p className="text-sm text-muted-foreground mt-1">Kelola data pasien rumah sakit</p>
           </div>
           <Link href="/pasien/tambah">
             <Button>
@@ -171,43 +171,43 @@ export default function PasienIndex() {
         )}
 
         {/* Table */}
-        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs">
+        <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. RM</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">NIK</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tanggal Lahir</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Jenis Kelamin</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">No. HP</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
+              <tr className="bg-secondary/60 border-b border-border">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">No. RM</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">NIK</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nama</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Tanggal Lahir</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Jenis Kelamin</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">No. HP</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
-                  <tr key={i} className="border-b border-slate-100 dark:border-border/40">
+                  <tr key={i} className="border-b border-border/40">
                     {Array.from({ length: 7 }).map((_, j) => (
                       <td key={j} className="px-4 py-3">
-                        <div className="h-4 bg-slate-100 dark:bg-muted/70 rounded animate-pulse" style={{ width: j === 2 ? '70%' : '55%' }} />
+                        <div className="h-4 bg-muted/70 rounded animate-pulse" style={{ width: j === 2 ? '70%' : '55%' }} />
                       </td>
                     ))}
                   </tr>
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-10 text-center text-muted-foreground">
                     Belum ada data pasien.{' '}
                     <Link href="/pasien/tambah" className="text-primary underline">Tambah sekarang</Link>
                   </td>
                 </tr>
               ) : (
                 data.map(p => (
-                  <tr key={p.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                  <tr key={p.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
                     <td className="px-4 py-3 font-mono text-xs">{p.no_rm}</td>
                     <td className="px-4 py-3">{p.nik}</td>
-                    <td className="px-4 py-3 font-medium text-slate-900 dark:text-foreground">{p.nama}</td>
+                    <td className="px-4 py-3 font-medium text-foreground">{p.nama}</td>
                     <td className="px-4 py-3">{formatDate(p.tanggal_lahir)}</td>
                     <td className="px-4 py-3">
                       <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${p.jenis_kelamin === 'L' ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300' : 'bg-pink-50 text-pink-700 dark:bg-pink-950/50 dark:text-pink-300'}`}>
@@ -241,7 +241,7 @@ export default function PasienIndex() {
 
         {/* Pagination */}
         {!loading && meta.last_page > 1 && (
-          <div className="flex items-center justify-between mt-4 text-sm text-slate-600 dark:text-muted-foreground">
+          <div className="flex items-center justify-between mt-4 text-sm text-muted-foreground">
             <span>Halaman {meta.current_page} dari {meta.last_page} (Total: {meta.total})</span>
             <div className="flex gap-1">
               <Button

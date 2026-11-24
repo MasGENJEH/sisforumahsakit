@@ -128,8 +128,8 @@ export default function RawatInapTambah() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Admisi Rawat Inap</h1>
-            <p className="text-sm text-slate-500 mt-0.5">Penetapan kamar rawat inap dan dokter penanggung jawab</p>
+            <h1 className="text-xl font-semibold text-foreground">Admisi Rawat Inap</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">Penetapan kamar rawat inap dan dokter penanggung jawab</p>
           </div>
         </div>
 
@@ -142,10 +142,10 @@ export default function RawatInapTambah() {
           <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
           {/* Pasien */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-foreground mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Pasien <span className="text-red-500">*</span>
             </label>
             <SearchableSelect
@@ -174,13 +174,13 @@ export default function RawatInapTambah() {
 
           {/* Ruang Rawat Inap */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-foreground mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Kamar Rawat Inap (Bed Kosong) <span className="text-red-500">*</span>
             </label>
             <select
               value={form.ruang_rawat_inap_id}
               onChange={setField('ruang_rawat_inap_id')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="">Pilih Kamar...</option>
@@ -195,7 +195,7 @@ export default function RawatInapTambah() {
 
           {/* Dokter DPJP */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-foreground mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Dokter Penanggung Jawab Pelayanan (DPJP) <span className="text-red-500">*</span>
             </label>
             <SearchableSelect
@@ -224,7 +224,7 @@ export default function RawatInapTambah() {
 
           {/* Tanggal Masuk */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Tanggal Masuk Rawat Inap <span className="text-red-500">*</span>
             </label>
             <Input
@@ -238,7 +238,7 @@ export default function RawatInapTambah() {
 
           {/* Tanggal Keluar */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Rencana Tanggal Keluar (Opsional)
             </label>
             <Input
@@ -251,13 +251,13 @@ export default function RawatInapTambah() {
 
           {/* Status */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Status Admisi <span className="text-red-500">*</span>
             </label>
             <select
               value={form.status}
               onChange={setField('status')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               <option value="Dirawat">Dirawat</option>

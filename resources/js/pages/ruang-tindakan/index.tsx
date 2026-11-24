@@ -92,8 +92,8 @@ export default function RuangTindakanIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Ruang Tindakan Medis</h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <h1 className="text-xl font-semibold text-foreground">Ruang Tindakan Medis</h1>
+            <p className="text-sm text-muted-foreground mt-1">
               Ketersediaan ruang operasi kecil, gawat darurat, dan prosedur medis
             </p>
           </div>
@@ -116,14 +116,14 @@ export default function RuangTindakanIndex() {
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-36 bg-white border border-slate-200 rounded-lg p-5 animate-pulse" />
+              <div key={i} className="h-36 bg-card border border-border rounded-lg p-5 animate-pulse" />
             ))}
           </div>
         ) : data.length === 0 ? (
-          <div className="p-12 text-center bg-white border border-slate-200 rounded-lg">
-            <Activity className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <p className="text-slate-600 dark:text-muted-foreground text-sm font-medium mb-1">Belum ada ruang tindakan terdaftar</p>
-            <p className="text-slate-400 dark:text-muted-foreground text-xs mb-4">Tambahkan ruangan baru untuk memulai pencatatan tindakan medis</p>
+          <div className="p-12 text-center bg-card border border-border rounded-lg">
+            <Activity className="w-10 h-10 text-muted-foreground/50 mx-auto mb-3" />
+            <p className="text-muted-foreground text-sm font-medium mb-1">Belum ada ruang tindakan terdaftar</p>
+            <p className="text-muted-foreground text-xs mb-4">Tambahkan ruangan baru untuk memulai pencatatan tindakan medis</p>
             <Link href="/ruang-tindakan/tambah">
               <Button size="sm">Tambah Ruang Pertama</Button>
             </Link>
@@ -133,26 +133,26 @@ export default function RuangTindakanIndex() {
             {data.map((item) => (
               <div
                 key={item.id}
-                className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-5 hover:border-slate-300 transition-colors flex flex-col justify-between"
+                className="bg-card border border-border rounded-lg shadow-xs p-5 hover:border-primary/50 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div>
-                      <span className="text-xs font-mono text-slate-500 font-semibold block">
+                      <span className="text-xs font-mono text-muted-foreground font-semibold block">
                         {item.kode_ruang}
                       </span>
-                      <h3 className="font-semibold text-slate-900 dark:text-foreground text-base">
+                      <h3 className="font-semibold text-foreground text-base">
                         {item.nama_ruangan}
                       </h3>
                     </div>
                     <StatusBadge status={item.status} />
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-muted-foreground mt-2">
-                    <span className="text-slate-400 dark:text-muted-foreground">Prosedur:</span> {item.jenis_tindakan}
+                  <p className="text-xs text-muted-foreground mt-2">
+                    <span className="text-muted-foreground">Prosedur:</span> {item.jenis_tindakan}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-end gap-1 pt-4 mt-3 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-1 pt-4 mt-3 border-t border-border/60">
                   <Link href={`/ruang-tindakan/${item.id}/edit`}>
                     <Button variant="ghost" size="sm" className="h-8 gap-1 text-xs">
                       <Pencil className="w-3.5 h-3.5" />

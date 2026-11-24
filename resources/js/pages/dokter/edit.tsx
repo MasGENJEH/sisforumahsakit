@@ -149,10 +149,10 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
       <AppLayout breadcrumbs={breadcrumbs}>
         <Head title="Edit Dokter" />
         <div className="p-6 max-w-2xl">
-          <div className="h-8 w-44 bg-slate-200 rounded animate-pulse mb-6" />
-          <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-4">
+          <div className="h-8 w-44 bg-muted rounded animate-pulse mb-6" />
+          <div className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-4">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-10 bg-slate-100 dark:bg-muted/70 rounded animate-pulse" />
+              <div key={i} className="h-10 bg-muted/70 rounded animate-pulse" />
             ))}
           </div>
         </div>
@@ -171,8 +171,8 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Edit Data Dokter</h1>
-            <p className="text-sm text-slate-500 mt-0.5">{form.nama}</p>
+            <h1 className="text-xl font-semibold text-foreground">Edit Data Dokter</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">{form.nama}</p>
           </div>
         </div>
 
@@ -180,15 +180,15 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
           <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Spesialisasi <span className="text-red-500">*</span>
             </label>
             <select
               value={form.spesialisasi_id}
               onChange={setField('spesialisasi_id')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+              className="w-full border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
               required
             >
               <option value="">Pilih Spesialisasi...</option>
@@ -202,7 +202,7 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               SIP (Surat Izin Praktik) <span className="text-red-500">*</span>
             </label>
             <Input
@@ -215,7 +215,7 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Nama Lengkap beserta Gelar <span className="text-red-500">*</span>
             </label>
             <Input
@@ -228,7 +228,7 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Nomor Handphone / Kontak <span className="text-red-500">*</span>
             </label>
             <Input
@@ -241,13 +241,13 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
             {errors.no_hp && <p className="text-sm text-red-600 mt-1">{errors.no_hp}</p>}
           </div>
 
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-border/60">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-foreground">
+                <label className="block text-sm font-medium text-foreground">
                   Jadwal Praktik Pelayanan
                 </label>
-                <p className="text-xs text-slate-500 dark:text-muted-foreground">Tentukan hari dan jam operasional praktek dokter</p>
+                <p className="text-xs text-muted-foreground">Tentukan hari dan jam operasional praktek dokter</p>
               </div>
               <Button type="button" variant="outline" size="sm" onClick={addJadwal}>
                 <Plus className="w-3.5 h-3.5 mr-1" />
@@ -257,25 +257,25 @@ export default function DokterEdit({ id, dokter: initialData }: Props) {
 
             <div className="space-y-3">
               {jadwal.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 bg-slate-50 p-2.5 rounded-md border border-slate-200">
+                <div key={idx} className="flex items-center gap-2 bg-secondary/50 p-2.5 rounded-md border border-border">
                   <select
                     value={item.hari}
                     onChange={(e) => updateJadwal(idx, 'hari', e.target.value)}
-                    className="border border-slate-200 rounded px-2.5 py-1.5 text-sm bg-white text-slate-800 dark:text-foreground"
+                    className="border border-border rounded px-2.5 py-1.5 text-sm bg-card text-foreground"
                   >
                     {HARI_LIST.map((h) => (
                       <option key={h} value={h}>{h}</option>
                     ))}
                   </select>
                   <div className="flex items-center gap-1.5 flex-1">
-                    <span className="text-xs text-slate-500 dark:text-muted-foreground">Jam:</span>
+                    <span className="text-xs text-muted-foreground">Jam:</span>
                     <Input
                       type="time"
                       value={item.jam_mulai}
                       onChange={(e) => updateJadwal(idx, 'jam_mulai', e.target.value)}
                       className="w-28 h-8 text-xs"
                     />
-                    <span className="text-slate-400 dark:text-muted-foreground text-xs">s/d</span>
+                    <span className="text-muted-foreground text-xs">s/d</span>
                     <Input
                       type="time"
                       value={item.jam_selesai}

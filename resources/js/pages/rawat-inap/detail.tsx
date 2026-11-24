@@ -101,7 +101,7 @@ export default function RawatInapDetailView({ id }: Props) {
             </Button>
           </Link>
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">
+            <h1 className="text-xl font-semibold text-foreground">
               Admisi Pasien #{id}
             </h1>
             <StatusBadge status={status} />
@@ -114,46 +114,46 @@ export default function RawatInapDetailView({ id }: Props) {
         </div>
 
         {notification && (
-          <div className="bg-teal-50 border border-teal-200 text-teal-800 text-sm rounded-md p-3 mb-6 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-teal-600" />
+          <div className="bg-teal-50 border border-teal-200 text-primary/90 text-sm rounded-md p-3 mb-6 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-primary" />
             <span>{notification}</span>
           </div>
         )}
 
-        <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-slate-100 text-sm">
+        <div className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-border/60 text-sm">
             <div>
-              <span className="text-xs text-slate-500 block">Pasien:</span>
-              <p className="font-semibold text-slate-900 dark:text-foreground">{data?.pasien?.nama ?? `Pasien #${data?.pasien_id ?? id}`}</p>
-              {data?.pasien?.no_rm && <p className="text-xs text-slate-500 font-mono">No. RM: {data.pasien.no_rm}</p>}
+              <span className="text-xs text-muted-foreground block">Pasien:</span>
+              <p className="font-semibold text-foreground">{data?.pasien?.nama ?? `Pasien #${data?.pasien_id ?? id}`}</p>
+              {data?.pasien?.no_rm && <p className="text-xs text-muted-foreground font-mono">No. RM: {data.pasien.no_rm}</p>}
             </div>
 
             <div>
-              <span className="text-xs text-slate-500 block">Kamar Perawatan:</span>
-              <p className="font-semibold text-slate-900 dark:text-foreground">{data?.ruang_rawat_inap?.nama_ruangan ?? '-'}</p>
-              <p className="text-xs text-slate-500 dark:text-muted-foreground">{data?.ruang_rawat_inap?.kelas ?? '-'}</p>
+              <span className="text-xs text-muted-foreground block">Kamar Perawatan:</span>
+              <p className="font-semibold text-foreground">{data?.ruang_rawat_inap?.nama_ruangan ?? '-'}</p>
+              <p className="text-xs text-muted-foreground">{data?.ruang_rawat_inap?.kelas ?? '-'}</p>
             </div>
 
             <div>
-              <span className="text-xs text-slate-500 block">Dokter PJ (DPJP):</span>
-              <p className="font-semibold text-slate-900 dark:text-foreground">{data?.dokter_pj?.nama ?? '-'}</p>
+              <span className="text-xs text-muted-foreground block">Dokter PJ (DPJP):</span>
+              <p className="font-semibold text-foreground">{data?.dokter_pj?.nama ?? '-'}</p>
             </div>
 
             <div>
-              <span className="text-xs text-slate-500 block">Tanggal Masuk:</span>
-              <p className="text-slate-800 font-mono text-xs">{data?.tgl_masuk ? formatDateTime(data.tgl_masuk) : '-'}</p>
+              <span className="text-xs text-muted-foreground block">Tanggal Masuk:</span>
+              <p className="text-foreground font-mono text-xs">{data?.tgl_masuk ? formatDateTime(data.tgl_masuk) : '-'}</p>
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium text-foreground/90 mb-2">
               Perbarui Status Perawatan
             </label>
             <div className="flex gap-2">
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="flex-1 border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="flex-1 border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               >
                 <option value="Dirawat">Dirawat</option>
                 <option value="Selesai">Selesai</option>

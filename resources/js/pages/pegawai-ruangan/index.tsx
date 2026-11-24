@@ -113,8 +113,8 @@ export default function PegawaiRuanganIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Jadwal Shift Perawat & Ruangan</h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <h1 className="text-xl font-semibold text-foreground">Jadwal Shift Perawat & Ruangan</h1>
+            <p className="text-sm text-muted-foreground mt-1">
               Alokasi penugasan perawat dan staf pada masing-masing kamar rawat inap
             </p>
           </div>
@@ -128,20 +128,20 @@ export default function PegawaiRuanganIndex() {
 
         {/* Filters */}
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-2.5 py-1">
-            <span className="text-xs text-slate-500 dark:text-muted-foreground">Tanggal Tugas:</span>
+          <div className="flex items-center gap-1.5 bg-card border border-border rounded-md px-2.5 py-1">
+            <span className="text-xs text-muted-foreground">Tanggal Tugas:</span>
             <input
               type="date"
               value={tanggalFilter}
               onChange={(e) => { setTanggalFilter(e.target.value); setPage(1); }}
-              className="text-sm text-slate-800 bg-transparent focus:outline-none"
+              className="text-sm text-foreground bg-transparent focus:outline-none"
             />
           </div>
 
           <select
             value={shiftFilter}
             onChange={(e) => { setShiftFilter(e.target.value); setPage(1); }}
-            className="border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="border border-border rounded-md px-3 py-2 text-sm text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-primary/30"
           >
             <option value="">Semua Shift</option>
             <option value="Pagi">Pagi (07:00 - 14:00)</option>
@@ -168,63 +168,63 @@ export default function PegawaiRuanganIndex() {
           </div>
         )}
 
-        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
+        <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs bg-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tanggal Tugas</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Perawat / Pegawai</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Ruangan Rawat Inap</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Shift</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
+              <tr className="bg-secondary/60 border-b border-border">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Tanggal Tugas</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nama Perawat / Pegawai</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Ruangan Rawat Inap</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Shift</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 4 }).map((_, i) => (
-                  <tr key={i} className="border-b border-slate-100 animate-pulse">
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-28" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-40" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-16 ml-auto" /></td>
+                  <tr key={i} className="border-b border-border/60 animate-pulse">
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-28" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-40" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-8 bg-muted rounded w-16 ml-auto" /></td>
                   </tr>
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                  <td colSpan={5} className="px-4 py-10 text-center text-muted-foreground">
                     Belum ada jadwal shift tercatat.{' '}
                     <Link href="/pegawai-ruangan/tambah" className="text-primary underline">Plot shift sekarang</Link>
                   </td>
                 </tr>
               ) : (
                 data.map((item) => (
-                  <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
-                    <td className="px-4 py-3 font-mono text-xs text-slate-700 dark:text-foreground">
+                  <tr key={item.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                    <td className="px-4 py-3 font-mono text-xs text-foreground">
                       {formatDate(item.tanggal_tugas)}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-foreground">
+                      <div className="font-medium text-foreground">
                         {item.pegawai?.nama ?? `Pegawai #${item.pegawai_id}`}
                       </div>
                       {item.pegawai?.nip && (
-                        <div className="text-xs text-slate-500 font-mono">
+                        <div className="text-xs text-muted-foreground font-mono">
                           NIP: {item.pegawai.nip}
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-foreground">
+                    <td className="px-4 py-3 text-foreground">
                       <div className="font-medium">
                         {item.ruang_rawat_inap?.nama_ruangan ?? `Ruang #${item.ruang_rawat_inap_id}`}
                       </div>
                       {item.ruang_rawat_inap?.kelas && (
-                        <div className="text-xs text-slate-500 dark:text-muted-foreground">
+                        <div className="text-xs text-muted-foreground">
                           {item.ruang_rawat_inap.kelas} ({item.ruang_rawat_inap.kode_ruang})
                         </div>
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${SHIFT_STYLE[item.shift] ?? 'bg-slate-100 text-slate-700 dark:text-foreground'}`}>
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${SHIFT_STYLE[item.shift] ?? 'bg-muted text-foreground'}`}>
                         {item.shift}
                       </span>
                     </td>

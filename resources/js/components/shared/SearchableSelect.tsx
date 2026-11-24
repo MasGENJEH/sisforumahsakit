@@ -211,10 +211,10 @@ export function SearchableSelect({
                 disabled={disabled}
                 className={cn(
                     'flex h-10 w-full items-center justify-between rounded-md border px-3 py-2 text-sm text-left transition-colors',
-                    'bg-white dark:bg-card border-slate-200 dark:border-border text-slate-900 dark:text-foreground',
+                    'bg-card border-border text-foreground',
                     'focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary',
                     disabled && 'cursor-not-allowed opacity-50',
-                    error && 'border-red-500 dark:border-red-500',
+                    error && 'border-destructive',
                 )}
             >
                 <div className="flex items-center gap-2 truncate">
@@ -222,13 +222,13 @@ export function SearchableSelect({
                         <div className="flex items-baseline gap-2 truncate">
                             <span className="font-medium truncate">{selectedLabel}</span>
                             {selectedSublabel && (
-                                <span className="text-xs text-slate-500 dark:text-muted-foreground">
+                                <span className="text-xs text-muted-foreground">
                                     ({selectedSublabel})
                                 </span>
                             )}
                         </div>
                     ) : (
-                        <span className="text-slate-400 dark:text-muted-foreground">{placeholder}</span>
+                        <span className="text-muted-foreground">{placeholder}</span>
                     )}
                 </div>
 
@@ -236,7 +236,7 @@ export function SearchableSelect({
                     {value && !disabled && (
                         <span
                             onClick={handleClear}
-                            className="p-0.5 rounded-full hover:bg-slate-100 dark:hover:bg-secondary text-slate-400 hover:text-slate-600 dark:hover:text-foreground"
+                            className="p-0.5 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground"
                             title="Hapus pilihan"
                         >
                             <X className="h-3.5 w-3.5" />
@@ -244,7 +244,7 @@ export function SearchableSelect({
                     )}
                     <ChevronDown
                         className={cn(
-                            'h-4 w-4 text-slate-400 transition-transform duration-200',
+                            'h-4 w-4 text-muted-foreground transition-transform duration-200',
                             open && 'rotate-180',
                         )}
                     />
@@ -253,24 +253,24 @@ export function SearchableSelect({
 
             {/* Dropdown Menu */}
             {open && (
-                <div className="absolute z-50 mt-1 w-full rounded-md border border-slate-200 dark:border-border bg-white dark:bg-card shadow-lg animate-in fade-in-50 zoom-in-95 duration-150">
+                <div className="absolute z-50 mt-1 w-full rounded-md border border-border bg-card shadow-lg animate-in fade-in-50 zoom-in-95 duration-150">
                     {/* Search Input Box */}
-                    <div className="p-2 border-b border-slate-100 dark:border-border">
+                    <div className="p-2 border-b border-border">
                         <div className="relative">
-                            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-muted-foreground" />
+                            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                             <input
                                 ref={inputRef}
                                 type="text"
                                 value={searchQuery}
                                 onChange={handleSearchChange}
                                 placeholder={searchPlaceholder}
-                                className="w-full h-8 pl-8 pr-3 text-xs rounded-md bg-slate-50 dark:bg-secondary/50 border border-slate-200 dark:border-border text-slate-900 dark:text-foreground placeholder:text-slate-400 dark:placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                                className="w-full h-8 pl-8 pr-3 text-xs rounded-md bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                                 onKeyDown={(e) => {
                                     if (e.key === 'Escape') setOpen(false);
                                 }}
                             />
                             {loading && (
-                                <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 animate-spin text-teal-600 dark:text-[#00818A]" />
+                                <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 animate-spin text-primary" />
                             )}
                         </div>
                     </div>
@@ -278,12 +278,12 @@ export function SearchableSelect({
                     {/* Options List */}
                     <div className="max-h-60 overflow-y-auto p-1">
                         {loading && options.length === 0 ? (
-                            <div className="py-6 text-center text-xs text-slate-400 dark:text-muted-foreground flex items-center justify-center gap-2">
-                                <Loader2 className="h-4 w-4 animate-spin text-teal-600 dark:text-[#00818A]" />
+                            <div className="py-6 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
+                                <Loader2 className="h-4 w-4 animate-spin text-primary" />
                                 <span>Mencari data...</span>
                             </div>
                         ) : options.length === 0 ? (
-                            <div className="py-6 text-center text-xs text-slate-400 dark:text-muted-foreground">
+                            <div className="py-6 text-center text-xs text-muted-foreground">
                                 Tidak ada data yang ditemukan.
                             </div>
                         ) : (
@@ -296,20 +296,20 @@ export function SearchableSelect({
                                         className={cn(
                                             'flex items-center justify-between px-3 py-2 text-xs rounded-md cursor-pointer transition-colors',
                                             isSelected
-                                                ? 'bg-teal-50 text-teal-800 dark:bg-[#00818A]/25 dark:text-[#DBEDF3] font-medium'
-                                                : 'text-slate-700 dark:text-foreground hover:bg-slate-100 dark:hover:bg-accent/40',
+                                                ? 'bg-primary/20 text-primary font-medium'
+                                                : 'text-foreground hover:bg-accent/40',
                                         )}
                                     >
                                         <div className="flex flex-col truncate pr-2">
                                             <span className="truncate">{opt.label}</span>
                                             {opt.sublabel && (
-                                                <span className="text-[11px] text-slate-400 dark:text-muted-foreground truncate">
+                                                <span className="text-[11px] text-muted-foreground truncate">
                                                     {opt.sublabel}
                                                 </span>
                                             )}
                                         </div>
                                         {isSelected && (
-                                            <Check className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-[#00818A]" />
+                                            <Check className="h-3.5 w-3.5 shrink-0 text-primary" />
                                         )}
                                     </div>
                                 );
@@ -319,7 +319,7 @@ export function SearchableSelect({
                 </div>
             )}
 
-            {error && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{error}</p>}
+            {error && <p className="text-xs text-destructive mt-1">{error}</p>}
         </div>
     );
 }

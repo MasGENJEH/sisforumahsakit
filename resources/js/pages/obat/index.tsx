@@ -119,8 +119,8 @@ export default function ObatIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Katalog & Stok Obat</h1>
-            <p className="text-sm text-slate-500 mt-1">Inventaris farmasi, stok opname, dan tarif obat</p>
+            <h1 className="text-xl font-semibold text-foreground">Katalog & Stok Obat</h1>
+            <p className="text-sm text-muted-foreground mt-1">Inventaris farmasi, stok opname, dan tarif obat</p>
           </div>
           <Link href="/obat/tambah">
             <Button>
@@ -134,7 +134,7 @@ export default function ObatIndex() {
         <div className="mb-4 flex flex-col gap-2 sm:flex-row">
           <form onSubmit={handleSearch} className="flex gap-2 w-full sm:w-auto">
             <div className="relative flex-1 sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -148,7 +148,7 @@ export default function ObatIndex() {
           <select
             value={kategoriFilter}
             onChange={(e) => { setKategoriFilter(e.target.value); setPage(1); }}
-            className="border border-slate-200 rounded-md px-3 py-2 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="border border-border rounded-md px-3 py-2 text-sm text-foreground bg-card focus:outline-none focus:ring-2 focus:ring-primary/30"
           >
             <option value="">Semua Kategori</option>
             {KATEGORI_OBAT.map((kat) => (
@@ -176,33 +176,33 @@ export default function ObatIndex() {
           </div>
         )}
 
-        <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
+        <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs bg-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kode</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Obat</th>
-                <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kategori</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Stok</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Harga Satuan</th>
-                <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
+              <tr className="bg-secondary/60 border-b border-border">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Kode</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nama Obat</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Kategori</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Stok</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Harga Satuan</th>
+                <th className="text-right px-4 py-3 font-medium text-muted-foreground">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
-                  <tr key={i} className="border-b border-slate-100 animate-pulse">
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-48" /></td>
-                    <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-4 bg-slate-100 rounded w-12 ml-auto" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-4 bg-slate-100 rounded w-24 ml-auto" /></td>
-                    <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-16 ml-auto" /></td>
+                  <tr key={i} className="border-b border-border/60 animate-pulse">
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-48" /></td>
+                    <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-4 bg-muted rounded w-12 ml-auto" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-4 bg-muted rounded w-24 ml-auto" /></td>
+                    <td className="px-4 py-3 text-right"><div className="h-8 bg-muted rounded w-16 ml-auto" /></td>
                   </tr>
                 ))
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                  <td colSpan={6} className="px-4 py-10 text-center text-muted-foreground">
                     Belum ada data obat.{' '}
                     <Link href="/obat/tambah" className="text-primary underline">Tambah obat pertama</Link>
                   </td>
@@ -211,17 +211,17 @@ export default function ObatIndex() {
                 data.map((item) => {
                   const isLowStock = item.stok <= 10;
                   return (
-                    <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
-                      <td className="px-4 py-3 font-mono text-xs text-slate-700 dark:text-foreground">{item.kode_obat}</td>
-                      <td className="px-4 py-3 font-medium text-slate-900 dark:text-foreground">{item.nama_obat}</td>
-                      <td className="px-4 py-3 text-slate-600 dark:text-muted-foreground capitalize">{item.kategori}</td>
+                    <tr key={item.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                      <td className="px-4 py-3 font-mono text-xs text-foreground">{item.kode_obat}</td>
+                      <td className="px-4 py-3 font-medium text-foreground">{item.nama_obat}</td>
+                      <td className="px-4 py-3 text-muted-foreground capitalize">{item.kategori}</td>
                       <td className="px-4 py-3 text-right">
-                        <span className={`inline-flex items-center gap-1 font-semibold ${isLowStock ? 'text-red-600 bg-red-50 px-2 py-0.5 rounded text-xs' : 'text-slate-800 dark:text-foreground'}`}>
+                        <span className={`inline-flex items-center gap-1 font-semibold ${isLowStock ? 'text-red-600 bg-red-50 px-2 py-0.5 rounded text-xs' : 'text-foreground'}`}>
                           {isLowStock && <AlertCircle className="w-3.5 h-3.5" />}
                           {item.stok}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right font-medium text-slate-800 dark:text-foreground">
+                      <td className="px-4 py-3 text-right font-medium text-foreground">
                         {formatRupiah(Number(item.harga))}
                       </td>
                       <td className="px-4 py-3 text-right">

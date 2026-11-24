@@ -4,7 +4,8 @@ import { Head, router } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ChevronLeft, Search } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
+import { SearchableSelect } from '@/components/shared/SearchableSelect';
 import type { BreadcrumbItem } from '@/types';
 
 interface Pasien {
@@ -39,54 +40,36 @@ export default function AntrianDokterTambah() {
   });
 
   const [pasienList, setPasienList] = useState<Pasien[]>([]);
-  const [pasienSearch, setPasienSearch] = useState('');
-  const [selectedPasien, setSelectedPasien] = useState<Pasien | null>(null);
-  const [searchingPasien, setSearchingPasien] = useState(false);
-
   const [dokterList, setDokterList] = useState<Dokter[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    // Load data awal pasien
+    fetch('/api/pasien')
+      .then((r) => r.json())
+      .then((res) => setPasienList(res.data ?? []))
+      .catch(() => {});
+
     // Load dokter
     fetch('/api/dokter')
       .then((r) => r.json())
       .then((res) => setDokterList(res.data ?? []))
       .catch(() => {});
 
-    // Generate prefix
+    // Generate kode antrian otomatis
     const randomCode = 'A' + String(Math.floor(Math.random() * 900) + 100);
-    setForm(f => ({ ...f, no_antrian: randomCode }));
+    setForm((f) => ({ ...f, no_antrian: randomCode }));
   }, []);
-
-  useEffect(() => {
-    if (pasienSearch.trim().length >= 2) {
-      setSearchingPasien(true);
-      const timer = setTimeout(() => {
-        fetch(`/api/pasien?search=${encodeURIComponent(pasienSearch)}`)
-          .then((r) => r.json())
-          .then((res) => setPasienList(res.data ?? []))
-          .catch(() => {})
-          .finally(() => setSearchingPasien(false));
-      }, 300);
-      return () => clearTimeout(timer);
-    } else {
-      setPasienList([]);
-    }
-  }, [pasienSearch]);
-
-  const selectPasien = (p: Pasien) => {
-    setSelectedPasien(p);
-    setForm(f => ({ ...f, pasien_id: String(p.id) }));
-    setPasienSearch('');
-    setPasienList([]);
-    setErrors(e => ({ ...e, pasien_id: '' }));
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.pasien_id) {
-      setErrors(e => ({ ...e, pasien_id: 'Pilih pasien terlebih dahulu' }));
+      setErrors((e) => ({ ...e, pasien_id: 'Pilih pasien terlebih dahulu' }));
+      return;
+    }
+    if (!form.dokter_id) {
+      setErrors((e) => ({ ...e, dokter_id: 'Pilih dokter tujuan terlebih dahulu' }));
       return;
     }
     setSubmitting(true);
@@ -113,7 +96,7 @@ export default function AntrianDokterTambah() {
       if (res.ok) {
         router.visit('/antrian-dokter');
       } else {
-        const err = await res.json();
+        const err = await res.json().catch(() => ({}));
         setErrors(err.errors ?? { general: err.message ?? 'Terjadi kesalahan' });
       }
     } catch {
@@ -134,133 +117,125 @@ export default function AntrianDokterTambah() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Daftar Antrian Baru</h1>
-            <p className="text-sm text-slate-500 mt-0.5">Registrasi kunjungan pasien ke poliklinik</p>
+            <h1 className="text-xl font-semibold text-foreground">Daftar Antrian Baru</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">Registrasi kunjungan pasien ke poliklinik</p>
           </div>
         </div>
 
         {errors.general && (
-          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
+          <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">
+            {errors.general}
+          </div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
-          {/* No. Antrian */}
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
+          {/* Nomor Antrian (Disabled & Auto-Generated) */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Nomor Antrian <span className="text-red-500">*</span>
             </label>
             <Input
               value={form.no_antrian}
-              onChange={(e) => setForm(f => ({ ...f, no_antrian: e.target.value }))}
-              placeholder="Contoh: A001"
-              maxLength={10}
-              required
+              disabled
+              readOnly
+              placeholder="Nomor antrian digenerate otomatis..."
+              className="bg-muted text-muted-foreground cursor-not-allowed select-none font-mono font-semibold tracking-wide"
             />
+            <p className="text-xs text-muted-foreground mt-1">
+              Nomor antrian dibuat otomatis oleh sistem untuk kunjungan hari ini.
+            </p>
             {errors.no_antrian && <p className="text-sm text-red-600 mt-1">{errors.no_antrian}</p>}
           </div>
 
-          {/* Pasien Lookup */}
+          {/* Pasien (SearchableSelect) */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Pilih Pasien <span className="text-red-500">*</span>
+            <label className="block text-sm font-medium text-foreground mb-1">
+              Pasien <span className="text-red-500">*</span>
             </label>
-
-            {selectedPasien ? (
-              <div className="flex items-center justify-between p-3 border border-teal-200 bg-teal-50 rounded-md">
-                <div>
-                  <p className="font-semibold text-teal-900 text-sm">{selectedPasien.nama}</p>
-                  <p className="text-xs text-teal-700 font-mono">No. RM: {selectedPasien.no_rm}</p>
-                </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => { setSelectedPasien(null); setForm(f => ({ ...f, pasien_id: '' })); }}
-                  className="text-xs h-7"
-                >
-                  Ganti Pasien
-                </Button>
-              </div>
-            ) : (
-              <div className="relative">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-muted-foreground" />
-                  <Input
-                    value={pasienSearch}
-                    onChange={(e) => setPasienSearch(e.target.value)}
-                    placeholder="Ketik nama atau No. RM pasien..."
-                    className="pl-9"
-                  />
-                </div>
-                {searchingPasien && (
-                  <p className="text-xs text-slate-400 dark:text-muted-foreground mt-1">Mencari data pasien...</p>
-                )}
-                {pasienList.length > 0 && (
-                  <div className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-md shadow-lg max-h-48 overflow-y-auto divide-y divide-slate-100">
-                    {pasienList.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => selectPasien(p)}
-                        className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 dark:hover:bg-accent/40 transition-colors flex items-center justify-between"
-                      >
-                        <span className="font-medium text-slate-900 dark:text-foreground text-sm">{p.nama}</span>
-                        <span className="text-xs font-mono text-slate-500 dark:text-muted-foreground">{p.no_rm}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-            {errors.pasien_id && <p className="text-sm text-red-600 mt-1">{errors.pasien_id}</p>}
+            <SearchableSelect
+              value={form.pasien_id}
+              onChange={(val) => {
+                setForm((f) => ({ ...f, pasien_id: val }));
+                setErrors((err) => ({ ...err, pasien_id: '' }));
+              }}
+              placeholder="Pilih Pasien..."
+              searchPlaceholder="Ketik nama, no RM, atau NIK pasien..."
+              fetchUrl="/api/pasien"
+              formatOption={(p: any) => ({
+                value: p.id,
+                label: p.nama,
+                sublabel: p.no_rm ? `RM: ${p.no_rm}` : undefined,
+              })}
+              options={pasienList.map((p) => ({
+                value: p.id,
+                label: p.nama,
+                sublabel: p.no_rm ? `RM: ${p.no_rm}` : undefined,
+              }))}
+              required
+              error={errors.pasien_id}
+            />
           </div>
 
-          {/* Dokter */}
+          {/* Dokter Tujuan (SearchableSelect) */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Dokter Tujuan <span className="text-red-500">*</span>
             </label>
-            <select
+            <SearchableSelect
               value={form.dokter_id}
-              onChange={(e) => setForm(f => ({ ...f, dokter_id: e.target.value }))}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+              onChange={(val) => {
+                setForm((f) => ({ ...f, dokter_id: val }));
+                setErrors((err) => ({ ...err, dokter_id: '' }));
+              }}
+              placeholder="Pilih Dokter Tujuan..."
+              searchPlaceholder="Ketik nama dokter atau spesialisasi..."
+              fetchUrl="/api/dokter"
+              formatOption={(d: any) => ({
+                value: d.id,
+                label: d.nama,
+                sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+              })}
+              options={dokterList.map((d) => ({
+                value: d.id,
+                label: d.nama,
+                sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+              }))}
               required
-            >
-              <option value="">Pilih Dokter...</option>
-              {dokterList.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.nama} {d.spesialisasi?.nama_spesialisasi ? `(${d.spesialisasi.nama_spesialisasi})` : ''}
-                </option>
-              ))}
-            </select>
-            {errors.dokter_id && <p className="text-sm text-red-600 mt-1">{errors.dokter_id}</p>}
+              error={errors.dokter_id}
+            />
           </div>
 
           {/* Tanggal Kunjungan */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Tanggal Kunjungan <span className="text-red-500">*</span>
             </label>
             <Input
               type="date"
               value={form.tanggal_kunjungan}
-              onChange={(e) => setForm(f => ({ ...f, tanggal_kunjungan: e.target.value }))}
+              onChange={(e) => {
+                setForm((f) => ({ ...f, tanggal_kunjungan: e.target.value }));
+                setErrors((err) => ({ ...err, tanggal_kunjungan: '' }));
+              }}
               required
             />
             {errors.tanggal_kunjungan && <p className="text-sm text-red-600 mt-1">{errors.tanggal_kunjungan}</p>}
           </div>
 
-          {/* Keluhan */}
+          {/* Keluhan Pasien */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Keluhan Pasien <span className="text-red-500">*</span>
             </label>
             <textarea
               value={form.keluhan}
-              onChange={(e) => setForm(f => ({ ...f, keluhan: e.target.value }))}
+              onChange={(e) => {
+                setForm((f) => ({ ...f, keluhan: e.target.value }));
+                setErrors((err) => ({ ...err, keluhan: '' }));
+              }}
               placeholder="Deskripsi keluhan atau gejala yang dirasakan pasien..."
               rows={3}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:placeholder:text-muted-foreground dark:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
+              className="w-full border border-border rounded-md px-3 py-2 text-sm text-foreground bg-card placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
               required
             />
             {errors.keluhan && <p className="text-sm text-red-600 mt-1">{errors.keluhan}</p>}
@@ -268,7 +243,9 @@ export default function AntrianDokterTambah() {
 
           <div className="flex justify-end gap-3 pt-2">
             <Link href="/antrian-dokter">
-              <Button type="button" variant="outline">Batal</Button>
+              <Button type="button" variant="outline">
+                Batal
+              </Button>
             </Link>
             <Button type="submit" disabled={submitting}>
               {submitting ? 'Mendaftarkan...' : 'Daftarkan Antrian'}

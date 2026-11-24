@@ -96,10 +96,10 @@ export default function RuangTindakanEdit({ id, ruang: initialData }: Props) {
       <AppLayout breadcrumbs={breadcrumbs}>
         <Head title="Edit Ruang Tindakan" />
         <div className="p-6 max-w-xl">
-          <div className="h-8 w-44 bg-slate-200 rounded animate-pulse mb-6" />
-          <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-4">
+          <div className="h-8 w-44 bg-muted rounded animate-pulse mb-6" />
+          <div className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-4">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-10 bg-slate-100 dark:bg-muted/70 rounded animate-pulse" />
+              <div key={i} className="h-10 bg-muted/70 rounded animate-pulse" />
             ))}
           </div>
         </div>
@@ -118,8 +118,8 @@ export default function RuangTindakanEdit({ id, ruang: initialData }: Props) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Edit Ruang Tindakan</h1>
-            <p className="text-sm text-slate-500 mt-0.5">{form.nama_ruangan}</p>
+            <h1 className="text-xl font-semibold text-foreground">Edit Ruang Tindakan</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">{form.nama_ruangan}</p>
           </div>
         </div>
 
@@ -127,9 +127,9 @@ export default function RuangTindakanEdit({ id, ruang: initialData }: Props) {
           <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Kode Ruang <span className="text-red-500">*</span>
             </label>
             <Input
@@ -143,7 +143,7 @@ export default function RuangTindakanEdit({ id, ruang: initialData }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Nama Ruangan <span className="text-red-500">*</span>
             </label>
             <Input
@@ -157,7 +157,7 @@ export default function RuangTindakanEdit({ id, ruang: initialData }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Jenis Tindakan <span className="text-red-500">*</span>
             </label>
             <Input
@@ -171,13 +171,13 @@ export default function RuangTindakanEdit({ id, ruang: initialData }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Status Ruangan <span className="text-red-500">*</span>
             </label>
             <select
               value={form.status}
               onChange={setField('status')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               {STATUS_OPTIONS.map((st) => (

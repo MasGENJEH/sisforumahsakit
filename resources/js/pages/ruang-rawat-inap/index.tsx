@@ -133,8 +133,8 @@ export default function RuangRawatInapIndex() {
       <div className="p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Kamar & Tempat Tidur Rawat Inap</h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <h1 className="text-xl font-semibold text-foreground">Kamar & Tempat Tidur Rawat Inap</h1>
+            <p className="text-sm text-muted-foreground mt-1">
               Monitoring okupansi tempat tidur (BOR) dan manajemen kamar rawat inap
             </p>
           </div>
@@ -156,33 +156,33 @@ export default function RuangRawatInapIndex() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Tabel Kamar (65%) */}
           <div className="lg:col-span-8 space-y-4">
-            <div className="border border-slate-200 dark:border-border bg-white dark:bg-card rounded-lg overflow-hidden shadow-xs bg-white">
+            <div className="border border-border bg-card rounded-lg overflow-hidden shadow-xs bg-card">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-secondary/60 border-b border-slate-200 dark:border-border">
-                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kode</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Nama Kamar</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kelas</th>
-                    <th className="text-left px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Kapasitas & Okupansi</th>
-                    <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Tarif/Hari</th>
-                    <th className="text-right px-4 py-3 font-medium text-slate-600 dark:text-muted-foreground">Aksi</th>
+                  <tr className="bg-secondary/60 border-b border-border">
+                    <th className="text-left px-4 py-3 font-medium text-muted-foreground">Kode</th>
+                    <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nama Kamar</th>
+                    <th className="text-left px-4 py-3 font-medium text-muted-foreground">Kelas</th>
+                    <th className="text-left px-4 py-3 font-medium text-muted-foreground">Kapasitas & Okupansi</th>
+                    <th className="text-right px-4 py-3 font-medium text-muted-foreground">Tarif/Hari</th>
+                    <th className="text-right px-4 py-3 font-medium text-muted-foreground">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loading ? (
                     Array.from({ length: 5 }).map((_, i) => (
-                      <tr key={i} className="border-b border-slate-100 animate-pulse">
-                        <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-16" /></td>
-                        <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-36" /></td>
-                        <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-20" /></td>
-                        <td className="px-4 py-3"><div className="h-4 bg-slate-100 rounded w-32" /></td>
-                        <td className="px-4 py-3 text-right"><div className="h-4 bg-slate-100 rounded w-24 ml-auto" /></td>
-                        <td className="px-4 py-3 text-right"><div className="h-8 bg-slate-100 rounded w-16 ml-auto" /></td>
+                      <tr key={i} className="border-b border-border/60 animate-pulse">
+                        <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-16" /></td>
+                        <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-36" /></td>
+                        <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-20" /></td>
+                        <td className="px-4 py-3"><div className="h-4 bg-muted rounded w-32" /></td>
+                        <td className="px-4 py-3 text-right"><div className="h-4 bg-muted rounded w-24 ml-auto" /></td>
+                        <td className="px-4 py-3 text-right"><div className="h-8 bg-muted rounded w-16 ml-auto" /></td>
                       </tr>
                     ))
                   ) : data.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-slate-400 dark:text-muted-foreground">
+                      <td colSpan={6} className="px-4 py-10 text-center text-muted-foreground">
                         Belum ada data kamar rawat inap.{' '}
                         <Link href="/ruang-rawat-inap/tambah" className="text-primary underline">Tambah sekarang</Link>
                       </td>
@@ -193,21 +193,21 @@ export default function RuangRawatInapIndex() {
                       const percent = Math.min(100, Math.round((item.terisi / Math.max(1, item.kapasitas)) * 100));
 
                       return (
-                        <tr key={item.id} className="border-b border-slate-100 dark:border-border/40 hover:bg-slate-50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
-                          <td className="px-4 py-3 font-mono font-bold text-xs text-slate-800 dark:text-foreground">
+                        <tr key={item.id} className="border-b border-border/40 hover:bg-secondary/50 dark:hover:bg-accent/40 dark:hover:bg-accent/40 transition-colors">
+                          <td className="px-4 py-3 font-mono font-bold text-xs text-foreground">
                             {item.kode_ruang}
                           </td>
-                          <td className="px-4 py-3 font-medium text-slate-900 dark:text-foreground">
+                          <td className="px-4 py-3 font-medium text-foreground">
                             {item.nama_ruangan}
                           </td>
                           <td className="px-4 py-3">
-                            <span className="inline-flex px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-800 dark:text-foreground">
+                            <span className="inline-flex px-2 py-0.5 rounded text-xs font-semibold bg-muted text-foreground">
                               {item.kelas}
                             </span>
                           </td>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2">
-                              <div className="w-24 bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+                              <div className="w-24 bg-muted rounded-full h-2 overflow-hidden border border-border">
                                 <div
                                   className={`h-2 rounded-full transition-all ${
                                     isFull ? 'bg-red-500' : 'bg-teal-600'
@@ -215,12 +215,12 @@ export default function RuangRawatInapIndex() {
                                   style={{ width: `${percent}%` }}
                                 />
                               </div>
-                              <span className={`text-xs font-mono font-medium ${isFull ? 'text-red-600' : 'text-slate-600'}`}>
+                              <span className={`text-xs font-mono font-medium ${isFull ? 'text-red-600' : 'text-muted-foreground'}`}>
                                 {item.terisi}/{item.kapasitas} ({percent}%)
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-right font-medium text-slate-800 dark:text-foreground">
+                          <td className="px-4 py-3 text-right font-medium text-foreground">
                             {formatRupiah(Number(item.tarif_per_hari))}
                           </td>
                           <td className="px-4 py-3 text-right">
@@ -256,10 +256,10 @@ export default function RuangRawatInapIndex() {
 
           {/* Right Column: Ringkasan Kapasitas per Kelas (35%) */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-5">
-              <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
-                <Bed className="w-4 h-4 text-teal-700" />
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800 dark:text-foreground">
+            <div className="bg-card border border-border rounded-lg shadow-xs p-5">
+              <div className="flex items-center gap-2 mb-4 pb-3 border-b border-border/60">
+                <Bed className="w-4 h-4 text-primary" />
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">
                   Kapasitas per Kelas
                 </h2>
               </div>
@@ -268,14 +268,14 @@ export default function RuangRawatInapIndex() {
                 {classSummary.map((cs) => {
                   const percent = cs.totalKapasitas > 0 ? Math.round((cs.totalTerisi / cs.totalKapasitas) * 100) : 0;
                   return (
-                    <div key={cs.kelas} className="p-3 bg-slate-50 border border-slate-200 rounded-md">
+                    <div key={cs.kelas} className="p-3 bg-secondary/50 border border-border rounded-md">
                       <div className="flex items-center justify-between text-sm mb-1.5">
-                        <span className="font-semibold text-slate-800 dark:text-foreground">{cs.kelas}</span>
-                        <span className="text-xs font-mono text-slate-500 dark:text-muted-foreground">
+                        <span className="font-semibold text-foreground">{cs.kelas}</span>
+                        <span className="text-xs font-mono text-muted-foreground">
                           {cs.sisa} bed kosong
                         </span>
                       </div>
-                      <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden mb-1.5">
+                      <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden mb-1.5">
                         <div
                           className={`h-1.5 rounded-full ${
                             percent >= 100 ? 'bg-red-500' : 'bg-teal-600'
@@ -283,7 +283,7 @@ export default function RuangRawatInapIndex() {
                           style={{ width: `${percent}%` }}
                         />
                       </div>
-                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-muted-foreground">
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
                         <span>Terisi: {cs.totalTerisi} / {cs.totalKapasitas}</span>
                         <span className="font-semibold">{percent}%</span>
                       </div>

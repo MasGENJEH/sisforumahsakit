@@ -186,9 +186,9 @@ export default function DashboardDokter() {
         credentials: 'same-origin',
       });
 
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) {
-        throw new Error(json.message || 'Gagal melakukan aksi.');
+        throw new Error(json.message || `Gagal melakukan aksi (${res.status}: ${res.statusText || 'Error server'}).`);
       }
 
       setMessage({ type: 'success', text: json.message });
@@ -223,23 +223,23 @@ export default function DashboardDokter() {
 
       <div className="flex flex-1 flex-col gap-6 p-4 md:p-6 max-w-7xl mx-auto w-full">
         {/* Top Header Card */}
-        <div className="bg-white dark:bg-card border rounded-xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-card border border-border rounded-xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="size-14 rounded-xl bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center shrink-0 border border-teal-200 dark:border-teal-800">
+            <div className="size-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20">
               <Stethoscope className="size-7" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                <h1 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
                   {dokter ? dokter.nama : 'Dashboard Dokter'}
                 </h1>
                 {dokter?.spesialisasi && (
-                  <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-primary/15 text-primary border border-primary/30">
                     {dokter.spesialisasi.nama_spesialisasi}
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm text-slate-500 dark:text-muted-foreground mt-1">
+              <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm text-muted-foreground mt-1">
                 {dokter?.sip && <span>SIP: {dokter.sip}</span>}
                 <span>•</span>
                 <span className="inline-flex items-center gap-1">
@@ -254,11 +254,11 @@ export default function DashboardDokter() {
             {/* Admin Doctor Selector */}
             {isAdmin && allDokters.length > 0 && (
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Pilih Dokter:</span>
+                <span className="text-xs font-semibold text-muted-foreground">Pilih Dokter:</span>
                 <select
                   value={selectedDokterId ?? ''}
                   onChange={(e) => setSelectedDokterId(Number(e.target.value))}
-                  className="text-xs border rounded-lg px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 font-medium text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="text-xs border border-input rounded-lg px-2.5 py-1.5 bg-secondary/50 font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   {allDokters.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -276,7 +276,7 @@ export default function DashboardDokter() {
               className="gap-1.5 text-xs"
               title={soundEnabled ? 'Matikan suara bel' : 'Nyalakan suara bel'}
             >
-              {soundEnabled ? <Volume2 className="size-3.5 text-teal-600" /> : <VolumeX className="size-3.5 text-slate-400" />}
+              {soundEnabled ? <Volume2 className="size-3.5 text-primary" /> : <VolumeX className="size-3.5 text-muted-foreground" />}
               {soundEnabled ? 'Suara Aktif' : 'Mute'}
             </Button>
 
@@ -331,11 +331,11 @@ export default function DashboardDokter() {
         {/* Main 2-Column Calling Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: Waiting Queue (Menunggu) */}
-          <div className="lg:col-span-5 bg-white dark:bg-card border rounded-xl shadow-xs overflow-hidden flex flex-col">
-            <div className="p-4 border-b bg-slate-50/70 dark:bg-slate-900/40 flex items-center justify-between">
+          <div className="lg:col-span-5 bg-card border border-border rounded-xl shadow-xs overflow-hidden flex flex-col">
+            <div className="p-4 border-b border-border bg-secondary/50 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="size-2 rounded-full bg-amber-500 animate-pulse" />
-                <h2 className="font-semibold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-1.5">
+                <h2 className="font-semibold text-foreground text-sm flex items-center gap-1.5">
                   <Users className="size-4 text-amber-600" />
                   Antrian Menunggu
                 </h2>
@@ -348,19 +348,19 @@ export default function DashboardDokter() {
                 size="sm"
                 onClick={handleCallNext}
                 disabled={antrianMenunggu.length === 0 || actionLoading !== null}
-                className="bg-teal-600 hover:bg-teal-700 text-white text-xs gap-1 shadow-xs"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs gap-1 shadow-xs"
               >
                 <PhoneCall className="size-3.5" />
                 Panggil Berikutnya
               </Button>
             </div>
 
-            <div className="p-4 flex-1 overflow-y-auto max-h-[460px] divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="p-4 flex-1 overflow-y-auto max-h-[460px] divide-y divide-border/40">
               {antrianMenunggu.length === 0 ? (
-                <div className="text-center py-12 text-slate-400 dark:text-muted-foreground text-sm flex flex-col items-center">
+                <div className="text-center py-12 text-muted-foreground text-sm flex flex-col items-center">
                   <Users className="size-10 stroke-[1.5] mb-2 opacity-40" />
                   <p className="font-medium">Tidak ada antrian menunggu</p>
-                  <p className="text-xs text-slate-400 mt-0.5">Semua antrian telah dipanggil atau belum ada pasien baru.</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Semua antrian telah dipanggil atau belum ada pasien baru.</p>
                 </div>
               ) : (
                 antrianMenunggu.map((item, idx) => (
@@ -371,14 +371,14 @@ export default function DashboardDokter() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-sm text-teal-700 dark:text-teal-400">
+                          <span className="font-mono font-bold text-sm text-primary">
                             {item.no_antrian}
                           </span>
-                          <span className="font-medium text-slate-900 dark:text-slate-100 text-sm truncate">
+                          <span className="font-medium text-foreground text-sm truncate">
                             {item.pasien?.nama ?? 'Pasien'}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-muted-foreground mt-0.5">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                           {item.pasien?.no_rm && <span>RM: {item.pasien.no_rm}</span>}
                           {item.keluhan && (
                             <>
@@ -395,7 +395,7 @@ export default function DashboardDokter() {
                       variant="outline"
                       disabled={actionLoading !== null}
                       onClick={() => handleAction(item.id, 'panggil')}
-                      className="border-teal-300 hover:bg-teal-50 hover:text-teal-700 dark:border-teal-800 text-xs gap-1 shrink-0 font-medium"
+                      className="border-primary/40 hover:bg-primary/10 text-primary text-xs gap-1 shrink-0 font-medium"
                     >
                       <PhoneCall className="size-3" />
                       Panggil
@@ -407,16 +407,16 @@ export default function DashboardDokter() {
           </div>
 
           {/* Right Column: Currently Active Calling Card (Sedang Dipanggil) */}
-          <div className="lg:col-span-7 bg-white dark:bg-card border rounded-xl shadow-xs overflow-hidden flex flex-col justify-between">
-            <div className="p-4 border-b bg-teal-50/70 dark:bg-teal-950/30 flex items-center justify-between">
+          <div className="lg:col-span-7 bg-card border border-border rounded-xl shadow-xs overflow-hidden flex flex-col justify-between">
+            <div className="p-4 border-b border-border bg-secondary/50 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="size-2.5 rounded-full bg-teal-500 animate-ping" />
-                <h2 className="font-semibold text-teal-900 dark:text-teal-200 text-sm">
+                <div className="size-2.5 rounded-full bg-primary animate-ping" />
+                <h2 className="font-semibold text-foreground text-sm">
                   Pasien Sedang Dipanggil di Display
                 </h2>
               </div>
               {antrianDipanggil && (
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 border border-teal-300">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
                   Status: Dipanggil
                 </span>
               )}
@@ -425,30 +425,30 @@ export default function DashboardDokter() {
             <div className="p-6 md:p-8 flex-1 flex flex-col items-center justify-center text-center">
               {antrianDipanggil ? (
                 <div className="w-full max-w-lg space-y-5">
-                  <div className="inline-block px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-950 border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-300 text-xs font-bold uppercase tracking-wider">
+                  <div className="inline-block px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider">
                     Nomor Antrian
                   </div>
 
                   {/* Gigantic Queue Number */}
-                  <div className="text-6xl md:text-8xl font-black font-mono tracking-tight text-teal-600 dark:text-teal-400 drop-shadow-xs">
+                  <div className="text-6xl md:text-8xl font-black font-mono tracking-tight text-primary drop-shadow-xs">
                     {antrianDipanggil.no_antrian}
                   </div>
 
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+                    <h3 className="text-2xl font-bold text-foreground">
                       {antrianDipanggil.pasien?.nama ?? 'Nama Pasien'}
                     </h3>
                     {antrianDipanggil.pasien?.no_rm && (
-                      <p className="text-sm text-slate-500 dark:text-muted-foreground mt-1 font-mono">
+                      <p className="text-sm text-muted-foreground mt-1 font-mono">
                         No. Rekam Medis: {antrianDipanggil.pasien.no_rm}
                       </p>
                     )}
                   </div>
 
                   {antrianDipanggil.keluhan && (
-                    <div className="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 text-left text-xs md:text-sm">
-                      <span className="font-semibold text-slate-700 dark:text-slate-300 block mb-0.5">Keluhan Utama:</span>
-                      <p className="text-slate-600 dark:text-slate-400">{antrianDipanggil.keluhan}</p>
+                    <div className="p-3.5 bg-secondary/40 rounded-xl border border-border text-left text-xs md:text-sm">
+                      <span className="font-semibold text-foreground block mb-0.5">Keluhan Utama:</span>
+                      <p className="text-muted-foreground">{antrianDipanggil.keluhan}</p>
                     </div>
                   )}
 
@@ -458,7 +458,7 @@ export default function DashboardDokter() {
                       variant="outline"
                       onClick={() => handleAction(antrianDipanggil.id, 'panggil')}
                       disabled={actionLoading !== null}
-                      className="border-teal-300 hover:bg-teal-50 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-xs gap-1.5 py-5"
+                      className="border-primary/40 hover:bg-primary/10 text-primary text-xs gap-1.5 py-5"
                     >
                       <RotateCcw className="size-4" />
                       Panggil Ulang
@@ -477,7 +477,7 @@ export default function DashboardDokter() {
                     <Button
                       onClick={() => handleAction(antrianDipanggil.id, 'mulai-periksa')}
                       disabled={actionLoading !== null}
-                      className="bg-teal-600 hover:bg-teal-700 text-white text-xs gap-1.5 py-5 shadow-sm font-semibold"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs gap-1.5 py-5 shadow-sm font-semibold"
                     >
                       <CheckCircle2 className="size-4" />
                       Mulai Periksa
@@ -485,7 +485,7 @@ export default function DashboardDokter() {
                   </div>
 
                   <div className="pt-2 text-center">
-                    <Button asChild variant="link" size="sm" className="text-xs text-teal-600 dark:text-teal-400 gap-1">
+                    <Button asChild variant="link" size="sm" className="text-xs text-primary gap-1">
                       <Link href={`/antrian-dokter/${antrianDipanggil.id}`}>
                         Buka Halaman Detail Pasien / Resep / Tindakan
                         <ExternalLink className="size-3" />
@@ -494,19 +494,19 @@ export default function DashboardDokter() {
                   </div>
                 </div>
               ) : (
-                <div className="py-12 text-slate-400 dark:text-muted-foreground flex flex-col items-center">
-                  <div className="size-16 rounded-full bg-slate-100 dark:bg-slate-800/60 flex items-center justify-center mb-3">
+                <div className="py-12 text-muted-foreground flex flex-col items-center">
+                  <div className="size-16 rounded-full bg-muted flex items-center justify-center mb-3">
                     <PhoneCall className="size-7 opacity-40" />
                   </div>
-                  <h3 className="font-semibold text-slate-700 dark:text-slate-300 text-base">Belum Ada Panggilan Aktif</h3>
-                  <p className="text-xs text-slate-500 max-w-sm mt-1">
-                    Silakan klik tombol <span className="font-bold text-teal-600">"Panggil Berikutnya"</span> atau pilih tombol <span className="font-bold text-teal-600">"Panggil"</span> di daftar antrian menunggu di sebelah kiri.
+                  <h3 className="font-semibold text-foreground text-base">Belum Ada Panggilan Aktif</h3>
+                  <p className="text-xs text-muted-foreground max-w-sm mt-1">
+                    Silakan klik tombol <span className="font-bold text-primary">"Panggil Berikutnya"</span> atau pilih tombol <span className="font-bold text-primary">"Panggil"</span> di daftar antrian menunggu di sebelah kiri.
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/30 border-t text-xs text-slate-500 flex items-center justify-between">
+            <div className="p-3 bg-secondary/40 border-t border-border text-xs text-muted-foreground flex items-center justify-between">
               <span>Status panggilan diperbarui otomatis di Layar Display Publik</span>
               <span className="font-mono text-[11px]">Polling: 10s</span>
             </div>
@@ -514,20 +514,20 @@ export default function DashboardDokter() {
         </div>
 
         {/* Bottom Section: Today's Calling History (Riwayat Pasien Hari Ini) */}
-        <div className="bg-white dark:bg-card border rounded-xl shadow-xs overflow-hidden">
-          <div className="p-4 border-b bg-slate-50/70 dark:bg-slate-900/40 flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-2">
-              <Clock className="size-4 text-slate-500" />
+        <div className="bg-card border border-border rounded-xl shadow-xs overflow-hidden">
+          <div className="p-4 border-b border-border bg-secondary/50 flex items-center justify-between">
+            <h2 className="font-semibold text-foreground text-sm flex items-center gap-2">
+              <Clock className="size-4 text-muted-foreground" />
               Riwayat Pasien Hari Ini (Diproses / Selesai / Dilewati)
             </h2>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-muted-foreground">
               Total {antrianRiwayat.length} Pasien
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border-b uppercase font-semibold">
+              <thead className="bg-secondary/50 text-muted-foreground border-b border-border uppercase font-semibold">
                 <tr>
                   <th className="px-4 py-3">No. Antrian</th>
                   <th className="px-4 py-3">Pasien</th>
@@ -537,26 +537,26 @@ export default function DashboardDokter() {
                   <th className="px-4 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-border/40">
                 {antrianRiwayat.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="text-center py-8 text-slate-400">
+                    <td colSpan={6} className="text-center py-8 text-muted-foreground">
                       Belum ada riwayat pasien untuk hari ini.
                     </td>
                   </tr>
                 ) : (
                   antrianRiwayat.map((item) => (
-                    <tr key={item.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-900/40 transition-colors">
-                      <td className="px-4 py-3 font-mono font-bold text-teal-700 dark:text-teal-400">
+                    <tr key={item.id} className="hover:bg-accent/40 transition-colors">
+                      <td className="px-4 py-3 font-mono font-bold text-primary">
                         {item.no_antrian}
                       </td>
-                      <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">
+                      <td className="px-4 py-3 font-medium text-foreground">
                         {item.pasien?.nama ?? '-'}
                       </td>
-                      <td className="px-4 py-3 font-mono text-slate-500">
+                      <td className="px-4 py-3 font-mono text-muted-foreground">
                         {item.pasien?.no_rm ?? '-'}
                       </td>
-                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300 max-w-xs truncate">
+                      <td className="px-4 py-3 text-muted-foreground max-w-xs truncate">
                         {item.diagnosa ? `Diagnosa: ${item.diagnosa}` : item.keluhan}
                       </td>
                       <td className="px-4 py-3">
@@ -571,7 +571,7 @@ export default function DashboardDokter() {
                               variant="outline"
                               onClick={() => handleAction(item.id, 'panggil')}
                               disabled={actionLoading !== null}
-                              className="text-xs h-7 px-2 border-teal-300 hover:bg-teal-50 text-teal-700 gap-1"
+                              className="text-xs h-7 px-2 border-primary/40 hover:bg-primary/10 text-primary gap-1"
                               title="Panggil kembali pasien yang dilewati"
                             >
                               <RotateCcw className="size-3" />

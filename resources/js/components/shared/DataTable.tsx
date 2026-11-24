@@ -29,10 +29,10 @@ export function DataTable<T extends Record<string, any>>({
     onRetry,
 }: DataTableProps<T>) {
     return (
-        <div className="w-full overflow-hidden rounded-md border border-slate-200 dark:border-border bg-white dark:bg-card text-card-foreground shadow-xs">
+        <div className="w-full overflow-hidden rounded-md border border-border bg-card text-card-foreground shadow-xs">
             <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                    <thead className="border-b border-slate-200 dark:border-border bg-slate-50 dark:bg-secondary/60 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-muted-foreground">
+                    <thead className="border-b border-border bg-secondary/50 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         <tr>
                             {columns.map((col) => (
                                 <th
@@ -44,14 +44,14 @@ export function DataTable<T extends Record<string, any>>({
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-border/40">
+                    <tbody className="divide-y divide-border/40">
                         {loading ? (
                             Array.from({ length: 5 }).map((_, rowIndex) => (
                                 <tr key={rowIndex} className="animate-pulse">
                                     {columns.map((col, colIndex) => (
                                         <td key={col.key} className="px-4 py-4">
                                             <div
-                                                className="h-4 rounded bg-slate-100 dark:bg-muted/70"
+                                                className="h-4 rounded bg-muted/70"
                                                 style={{
                                                     width:
                                                         colIndex === 0
@@ -72,7 +72,7 @@ export function DataTable<T extends Record<string, any>>({
                                     className="px-4 py-12 text-center"
                                 >
                                     <div className="flex flex-col items-center justify-center gap-2">
-                                        <p className="text-sm font-medium text-red-600 dark:text-red-400">
+                                        <p className="text-sm font-medium text-destructive">
                                             {error}
                                         </p>
                                         {onRetry && (
@@ -96,7 +96,7 @@ export function DataTable<T extends Record<string, any>>({
                                     className="px-4 py-12 text-center"
                                 >
                                     <div className="flex flex-col items-center justify-center gap-3">
-                                        <p className="text-sm text-slate-500 dark:text-muted-foreground">
+                                        <p className="text-sm text-muted-foreground">
                                             {emptyMessage}
                                         </p>
                                         {emptyAction}
@@ -107,12 +107,12 @@ export function DataTable<T extends Record<string, any>>({
                             data.map((row, idx) => (
                                 <tr
                                     key={row.id ?? idx}
-                                    className="transition-colors hover:bg-slate-50/80 dark:hover:bg-accent/40"
+                                    className="transition-colors hover:bg-accent/40"
                                 >
                                     {columns.map((col) => (
                                         <td
                                             key={col.key}
-                                            className={`px-4 py-3.5 text-slate-700 dark:text-foreground ${
+                                            className={`px-4 py-3.5 text-foreground ${
                                                 col.className ?? ''
                                             }`}
                                         >

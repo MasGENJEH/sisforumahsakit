@@ -70,8 +70,8 @@ export default function RuangTindakanTambah() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-foreground">Tambah Ruang Tindakan</h1>
-            <p className="text-sm text-slate-500 mt-0.5">Daftarkan ruang operasi, tindakan, atau gawat darurat baru</p>
+            <h1 className="text-xl font-semibold text-foreground">Tambah Ruang Tindakan</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">Daftarkan ruang operasi, tindakan, atau gawat darurat baru</p>
           </div>
         </div>
 
@@ -79,10 +79,10 @@ export default function RuangTindakanTambah() {
           <div className="bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 dark:border dark:border-red-800/50 text-sm rounded-md p-3 mb-4">{errors.general}</div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-xs p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
           {/* Kode Ruang */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Kode Ruang <span className="text-red-500">*</span>
             </label>
             <Input
@@ -97,7 +97,7 @@ export default function RuangTindakanTambah() {
 
           {/* Nama Ruangan */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Nama Ruangan <span className="text-red-500">*</span>
             </label>
             <Input
@@ -112,7 +112,7 @@ export default function RuangTindakanTambah() {
 
           {/* Jenis Tindakan */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Jenis Tindakan yang Dapat Dilakukan <span className="text-red-500">*</span>
             </label>
             <Input
@@ -127,13 +127,13 @@ export default function RuangTindakanTambah() {
 
           {/* Status */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-foreground/90 mb-1">
               Status Ruangan <span className="text-red-500">*</span>
             </label>
             <select
               value={form.status}
               onChange={setField('status')}
-              className="w-full border border-slate-200 dark:border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-slate-900 dark:text-foreground bg-white dark:bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-card dark:border-border focus:outline-none focus:ring-2 focus:ring-primary/30"
               required
             >
               {STATUS_OPTIONS.map((st) => (
