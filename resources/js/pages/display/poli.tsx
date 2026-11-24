@@ -13,6 +13,7 @@ import {
   Radio,
   ArrowRight,
   AlertCircle,
+  RefreshCcw,
 } from 'lucide-react';
 
 interface Pasien {
@@ -65,9 +66,17 @@ export default function DisplayPoli({ dokterId }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    try {
+      return localStorage.getItem('display_sound') !== 'false';
+    } catch {
+      return true;
+    }
+  });
 
+  const [isPlaying, setIsPlaying] = useState(false);
   const prevCalledNumberRef = useRef<string | null>(null);
+  const audioQueueRef = useRef<{ nomor: string; tujuan: string }[]>([]);
 
   // Live ticking clock
   useEffect(() => {
@@ -75,45 +84,91 @@ export default function DisplayPoli({ dokterId }: Props) {
     return () => clearInterval(timer);
   }, []);
 
-  // Audio Chime synthesizer for hospital queue calls
-  const playCallChime = useCallback(() => {
-    if (!soundEnabled) return;
-    try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const audioCtx = new AudioCtx();
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const osc3 = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+  // Format nomor antrian untuk diucapkan, contoh: "POLI-0002" -> "POLI nol nol nol dua"
+  const formatNomorAntrian = useCallback((kode: string): string => {
+    const petaAngka: Record<string, string> = {
+      "0": "nol",
+      "1": "satu",
+      "2": "dua",
+      "3": "tiga",
+      "4": "empat",
+      "5": "lima",
+      "6": "enam",
+      "7": "tujuh",
+      "8": "delapan",
+      "9": "sembilan",
+    };
+    return kode
+      .replace("-", " ")
+      .split("")
+      .map((karakter) => petaAngka[karakter] ?? karakter)
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }, []);
 
-      osc1.type = 'triangle';
-      osc2.type = 'triangle';
-      osc3.type = 'sine';
+  // Putar file chime (bel) sampai selesai
+  const putarChime = useCallback((url: string): Promise<void> => {
+    return new Promise((resolve) => {
+      const audio = new Audio(url);
+      audio.onended = resolve;
+      audio.onerror = resolve;
+      audio.play().catch(resolve);
+    });
+  }, []);
 
-      // 3-tone hospital chime: G4 (392.00Hz) -> B4 (493.88Hz) -> D5 (587.33Hz)
-      const now = audioCtx.currentTime;
-      osc1.frequency.setValueAtTime(392.00, now);
-      osc2.frequency.setValueAtTime(493.88, now + 0.2);
-      osc3.frequency.setValueAtTime(587.33, now + 0.4);
+  // Ucapkan teks via Web Speech API (bahasa Indonesia)
+  const ucapkanTeks = useCallback((teks: string): Promise<void> => {
+    return new Promise((resolve) => {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        resolve();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(teks);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.95;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      utterance.onend = resolve;
+      utterance.onerror = resolve;
+      window.speechSynthesis.speak(utterance);
+    });
+  }, []);
 
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-
-      osc1.connect(gain);
-      osc2.connect(gain);
-      osc3.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc1.start(now);
-      osc1.stop(now + 0.25);
-      osc2.start(now + 0.2);
-      osc2.stop(now + 0.45);
-      osc3.start(now + 0.4);
-      osc3.stop(now + 1.2);
-    } catch {
-      // Audio autoplay blocked by browser policy
+  // Proses antrean suara berurutan: chime -> ucapan nomor + tujuan
+  const prosesAntreanSuara = useCallback(async () => {
+    if (audioQueueRef.current.length === 0) {
+      setIsPlaying(false);
+      return;
     }
-  }, [soundEnabled]);
+    const item = audioQueueRef.current.shift();
+    if (!item) {
+      setIsPlaying(false);
+      return;
+    }
+    setIsPlaying(true);
+    const nomorTerbaca = formatNomorAntrian(item.nomor);
+    const kalimat = `Nomor antrian ${nomorTerbaca}, silakan menuju ${item.tujuan}`;
+    try {
+      await putarChime('/sounds/chime.mp3');
+      await ucapkanTeks(kalimat);
+    } catch {
+      // Gagal memutar suara, lanjut ke antrean berikutnya
+    }
+    setIsPlaying(false);
+    prosesAntreanSuara();
+  }, [formatNomorAntrian, putarChime, ucapkanTeks]);
+
+  // Masukkan panggilan baru ke antrean suara
+  const panggilAntrianSuara = useCallback(
+    (nomor: string, tujuan: string) => {
+      if (!soundEnabled) return;
+      audioQueueRef.current.push({ nomor, tujuan });
+      prosesAntreanSuara();
+    },
+    [soundEnabled, prosesAntreanSuara]
+  );
 
   const fetchData = useCallback(() => {
     const url = dokterId ? `/api/display/poli?dokter_id=${dokterId}` : '/api/display/poli/semua';
@@ -129,9 +184,13 @@ export default function DisplayPoli({ dokterId }: Props) {
         if (dokterId) {
           setData(json);
           const newCalledNumber = json.dipanggil_aktif?.no_antrian || null;
+          const tujuan =
+            json.dokter?.spesialisasi?.nama_spesialisasi ??
+            json.dokter?.nama ??
+            'Ruang Pemeriksaan';
           if (newCalledNumber && newCalledNumber !== prevCalledNumberRef.current) {
             if (prevCalledNumberRef.current !== null) {
-              playCallChime();
+              panggilAntrianSuara(newCalledNumber, tujuan);
             }
             prevCalledNumberRef.current = newCalledNumber;
           }
@@ -143,7 +202,7 @@ export default function DisplayPoli({ dokterId }: Props) {
         setError(err.message || 'Koneksi terputus. Mencoba menghubungkan kembali...');
       })
       .finally(() => setLoading(false));
-  }, [dokterId, playCallChime]);
+  }, [dokterId, panggilAntrianSuara]);
 
   // Polling every 5 seconds
   useEffect(() => {
@@ -214,7 +273,15 @@ export default function DisplayPoli({ dokterId }: Props) {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setSoundEnabled(!soundEnabled)}
+              onClick={() => {
+                const next = !soundEnabled;
+                setSoundEnabled(next);
+                try {
+                  localStorage.setItem('display_sound', String(next));
+                } catch {
+                  // localStorage tidak tersedia, abaikan
+                }
+              }}
               className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg bg-card hover:bg-accent/40 text-foreground border border-border transition-colors flex items-center gap-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
               aria-label={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel'}
               title={soundEnabled ? 'Matikan Suara Bel' : 'Nyalakan Suara Bel (Klik untuk mengaktifkan)'}
@@ -336,7 +403,13 @@ export default function DisplayPoli({ dokterId }: Props) {
             </div>
 
             {/* Column 2: Currently Called Number (NOMOR PALING BESAR) */}
-            <div className="lg:col-span-6 bg-card border-2 border-teal-600/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden">
+            <div
+              className={
+                isPlaying
+                  ? 'lg:col-span-6 bg-card border-2 border-teal-400 animate-pulse rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden shadow-[0_0_24px_rgba(20,184,166,0.5)]'
+                  : 'lg:col-span-6 bg-card border-2 border-teal-600/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between items-center text-center shadow-md relative overflow-hidden'
+              }
+            >
               <div className="w-full">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-300 text-primary font-bold text-xs tracking-wider uppercase">
                   <Radio className="size-3.5 text-primary" />
@@ -362,6 +435,23 @@ export default function DisplayPoli({ dokterId }: Props) {
                       <div className="inline-block mt-3 px-5 py-2 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-sm md:text-base font-bold">
                         Silakan Masuk ke Ruang Pemeriksaan Dokter
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          panggilAntrianSuara(
+                            data.dipanggil_aktif!.no_antrian,
+                            data.dokter?.spesialisasi?.nama_spesialisasi ??
+                              data.dokter?.nama ??
+                              'Ruang Pemeriksaan'
+                          );
+                        }}
+                        className="mt-3 px-4 py-2 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold transition-colors flex items-center gap-1.5"
+                        aria-label="Panggil ulang suara antrian ini"
+                        title="Panggil ulang suara antrian ini"
+                      >
+                        <RefreshCcw className="size-4" />
+                        <span className="hidden sm:inline">Panggil Ulang</span>
+                      </button>
                     </div>
                   </div>
                 ) : (

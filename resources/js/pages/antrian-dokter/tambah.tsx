@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import AppLayout from '@/layouts/app-layout';
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ChevronLeft } from 'lucide-react';
 import { SearchableSelect } from '@/components/shared/SearchableSelect';
-import type { BreadcrumbItem } from '@/types';
+import type { BreadcrumbItem, SharedData } from '@/types';
 
 interface Pasien {
   id: number;
@@ -17,6 +17,7 @@ interface Pasien {
 interface Dokter {
   id: number;
   nama: string;
+  pegawai_id?: number | null;
   spesialisasi?: {
     nama_spesialisasi: string;
   };
@@ -30,6 +31,9 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function AntrianDokterTambah() {
   const today = new Date().toISOString().split('T')[0];
+
+  const { auth } = usePage<SharedData>().props;
+  const currentUser = auth?.user;
 
   const [form, setForm] = useState({
     no_antrian: '',
@@ -61,6 +65,28 @@ export default function AntrianDokterTambah() {
     const randomCode = 'A' + String(Math.floor(Math.random() * 900) + 100);
     setForm((f) => ({ ...f, no_antrian: randomCode }));
   }, []);
+
+  // Otomatis tetapkan dokter tujuan dengan dokter yang sedang login,
+  // setelah daftar dokter termuat (mirip Apoteker PJ Info di antrian-apotek/detail.tsx).
+  useEffect(() => {
+    if (form.dokter_id) return; // jangan timpa jika sudah dipilih secara manual
+
+    let dokterId: number | null = null;
+
+    // Jika relasi dokter tersedia di data auth (users.dokter)
+    if (currentUser && (currentUser as any)?.dokter?.id) {
+      dokterId = (currentUser as any).dokter.id;
+    } else if (currentUser?.pegawai_id && dokterList.length > 0) {
+      // Cocokkan pegawai_id user login dengan dokter.pegawai_id
+      const matched = dokterList.find((d) => d.pegawai_id === currentUser.pegawai_id);
+      if (matched) dokterId = matched.id;
+    }
+
+    if (dokterId) {
+      setForm((f) => ({ ...f, dokter_id: String(dokterId) }));
+      setErrors((err) => ({ ...err, dokter_id: '' }));
+    }
+  }, [currentUser, dokterList, form.dokter_id]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,6 +131,8 @@ export default function AntrianDokterTambah() {
       setSubmitting(false);
     }
   };
+
+  const dokterTerpilih = dokterList.find((d) => d.id === Number(form.dokter_id ?? 0));
 
   return (
     <AppLayout breadcrumbs={breadcrumbs}>
@@ -176,33 +204,63 @@ export default function AntrianDokterTambah() {
             />
           </div>
 
-          {/* Dokter Tujuan (SearchableSelect) */}
+          {/* Dokter Tujuan (otomatis dari dokter login) */}
           <div>
             <label className="block text-sm font-medium text-foreground mb-1">
               Dokter Tujuan <span className="text-red-500">*</span>
             </label>
-            <SearchableSelect
-              value={form.dokter_id}
-              onChange={(val) => {
-                setForm((f) => ({ ...f, dokter_id: val }));
-                setErrors((err) => ({ ...err, dokter_id: '' }));
-              }}
-              placeholder="Pilih Dokter Tujuan..."
-              searchPlaceholder="Ketik nama dokter atau spesialisasi..."
-              fetchUrl="/api/dokter"
-              formatOption={(d: any) => ({
-                value: d.id,
-                label: d.nama,
-                sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
-              })}
-              options={dokterList.map((d) => ({
-                value: d.id,
-                label: d.nama,
-                sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
-              }))}
-              required
-              error={errors.dokter_id}
-            />
+
+            {form.dokter_id ? (
+              <div className="w-full border border-border dark:bg-card dark:text-foreground rounded-md px-3 py-2 text-sm text-foreground bg-secondary/50 dark:bg-muted/50">
+                <div className="flex items-center justify-between">
+                  <span className="font-medium">
+                    {dokterTerpilih?.nama ?? `Dokter #${form.dokter_id}`}
+                  </span>
+                  {currentUser && dokterTerpilih && (
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-100 text-primary/90 dark:bg-[#00818A]/30 dark:text-[#DBEDF3]">
+                      Anda (Sedang Login)
+                    </span>
+                  )}
+                </div>
+                {dokterTerpilih?.spesialisasi?.nama_spesialisasi && (
+                  <span className="text-xs font-mono text-muted-foreground block mt-1">
+                    Spesialisasi: {dokterTerpilih.spesialisasi.nama_spesialisasi}
+                  </span>
+                )}
+                <p className="text-xs text-muted-foreground mt-1">
+                  Dokter tujuan diisi otomatis dengan akun dokter yang sedang login.
+                </p>
+              </div>
+            ) : (
+              <>
+                <SearchableSelect
+                  value={form.dokter_id}
+                  onChange={(val) => {
+                    setForm((f) => ({ ...f, dokter_id: val }));
+                    setErrors((err) => ({ ...err, dokter_id: '' }));
+                  }}
+                  placeholder="Pilih Dokter Tujuan..."
+                  searchPlaceholder="Ketik nama dokter atau spesialisasi..."
+                  fetchUrl="/api/dokter"
+                  formatOption={(d: any) => ({
+                    value: d.id,
+                    label: d.nama,
+                    sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+                  })}
+                  options={dokterList.map((d) => ({
+                    value: d.id,
+                    label: d.nama,
+                    sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+                  }))}
+                  required
+                  error={errors.dokter_id}
+                />
+                <p className="text-xs text-muted-foreground mt-1">
+                  Dokter tujuan belum dapat ditentukan otomatis dari akun login. Pilih dokter tujuan terlebih dahulu.
+                </p>
+              </>
+            )}
+            {errors.dokter_id && <p className="text-sm text-red-600 mt-1">{errors.dokter_id}</p>}
           </div>
 
           {/* Tanggal Kunjungan */}

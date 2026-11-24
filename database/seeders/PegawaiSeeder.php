@@ -32,7 +32,7 @@ class PegawaiSeeder extends Seeder
         // Distribusi jabatan tetap (total 50 pegawai, semua dapat user_id unik 1:1)
         // Admin: 1, Resepsionis: 16, Apoteker: 16, Perawat: 17
         $distribusi = [
-            ['jabatan' => 'Admin', 'jumlah' => 1, 'userIds' => &$adminUserIds],
+            ['jabatan' => 'Admin', 'jumlah' => 10, 'userIds' => &$adminUserIds],
             ['jabatan' => 'Resepsionis', 'jumlah' => 16, 'userIds' => &$resepsionisUserIds],
             ['jabatan' => 'Apoteker', 'jumlah' => 16, 'userIds' => &$apotekerUserIds],
             ['jabatan' => 'Perawat', 'jumlah' => 17, 'userIds' => &$perawatUserIds],
