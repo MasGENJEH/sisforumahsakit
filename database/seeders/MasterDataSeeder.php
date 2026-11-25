@@ -15,7 +15,6 @@ class MasterDataSeeder extends Seeder
             UserSeeder::class,
             RoleSeeder::class,
             PegawaiSeeder::class,
-            PegawaiAdminUserSeeder::class,
             SpesialisasiSeeder::class,
             DokterSeeder::class,
             PasienSeeder::class,

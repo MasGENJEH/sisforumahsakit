@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
         ];
 
         $usersPerRole = 30;
-        $dokterUsersPerRole = 100; // Cukup untuk semua dokter yang dibuat oleh factory di seeders lain
+        $dokterUsersPerRole = 50; // Cukup untuk semua dokter yang dibuat oleh factory di seeders lain
 
         foreach ($roles as $role) {
             $count = ($role === 'Dokter') ? $dokterUsersPerRole : $usersPerRole;

@@ -2,11 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Faker\Factory as Faker;
-use App\Models\User;
 
 class PegawaiSeeder extends Seeder
 {
@@ -26,16 +25,17 @@ class PegawaiSeeder extends Seeder
             if (empty($userIds)) {
                 return null;
             }
+
             return array_shift($userIds);
         };
 
         // Distribusi jabatan tetap (total 50 pegawai, semua dapat user_id unik 1:1)
         // Admin: 1, Resepsionis: 16, Apoteker: 16, Perawat: 17
         $distribusi = [
-            ['jabatan' => 'Admin', 'jumlah' => 10, 'userIds' => &$adminUserIds],
-            ['jabatan' => 'Resepsionis', 'jumlah' => 16, 'userIds' => &$resepsionisUserIds],
-            ['jabatan' => 'Apoteker', 'jumlah' => 16, 'userIds' => &$apotekerUserIds],
-            ['jabatan' => 'Perawat', 'jumlah' => 17, 'userIds' => &$perawatUserIds],
+            ['jabatan' => 'Admin', 'jumlah' => 30, 'userIds' => &$adminUserIds],
+            ['jabatan' => 'Resepsionis', 'jumlah' => 30, 'userIds' => &$resepsionisUserIds],
+            ['jabatan' => 'Apoteker', 'jumlah' => 30, 'userIds' => &$apotekerUserIds],
+            ['jabatan' => 'Perawat', 'jumlah' => 30, 'userIds' => &$perawatUserIds],
         ];
 
         $counter = 1;
@@ -44,15 +44,15 @@ class PegawaiSeeder extends Seeder
             $jumlah = $group['jumlah'];
             $userIds = &$group['userIds'];
 
-            for ($j = 0; $j < $jumlah; $j++) {
+            for ($j = 0; $j < $jumlah; ++$j) {
                 $data[] = [
                     'user_id' => $getUniqueUserId($userIds),
-                    'nip' => 'PEG-' . str_pad($counter, 3, '0', STR_PAD_LEFT),
+                    'nip' => 'PEG-'.str_pad($counter, 3, '0', STR_PAD_LEFT),
                     'nama' => $faker->name,
                     'jabatan' => $jabatan,
                     'no_hp' => substr($faker->phoneNumber, 0, 15),
                 ];
-                $counter++;
+                ++$counter;
             }
         }
 

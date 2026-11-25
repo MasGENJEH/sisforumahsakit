@@ -44,13 +44,13 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function AntrianDokterIndex() {
-  const today = new Date().toISOString().split('T')[0];
   const [data, setData] = useState<AntrianDokter[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({ current_page: 1, last_page: 1, per_page: 10, total: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [tanggalFilter, setTanggalFilter] = useState(today);
+  // Tanpa filter tanggal default saat halaman dimuat/refresh.
+  const [tanggalFilter, setTanggalFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [search, setSearch] = useState('');
   const [searchInput, setSearchInput] = useState('');
@@ -151,7 +151,7 @@ export default function AntrianDokterIndex() {
             <span className="text-xs text-muted-foreground">Tanggal:</span>
             <input
               type="date"
-              value={tanggalFilter}
+              value={''}
               onChange={(e) => { setTanggalFilter(e.target.value); setPage(1); }}
               className="text-sm text-foreground bg-transparent focus:outline-none"
             />
@@ -195,9 +195,9 @@ export default function AntrianDokterIndex() {
                 type="button"
                 variant="ghost"
                 size="sm"
-                onClick={() => { setTanggalFilter(today); setStatusFilter(''); setSearch(''); setSearchInput(''); setPage(1); }}
+                onClick={() => { setTanggalFilter(''); setStatusFilter(''); setSearch(''); setSearchInput(''); setPage(1); }}
               >
-                Reset Hari Ini
+                Reset Filter
               </Button>
             </div>
           )}
