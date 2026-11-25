@@ -70,7 +70,7 @@ class DokterController extends Controller
             return response()->json(new DokterResource($dokter));
         } catch (ModelNotFoundException $e) {
             return response()->json([
-                'message' => 'category not found',
+                'message' => 'dokter not found',
             ], 404);
         }
     }

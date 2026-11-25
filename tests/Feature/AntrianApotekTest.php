@@ -2,8 +2,10 @@
 
 use App\Models\AntrianDokter;
 use App\Models\Dokter;
+use App\Models\Obat;
 use App\Models\Pasien;
 use App\Models\Pegawai;
+use App\Models\ResepDetail;
 use App\Models\ResepObat;
 use App\Models\Spesialisasi;
 
@@ -116,4 +118,75 @@ test('can create antrian apotek with null pegawai', function () {
 
     $response->assertCreated()
         ->assertJsonPath('pegawai_id', null);
+});
+
+test('sending resep to apotek decrements obat stok according to resep details', function () {
+    $obatA = Obat::create([
+        'kode_obat' => 'OBT-001',
+        'nama_obat' => 'Paracetamol 500mg',
+        'kategori' => 'Analgesik',
+        'stok' => 50,
+        'harga' => 5000,
+    ]);
+
+    $obatB = Obat::create([
+        'kode_obat' => 'OBT-002',
+        'nama_obat' => 'Amoxicillin 500mg',
+        'kategori' => 'Antibiotik',
+        'stok' => 20,
+        'harga' => 10000,
+    ]);
+
+    ResepDetail::create([
+        'resep_id' => $this->resepObat->id,
+        'obat_id' => $obatA->id,
+        'jumlah' => 10,
+        'aturan_pakai' => '3x1 sesudah makan',
+    ]);
+
+    ResepDetail::create([
+        'resep_id' => $this->resepObat->id,
+        'obat_id' => $obatB->id,
+        'jumlah' => 6,
+        'aturan_pakai' => '3x1 habiskan',
+    ]);
+
+    $response = $this->postJson('/api/antrian-apotek', [
+        'resep_id' => $this->resepObat->id,
+        'pasien_id' => $this->pasien->id,
+        'pegawai_id' => $this->apoteker->id,
+        'status' => 'Menunggu Racik',
+    ]);
+
+    $response->assertCreated();
+    expect($obatA->fresh()->stok)->toBe(40);
+    expect($obatB->fresh()->stok)->toBe(14);
+});
+
+test('sending resep to apotek fails with 422 when obat stok is insufficient', function () {
+    $obat = Obat::create([
+        'kode_obat' => 'OBT-003',
+        'nama_obat' => 'Ibuprofen 400mg',
+        'kategori' => 'Analgesik',
+        'stok' => 3,
+        'harga' => 7000,
+    ]);
+
+    ResepDetail::create([
+        'resep_id' => $this->resepObat->id,
+        'obat_id' => $obat->id,
+        'jumlah' => 5,
+        'aturan_pakai' => '2x1 sesudah makan',
+    ]);
+
+    $response = $this->postJson('/api/antrian-apotek', [
+        'resep_id' => $this->resepObat->id,
+        'pasien_id' => $this->pasien->id,
+        'pegawai_id' => $this->apoteker->id,
+        'status' => 'Menunggu Racik',
+    ]);
+
+    $response->assertStatus(422)
+        ->assertJsonValidationErrors(['stok']);
+    expect($obat->fresh()->stok)->toBe(3);
 });

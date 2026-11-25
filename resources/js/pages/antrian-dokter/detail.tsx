@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
@@ -94,6 +94,9 @@ export default function AntrianDokterDetail({ id }: Props) {
 
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
+  // Guards against stale resep-detail refreshes overwriting newer state.
+  const resepRequestId = useRef(0);
+
   const csrfToken = () => (document.querySelector('meta[name=csrf-token]') as HTMLMetaElement)?.content ?? '';
 
   const loadAntrian = useCallback(async () => {
@@ -110,10 +113,13 @@ export default function AntrianDokterDetail({ id }: Props) {
   }, [id]);
 
   const loadResep = useCallback(async () => {
+    const requestId = ++resepRequestId.current;
     try {
       // Find resep for this antrian
       const res = await fetch(`/api/resep-obat?antrian_dokter_id=${id}`);
+      if (requestId !== resepRequestId.current) return;
       const data = await res.json();
+      if (requestId !== resepRequestId.current) return;
       const list: ResepObat[] = data.data ?? data;
       const found = list.find((r) => Number(r.antrian_dokter_id) === Number(id));
       if (found) {
@@ -122,24 +128,38 @@ export default function AntrianDokterDetail({ id }: Props) {
 
         // Fetch details
         const detRes = await fetch(`/api/resep-detail?resep_id=${found.id}`);
+        if (requestId !== resepRequestId.current) return;
         const detData = await detRes.json();
+        if (requestId !== resepRequestId.current) return;
         setResepDetails(detData.data ?? detData);
+      } else if (requestId === resepRequestId.current) {
+        setResep(null);
+        setCatatanResep('');
+        setResepDetails([]);
       }
     } catch {
-      // Silent error for optional resep
+      // Resep is optional; surface the error without blocking the UI
+      if (requestId === resepRequestId.current) {
+        setNotification({ type: 'error', message: 'Gagal memuat resep obat.' });
+      }
     }
   }, [id]);
 
+  const loadObat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/obat');
+      const res = await r.json();
+      setObatList(res.data ?? []);
+    } catch {
+      //
+    }
+  }, []);
+
   useEffect(() => {
     setLoading(true);
-    Promise.all([loadAntrian(), loadResep()])
+    Promise.all([loadAntrian(), loadResep(), loadObat()])
       .finally(() => setLoading(false));
-
-    fetch('/api/obat')
-      .then((r) => r.json())
-      .then((res) => setObatList(res.data ?? []))
-      .catch(() => { });
-  }, [loadAntrian, loadResep]);
+  }, [loadAntrian, loadResep, loadObat]);
 
   const handleUpdateDiagnosa = async () => {
     if (!antrian) return;
@@ -241,7 +261,7 @@ export default function AntrianDokterDetail({ id }: Props) {
         setSelectedObatId('');
         setJumlahObat('1');
         setAturanPakai('');
-        loadResep();
+        await loadResep();
       } else {
         const err = await res.json();
         setNotification({ type: 'error', message: err.message ?? 'Gagal menambahkan obat ke resep.' });
@@ -260,7 +280,7 @@ export default function AntrianDokterDetail({ id }: Props) {
         headers: { 'X-CSRF-TOKEN': csrfToken() },
       });
       if (res.ok) {
-        loadResep();
+        await loadResep();
       }
     } catch {
       //
@@ -290,13 +310,20 @@ export default function AntrianDokterDetail({ id }: Props) {
 
       if (res.ok) {
         setApotekSuccess(true);
+        await loadObat();
         setNotification({
           type: 'success',
           message: `Resep telah berhasil dikirim ke Apotek dengan No. Antrian Farmasi: ${noAntrianApotek}.`,
         });
       } else {
-        const err = await res.json();
-        setNotification({ type: 'error', message: err.message ?? 'Resep mungkin sudah dikirim ke apotek sebelumnya.' });
+        const err = await res.json().catch(() => ({}));
+        const firstValidationError = err.errors
+          ? Object.values(err.errors).flat()[0]
+          : undefined;
+        setNotification({
+          type: 'error',
+          message: (firstValidationError as string) ?? err.message ?? 'Resep mungkin sudah dikirim ke apotek sebelumnya.',
+        });
       }
     } catch {
       setNotification({ type: 'error', message: 'Gagal mengirim resep ke apotek.' });

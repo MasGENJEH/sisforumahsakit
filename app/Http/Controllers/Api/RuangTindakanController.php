@@ -36,7 +36,7 @@ class RuangTindakanController extends Controller
     {
         $ruangTindakan = $this->ruangTindakanService->create($request->validated());
 
-        return response()->json(new RuangTindakanResource($ruangTindakan));
+        return response()->json(new RuangTindakanResource($ruangTindakan), 201);
     }
 
     /**
@@ -64,7 +64,7 @@ class RuangTindakanController extends Controller
         try {
             $ruangTindakan = $this->ruangTindakanService->update($id, $request->validated());
 
-            return response()->json(new RuangTindakanResource($ruangTindakan));
+            return response()->json(new RuangTindakanResource($ruangTindakan), 200);
         } catch (ModelNotFoundException $e) {
             return response()->json([
                 'message' => 'ruang not found',
@@ -82,7 +82,7 @@ class RuangTindakanController extends Controller
 
             return response()->json([
                 'message' => 'ruang deleted success',
-            ]);
+            ], 200);
         } catch (ModelNotFoundException $e) {
             return response()->json([
                 'message' => 'ruang not found',
