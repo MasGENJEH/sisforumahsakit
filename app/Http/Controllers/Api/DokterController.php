@@ -5,15 +5,16 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\DokterRequest;
 use App\Http\Resources\DokterResource;
-use App\Services\DokterService;
+use App\Models\Dokter;
+use App\Services\Interfaces\DokterServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 
 class DokterController extends Controller
 {
-    private DokterService $dokterService;
+    private DokterServiceInterface $dokterService;
 
-    public function __construct(DokterService $dokterService)
+    public function __construct(DokterServiceInterface $dokterService)
     {
         $this->dokterService = $dokterService;
     }
@@ -23,6 +24,8 @@ class DokterController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Dokter::class);
+
         $fields = ['*'];
         $search = $request->query('search') ?? $request->query('q') ?? $request->query('nama');
         $perPage = (int) $request->query('per_page', 50);
@@ -36,6 +39,8 @@ class DokterController extends Controller
      */
     public function store(DokterRequest $request)
     {
+        $this->authorize('create', Dokter::class);
+
         $dokter = $this->dokterService->create($request->validated());
 
         return response()->json(new DokterResource($dokter), 201);
@@ -50,6 +55,7 @@ class DokterController extends Controller
             $fields = ['*'];
 
             $dokter = $this->dokterService->getById($id, $fields);
+            $this->authorize('view', $dokter);
 
             return response()->json(new DokterResource($dokter));
         } catch (ModelNotFoundException $e) {
@@ -65,6 +71,9 @@ class DokterController extends Controller
     public function update(DokterRequest $request, string $id)
     {
         try {
+            $dokter = $this->dokterService->getById($id, ['*']);
+            $this->authorize('update', $dokter);
+
             $dokter = $this->dokterService->update($id, $request->validated());
 
             return response()->json(new DokterResource($dokter));
@@ -81,6 +90,9 @@ class DokterController extends Controller
     public function destroy(string $id)
     {
         try {
+            $dokter = $this->dokterService->getById($id, ['*']);
+            $this->authorize('delete', $dokter);
+
             $this->dokterService->delete($id);
 
             return response()->json([

@@ -74,7 +74,7 @@ class AntrianApotekRequest extends FormRequest
             'required' => ':attribute wajib diisi.',
             'exists' => ':attribute tidak ditemukan.',
             'in' => 'Pilihan :attribute tidak valid.',
-            'date_format' => 'Format :attribute harus DD-MM-YYYY HH:mm:ss.',
+            'date_format' => 'Format :attribute harus YYYY-MM-DD HH:mm:ss.',
             'after_or_equal' => ':attribute tidak boleh mendahului Waktu Mulai.',
         ];
     }

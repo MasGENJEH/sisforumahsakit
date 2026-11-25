@@ -27,7 +27,7 @@ class AntrianApotekResource extends JsonResource
                     'nip' => $this->pegawai->nip,
                     'nama' => $this->pegawai->nama,
                     'jabatan' => $this->pegawai->jabatan,
-                    'email' => $this->pegawai->user?->email ?? null,
+                    'email' => $this->pegawai->relationLoaded('user') ? ($this->pegawai->user?->email ?? null) : null,
                 ];
             }),
             'pasien' => $this->whenLoaded('pasien', function () {

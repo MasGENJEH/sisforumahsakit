@@ -18,7 +18,7 @@ class PasienTindakanRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         if ($this->has('catatan_tindakan')) {
-            $this->merge(['catatan_tindakan' => strtoupper($this->catatan_tindakan)]);
+            $this->merge(['catatan_tindakan' => $this->catatan_tindakan]);
         }
     }
 
@@ -54,7 +54,6 @@ class PasienTindakanRequest extends FormRequest
         return [
             'required' => ':attribute wajib diisi.',
             'exists' => ':attribute tidak ditemukan.',
-            'date_format' => 'Format :attribute harus DD-MM-YYYY HH:mm:ss.',
         ];
     }
 }

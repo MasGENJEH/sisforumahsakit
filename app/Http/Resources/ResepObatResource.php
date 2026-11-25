@@ -17,7 +17,7 @@ class ResepObatResource extends JsonResource
         return [
             'id' => $this->id,
             'antrian_dokter_id' => $this->antrian_dokter_id,
-            'diagnosa' => $this->antrianDokter?->diagnosa,
+            'diagnosa' => $this->whenLoaded('antrianDokter', fn () => $this->antrianDokter?->diagnosa),
             'catatan_dokter' => $this->catatan_dokter,
             'antrian_dokter' => $this->whenLoaded('antrianDokter'),
             'items' => $this->whenLoaded('resepDetails', function () {

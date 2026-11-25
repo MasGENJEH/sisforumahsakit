@@ -9,7 +9,9 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -37,20 +39,28 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user = User::create([
-            'name' => $request->nama,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        $user = DB::transaction(function () use ($request) {
+            $user = User::create([
+                'name' => $request->nama,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+            ]);
 
-        $pegawai = Pegawai::create([
-            'user_id' => $user->id,
-            'nama' => $request->nama,
-            'email' => $request->email,
-            'jabatan' => 'Resepsionis',
-            'nip' => 'OTOMATIS-' . strtoupper(substr('Resepsionis', 0, 3)),
-            'no_hp' => '08' . substr(md5($request->email), 0, 8),
-        ]);
+            do {
+                $nip = 'OTOMATIS-' . strtoupper(Str::random(6));
+            } while (Pegawai::withTrashed()->where('nip', $nip)->exists());
+
+            Pegawai::create([
+                'user_id' => $user->id,
+                'nama' => $request->nama,
+                'email' => $request->email,
+                'jabatan' => 'Resepsionis',
+                'nip' => $nip,
+                'no_hp' => '08' . substr(md5($request->email), 0, 8),
+            ]);
+
+            return $user;
+        });
 
         event(new Registered($user));
 

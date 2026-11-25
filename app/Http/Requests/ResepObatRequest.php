@@ -24,11 +24,11 @@ class ResepObatRequest extends FormRequest
         $mergeData = [];
 
         if ($this->has('catatan_dokter')) {
-            $mergeData['catatan_dokter'] = strtoupper($this->catatan_dokter);
+            $mergeData['catatan_dokter'] = $this->catatan_dokter;
         }
 
         if ($this->has('diagnosa')) {
-            $mergeData['diagnosa'] = strtoupper($this->diagnosa);
+            $mergeData['diagnosa'] = $this->diagnosa;
         }
 
         if (!empty($mergeData)) {

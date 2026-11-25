@@ -19,10 +19,10 @@ class AntrianDokterRequest extends FormRequest
     {
         $mergeData = [];
         if ($this->has('keluhan')) {
-            $mergeData['keluhan'] = strtoupper($this->keluhan);
+            $mergeData['keluhan'] = $this->keluhan;
         }
         if ($this->has('diagnosa')) {
-            $mergeData['diagnosa'] = strtoupper($this->diagnosa);
+            $mergeData['diagnosa'] = $this->diagnosa;
         }
 
         if (! empty($mergeData)) {
@@ -73,7 +73,6 @@ class AntrianDokterRequest extends FormRequest
         return [
             'required' => ':attribute wajib diisi.',
             'exists' => ':attribute tidak ditemukan dalam sistem.',
-            'date_format' => 'Format :attribute harus DD-MM-YYYY.',
             'string' => ':attribute harus berupa teks.',
         ];
     }

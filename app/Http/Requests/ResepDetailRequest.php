@@ -24,7 +24,7 @@ class ResepDetailRequest extends FormRequest
         $mergeData = [];
 
         if ($this->has('aturan_pakai')) {
-            $mergeData['aturan_pakai'] = strtoupper($this->aturan_pakai);
+            $mergeData['aturan_pakai'] = $this->aturan_pakai;
         }
 
         if (! empty($mergeData)) {

@@ -12,7 +12,7 @@ class RegisterRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,9 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'nama' => 'required|string|max:255',
+            'email' => 'required|string|lowercase|email|max:255|unique:'.\App\Models\User::class,
+            'password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::defaults()],
         ];
     }
 }

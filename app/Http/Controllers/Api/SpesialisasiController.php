@@ -5,14 +5,15 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SpesialisasiRequest;
 use App\Http\Resources\SpesialisasiResource;
-use App\Services\SpesialisasiService;
+use App\Models\Spesialisasi;
+use App\Services\Interfaces\SpesialisasiServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class SpesialisasiController extends Controller
 {
-    private SpesialisasiService $spesialisasiService;
+    private SpesialisasiServiceInterface $spesialisasiService;
 
-    public function __construct(SpesialisasiService $spesialisasiService)
+    public function __construct(SpesialisasiServiceInterface $spesialisasiService)
     {
         $this->spesialisasiService = $spesialisasiService;
     }
@@ -22,6 +23,8 @@ class SpesialisasiController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Spesialisasi::class);
+
         $fields = ['*'];
 
         $spesialisasi = $this->spesialisasiService->getAll($fields, 10);
@@ -34,6 +37,8 @@ class SpesialisasiController extends Controller
      */
     public function store(SpesialisasiRequest $request)
     {
+        $this->authorize('create', Spesialisasi::class);
+
         $spesialisasi = $this->spesialisasiService->create($request->validated());
 
         return response()->json(new SpesialisasiResource($spesialisasi), 201);
@@ -47,6 +52,7 @@ class SpesialisasiController extends Controller
         $fields = ['*'];
         try {
             $spesialisasi = $this->spesialisasiService->getById($id, $fields);
+            $this->authorize('view', $spesialisasi);
 
             return response()->json(new SpesialisasiResource($spesialisasi));
         } catch (ModelNotFoundException $e) {
@@ -62,6 +68,9 @@ class SpesialisasiController extends Controller
     public function update(SpesialisasiRequest $request, string $id)
     {
         try {
+            $spesialisasi = $this->spesialisasiService->getById($id, ['*']);
+            $this->authorize('update', $spesialisasi);
+
             $spesialisasi = $this->spesialisasiService->update($id, $request->validated());
 
             return response()->json(new SpesialisasiResource($spesialisasi));
@@ -78,6 +87,9 @@ class SpesialisasiController extends Controller
     public function destroy(string $id)
     {
         try {
+            $spesialisasi = $this->spesialisasiService->getById($id, ['*']);
+            $this->authorize('delete', $spesialisasi);
+
             $this->spesialisasiService->delete($id);
 
             return response()->json([

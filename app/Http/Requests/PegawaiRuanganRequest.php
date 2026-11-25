@@ -46,7 +46,6 @@ class PegawaiRuanganRequest extends FormRequest
             'required' => ':attribute wajib diisi.',
             'exists' => ':attribute tidak ditemukan dalam data master.',
             'in' => ':attribute harus memilih antara Pagi, Siang, atau Malam.',
-            'date_format' => 'Format :attribute harus DD-MM-YYYY.',
         ];
     }
 }

@@ -18,14 +18,11 @@ class ObatRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $mergeData = [];
-        // if ($this->has('kode_obat')) {
-        //     $mergeData['kode_obat'] = strtoupper($this->kode_obat);
-        // }
         if ($this->has('nama_obat')) {
-            $mergeData['nama_obat'] = strtoupper($this->nama_obat);
+            $mergeData['nama_obat'] = $this->nama_obat;
         }
         if ($this->has('kategori')) {
-            $mergeData['kategori'] = strtolower($this->kategori);
+            $mergeData['kategori'] = $this->kategori;
         }
 
         if (!empty($mergeData)) {
@@ -54,7 +51,6 @@ class ObatRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'kode_obat' => 'Kode Obat',
             'nama_obat' => 'Nama Obat',
             'kategori' => 'Kategori Obat',
             'stok' => 'Jumlah Stok',

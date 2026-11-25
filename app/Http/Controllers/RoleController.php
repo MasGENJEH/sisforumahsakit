@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Pegawai;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class RoleController extends Controller
 {
@@ -38,13 +39,17 @@ class RoleController extends Controller
             ], 200);
         }
 
+        do {
+            $nip = 'OTOMATIS-' . strtoupper(Str::random(6));
+        } while (Pegawai::withTrashed()->where('nip', $nip)->exists());
+
         $pegawai = Pegawai::create([
-            'nip' => 'OTOMATIS-' . strtoupper(substr($validated['jabatan'], 0, 3)),
+            'nip' => $nip,
             'nama' => ucfirst(strtolower($validated['jabatan'])) . ' Utama',
             'jabatan' => $validated['jabatan'],
             'no_hp' => '08' . substr(md5($validated['jabatan']), 0, 8),
             'email' => strtolower($validated['jabatan']) . '@rs.com',
-            'password' => bcrypt('password'),
+            'password' => Hash::make('password'),
         ]);
 
         return response()->json([

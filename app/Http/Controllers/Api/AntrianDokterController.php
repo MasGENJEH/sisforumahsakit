@@ -5,15 +5,16 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AntrianDokterRequest;
 use App\Http\Resources\AntrianDokterResource;
-use App\Services\AntrianDokterService;
+use App\Models\AntrianDokter;
+use App\Services\Interfaces\AntrianDokterServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 
 class AntrianDokterController extends Controller
 {
-    private AntrianDokterService $antrianDokterService;
+    private AntrianDokterServiceInterface $antrianDokterService;
 
-    public function __construct(AntrianDokterService $antrianDokterService)
+    public function __construct(AntrianDokterServiceInterface $antrianDokterService)
     {
         $this->antrianDokterService = $antrianDokterService;
     }
@@ -23,6 +24,8 @@ class AntrianDokterController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', AntrianDokter::class);
+
         $fields = ['*'];
 
         $perPage = (int) $request->get('per_page', 10);
@@ -36,6 +39,8 @@ class AntrianDokterController extends Controller
      */
     public function store(AntrianDokterRequest $request)
     {
+        $this->authorize('create', AntrianDokter::class);
+
         $antrianDokters = $this->antrianDokterService->create($request->validated());
 
         return response()->json(new AntrianDokterResource($antrianDokters), 201);
@@ -49,6 +54,7 @@ class AntrianDokterController extends Controller
         $fields = ['*'];
         try {
             $antrianDokters = $this->antrianDokterService->getById($id, $fields);
+            $this->authorize('view', $antrianDokters);
 
             return response()->json(new AntrianDokterResource($antrianDokters));
         } catch (ModelNotFoundException $e) {
@@ -64,6 +70,9 @@ class AntrianDokterController extends Controller
     public function update(AntrianDokterRequest $request, string $id)
     {
         try {
+            $antrianDokter = $this->antrianDokterService->getById($id, ['*']);
+            $this->authorize('update', $antrianDokter);
+
             $antrianDokter = $this->antrianDokterService->update($id, $request->validated());
 
             return response()->json(new AntrianDokterResource($antrianDokter));
@@ -80,6 +89,9 @@ class AntrianDokterController extends Controller
     public function destroy(string $id)
     {
         try {
+            $antrianDokter = $this->antrianDokterService->getById($id, ['*']);
+            $this->authorize('delete', $antrianDokter);
+
             $this->antrianDokterService->delete($id);
 
             return response()->json([

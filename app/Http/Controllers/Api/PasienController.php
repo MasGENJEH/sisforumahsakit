@@ -5,15 +5,16 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PasienRequest;
 use App\Http\Resources\PasienResource;
-use App\Services\PasienService;
+use App\Models\Pasien;
+use App\Services\Interfaces\PasienServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 
 class PasienController extends Controller
 {
-    private PasienService $pasienService;
+    private PasienServiceInterface $pasienService;
 
-    public function __construct(PasienService $pasienService)
+    public function __construct(PasienServiceInterface $pasienService)
     {
         $this->pasienService = $pasienService;
     }
@@ -23,6 +24,8 @@ class PasienController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Pasien::class);
+
         $fields = ['*'];
         $search = $request->query('search') ?? $request->query('q') ?? $request->query('nama');
         $perPage = (int) $request->query('per_page', 50);
@@ -36,6 +39,8 @@ class PasienController extends Controller
      */
     public function store(PasienRequest $request)
     {
+        $this->authorize('create', Pasien::class);
+
         $pasien = $this->pasienService->create($request->validated());
 
         return response()->json(new PasienResource($pasien), 201);
@@ -49,6 +54,7 @@ class PasienController extends Controller
         $fields = ['*'];
         try {
             $pasien = $this->pasienService->getById($id, $fields);
+            $this->authorize('view', $pasien);
 
             return response()->json(new PasienResource($pasien));
         } catch (ModelNotFoundException $e) {
@@ -64,6 +70,9 @@ class PasienController extends Controller
     public function update(PasienRequest $request, int $id)
     {
         try {
+            $pasien = $this->pasienService->getById($id, ['*']);
+            $this->authorize('update', $pasien);
+
             $pasien = $this->pasienService->update($id, $request->validated());
 
             return response()->json(new PasienResource($pasien));
@@ -80,6 +89,9 @@ class PasienController extends Controller
     public function destroy(string $id)
     {
         try {
+            $pasien = $this->pasienService->getById($id, ['*']);
+            $this->authorize('delete', $pasien);
+
             $this->pasienService->delete($id);
 
             return response()->json([

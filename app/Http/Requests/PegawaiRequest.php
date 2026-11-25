@@ -41,7 +41,7 @@ class PegawaiRequest extends FormRequest
                 'required',
                 'string',
                 'max:15',
-                'regex:/^([0-9\-\+\(\)]*)$/',
+                'regex:/^([0-9\s\-\+\(\)]*)$/',
             ],
             'email' => [
                 'required',

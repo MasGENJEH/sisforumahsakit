@@ -15,10 +15,10 @@ class RuangTindakanRequest extends FormRequest
     {
         $mergeData = [];
         if ($this->has('nama_ruangan')) {
-            $mergeData['nama_ruangan'] = strtoupper($this->nama_ruangan);
+            $mergeData['nama_ruangan'] = $this->nama_ruangan;
         }
         if ($this->has('jenis_tindakan')) {
-            $mergeData['jenis_tindakan'] = strtoupper($this->jenis_tindakan);
+            $mergeData['jenis_tindakan'] = $this->jenis_tindakan;
         }
 
         if (!empty($mergeData)) {
@@ -38,7 +38,6 @@ class RuangTindakanRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'kode_ruang' => 'Kode Ruang Tindakan',
             'nama_ruangan' => 'Nama Ruangan',
             'jenis_tindakan' => 'Jenis Tindakan Medis',
             'status' => 'Status Ruangan',

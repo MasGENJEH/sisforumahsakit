@@ -18,12 +18,8 @@ class RuangRawatInapRequest extends FormRequest
     {
         $mergeData = [];
 
-        // if ($this->has('kode_ruang')) {
-        //     $mergeData['kode_ruang'] = strtoupper($this->kode_ruang);
-        // }
-
         if ($this->has('nama_ruangan')) {
-            $mergeData['nama_ruangan'] = strtoupper($this->nama_ruangan);
+            $mergeData['nama_ruangan'] = $this->nama_ruangan;
         }
 
         if (!empty($mergeData)) {
@@ -63,7 +59,6 @@ class RuangRawatInapRequest extends FormRequest
     {
         return [
             'required' => ':attribute wajib diisi.',
-            'unique' => ':attribute sudah terdaftar di sistem.',
             'in' => ':attribute yang dipilih tidak valid (VVIP, VIP, Kelas 1, Kelas 2, Kelas 3).',
             'integer' => ':attribute harus berupa bilangan bulat.',
             'numeric' => ':attribute harus berupa angka.',

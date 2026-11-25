@@ -6,16 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\AntrianApotekRequest;
 use App\Http\Resources\AntrianApotekResource;
 use App\Models\Pegawai;
-use App\Services\AntrianApotekService;
+use App\Services\Interfaces\AntrianApotekServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AntrianApotekController extends Controller
 {
-    private AntrianApotekService $antrianApotekService;
+    private AntrianApotekServiceInterface $antrianApotekService;
 
-    public function __construct(AntrianApotekService $antrianApotekService)
+    public function __construct(AntrianApotekServiceInterface $antrianApotekService)
     {
         $this->antrianApotekService = $antrianApotekService;
     }

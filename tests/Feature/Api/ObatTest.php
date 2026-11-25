@@ -54,7 +54,7 @@ test('can update obat via api', function () {
         'harga' => 12000,
     ]);
 
-    $response->assertStatus(201)
+    $response->assertOk()
         ->assertJsonPath('stok', 50);
 
     $this->assertDatabaseHas('obat', [

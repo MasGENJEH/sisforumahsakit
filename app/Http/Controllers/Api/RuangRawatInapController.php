@@ -5,20 +5,23 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RuangRawatInapRequest;
 use App\Http\Resources\RuangRawatInapResource;
-use App\Services\RuangRawatInapService;
+use App\Models\RuangRawatInap;
+use App\Services\Interfaces\RuangRawatInapServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class RuangRawatInapController extends Controller
 {
-    private RuangRawatInapService $ruangRawatInapService;
+    private RuangRawatInapServiceInterface $ruangRawatInapService;
 
-    public function __construct(RuangRawatInapService $ruangRawatInapService)
+    public function __construct(RuangRawatInapServiceInterface $ruangRawatInapService)
     {
         $this->ruangRawatInapService = $ruangRawatInapService;
     }
 
     public function index()
     {
+        $this->authorize('viewAny', RuangRawatInap::class);
+
         $fields = ['*'];
         $ruangRawatInap = $this->ruangRawatInapService->getAll($fields, 20);
 
@@ -37,6 +40,8 @@ class RuangRawatInapController extends Controller
      */
     public function store(RuangRawatInapRequest $request)
     {
+        $this->authorize('create', RuangRawatInap::class);
+
         $ruangRawatInap = $this->ruangRawatInapService->create($request->validated());
 
         return response()->json(new RuangRawatInapResource($ruangRawatInap), 201);
@@ -49,7 +54,8 @@ class RuangRawatInapController extends Controller
     {
         try {
             $fields = ['*'];
-            $ruangRawatInap = $this->ruangRawatInapService->getById($fields, $id);
+            $ruangRawatInap = $this->ruangRawatInapService->getById((int) $id, $fields);
+            $this->authorize('view', $ruangRawatInap);
 
             return response()->json(new RuangRawatInapResource($ruangRawatInap));
         } catch (ModelNotFoundException $e) {
@@ -65,7 +71,10 @@ class RuangRawatInapController extends Controller
     public function update(RuangRawatInapRequest $request, int $id)
     {
         try {
-            $ruangRawatInap = $this->ruangRawatInapService->update($request->validated(), $id);
+            $ruangRawatInap = $this->ruangRawatInapService->getById($id, ['*']);
+            $this->authorize('update', $ruangRawatInap);
+
+            $ruangRawatInap = $this->ruangRawatInapService->update($id, $request->validated());
 
             return response()->json(new RuangRawatInapResource($ruangRawatInap));
         } catch (ModelNotFoundException $e) {
@@ -81,6 +90,9 @@ class RuangRawatInapController extends Controller
     public function destroy(string $id)
     {
         try {
+            $ruangRawatInap = $this->ruangRawatInapService->getById((int) $id, ['*']);
+            $this->authorize('delete', $ruangRawatInap);
+
             $this->ruangRawatInapService->delete($id);
 
             return response()->json([

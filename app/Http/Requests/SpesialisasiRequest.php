@@ -27,7 +27,7 @@ class SpesialisasiRequest extends FormRequest
         }
 
         if ($this->has('nama_spesialisasi')) {
-            $mergeData['nama_spesialisasi'] = strtoupper(trim($this->nama_spesialisasi));
+            $mergeData['nama_spesialisasi'] = $this->nama_spesialisasi;
         }
 
         if ($this->has('gelar')) {

@@ -58,7 +58,7 @@ class PendaftaranRawatInapRequest extends FormRequest
         return [
             'required' => ':attribute wajib diisi.',
             'exists' => ':attribute tidak valid atau tidak ditemukan.',
-            'date_format' => 'Format :attribute harus berupa DD-MM-YYYY HH:mm:ss.',
+            'date' => 'Format :attribute harus berupa tanggal yang valid.',
             'after_or_equal' => ':attribute tidak boleh lebih awal dari Tanggal Masuk.',
         ];
     }
