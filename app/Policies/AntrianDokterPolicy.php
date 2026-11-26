@@ -48,7 +48,7 @@ class AntrianDokterPolicy
      */
     public function delete(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $user->isAdmin();
+        return $user->hasAnyRole(['Admin', 'Dokter']);
     }
 
     /**

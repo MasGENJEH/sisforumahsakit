@@ -92,7 +92,7 @@ const navGroups: NavGroup[] = [
                 title: 'Ruang Tindakan',
                 url: '/ruang-tindakan',
                 icon: Activity,
-                roles: ['dokter', 'admin'],
+                roles: ['admin'],
             },
             {
                 title: 'Pasien Tindakan',

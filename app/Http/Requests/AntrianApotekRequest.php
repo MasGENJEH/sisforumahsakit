@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use App\Models\Pegawai;
-use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AntrianApotekRequest extends FormRequest
@@ -31,7 +30,7 @@ class AntrianApotekRequest extends FormRequest
             'pegawai_id' => [
                 'nullable',
                 'integer',
-                function (string $attribute, mixed $value, Closure $fail) use ($isUpdate) {
+                function (string $attribute, mixed $value, \Closure $fail) use ($isUpdate) {
                     $jabatan = $isUpdate ? ['Apoteker', 'Admin'] : ['Apoteker'];
 
                     // Terima baik pegawai.id maupun users.id yang terhubung ke pegawai,
@@ -45,7 +44,7 @@ class AntrianApotekRequest extends FormRequest
                         ->whereNull('deleted_at')
                         ->exists();
 
-                    if (! $valid) {
+                    if (!$valid) {
                         $fail('Pegawai yang didaftarkan harus memiliki jabatan Apoteker.');
                     }
                 },
@@ -69,7 +68,7 @@ class AntrianApotekRequest extends FormRequest
     }
 
     public function messages(): array
-    {
+    { 
         return [
             'required' => ':attribute wajib diisi.',
             'exists' => ':attribute tidak ditemukan.',

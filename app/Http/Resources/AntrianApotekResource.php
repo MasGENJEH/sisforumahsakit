@@ -39,8 +39,8 @@ class AntrianApotekResource extends JsonResource
                 ];
             }),
             'status' => $this->status,
-            'waktu_mulai' => $this->waktu_mulai,
-            'waktu_selesai' => $this->waktu_selesai,
+            'waktu_mulai' => $this->waktu_mulai?->format('Y-m-d H:i:s'),
+            'waktu_selesai' => $this->waktu_selesai?->format('Y-m-d H:i:s'),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
