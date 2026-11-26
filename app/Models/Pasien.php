@@ -22,6 +22,10 @@ class Pasien extends Model
         'no_hp',
     ];
 
+    protected $casts = [
+        'tanggal_lahir' => 'date',
+    ];
+
     public function antrianDokter()
     {
         return $this->hasMany(AntrianDokter::class);
@@ -39,6 +43,16 @@ class Pasien extends Model
 
     public function resepObat()
     {
-        return $this->hasMany(ResepObat::class);
+        return $this->hasManyThrough(
+            ResepObat::class,
+            AntrianDokter::class,
+            'pasien_id',
+            'antrian_dokter_id'
+        );
+    }
+
+    public function antrianApotek()
+    {
+        return $this->hasMany(AntrianApotek::class);
     }
 }

@@ -20,6 +20,11 @@ class Obat extends Model
         'harga',
     ];
 
+    protected $casts = [
+        'stok' => 'integer',
+        'harga' => 'decimal',
+    ];
+
     public function resepDetail()
     {
         return $this->hasMany(ResepDetail::class);

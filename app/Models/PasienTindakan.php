@@ -19,6 +19,10 @@ class PasienTindakan extends Model
         'waktu_tindakan',
     ];
 
+    protected $casts = [
+        'waktu_tindakan' => 'datetime',
+    ];
+
     public function antrianDokter()
     {
         return $this->belongsTo(AntrianDokter::class, 'antrian_dokter_id');

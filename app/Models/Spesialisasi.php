@@ -17,6 +17,7 @@ class Spesialisasi extends Model
         'kode_spesialisasi',
         'nama_spesialisasi',
         'gelar',
+        'deskripsi',
     ];
 
     public function dokters(): HasMany

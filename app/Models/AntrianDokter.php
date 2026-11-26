@@ -21,6 +21,10 @@ class AntrianDokter extends Model
         'status',
     ];
 
+    protected $casts = [
+        'tanggal_kunjungan' => 'date',
+    ];
+
     public function pasien()
     {
         return $this->belongsTo(Pasien::class);

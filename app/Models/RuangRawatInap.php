@@ -21,6 +21,12 @@ class RuangRawatInap extends Model
         'tarif_per_hari',
     ];
 
+    protected $casts = [
+        'kapasitas' => 'integer',
+        'terisi' => 'integer',
+        'tarif_per_hari' => 'decimal',
+    ];
+
     public function pendaftaranRawatInap()
     {
         return $this->hasMany(PendaftaranRawatInap::class);

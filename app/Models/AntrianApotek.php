@@ -21,6 +21,11 @@ class AntrianApotek extends Model
         'waktu_selesai',
     ];
 
+    protected $casts = [
+        'waktu_mulai' => 'datetime',
+        'waktu_selesai' => 'datetime',
+    ];
+
     public function resepObat()
     {
         return $this->belongsTo(ResepObat::class, 'resep_id');

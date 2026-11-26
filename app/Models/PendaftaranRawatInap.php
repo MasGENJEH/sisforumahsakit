@@ -20,6 +20,11 @@ class PendaftaranRawatInap extends Model
         'status',
     ];
 
+    protected $casts = [
+        'tgl_masuk' => 'date',
+        'tgl_keluar' => 'date',
+    ];
+
     public function pasien()
     {
         return $this->belongsTo(Pasien::class);

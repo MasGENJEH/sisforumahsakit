@@ -99,7 +99,7 @@ class Pegawai extends Model
 
     public function dokter()
     {
-        return $this->hasOne(Dokter::class);
+        return $this->hasOne(Dokter::class, 'user_id', 'user_id');
     }
 
     public function pegawaiRuangan()

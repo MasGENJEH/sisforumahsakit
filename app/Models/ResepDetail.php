@@ -18,6 +18,10 @@ class ResepDetail extends Model
         'aturan_pakai',
     ];
 
+    protected $casts = [
+        'jumlah' => 'integer',
+    ];
+
     public function resepObat()
     {
         return $this->belongsTo(ResepObat::class, 'resep_id');

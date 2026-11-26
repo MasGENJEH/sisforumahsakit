@@ -18,6 +18,10 @@ class PegawaiRuangan extends Model
         'tanggal_tugas',
     ];
 
+    protected $casts = [
+        'tanggal_tugas' => 'date',
+    ];
+
     public function pegawai()
     {
         return $this->belongsTo(Pegawai::class);

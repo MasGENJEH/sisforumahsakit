@@ -78,7 +78,7 @@ class User extends Authenticatable
      */
     public function hasRole(string $role): bool
     {
-        return strtolower($this->role) === strtolower($role);
+        return strtolower((string) $this->role) === strtolower($role);
     }
 
     /**
