@@ -14,11 +14,11 @@ class PasienTindakanRepository extends BaseRepository implements PasienTindakanR
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return PasienTindakan::with('antrianDokter', 'dokter')->select($fields)->latest()->orderBy('id')->paginate($perPage);
+        return PasienTindakan::with('antrianDokter.pasien', 'dokter', 'ruangTindakan')->select($fields)->latest()->orderBy('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])
     {
-        return PasienTindakan::with('antrianDokter', 'dokter')->select($fields)->findOrFail($id);
+        return PasienTindakan::with('antrianDokter.pasien', 'dokter', 'ruangTindakan')->select($fields)->findOrFail($id);
     }
 }

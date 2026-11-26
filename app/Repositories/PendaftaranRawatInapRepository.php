@@ -25,6 +25,6 @@ class PendaftaranRawatInapRepository extends BaseRepository implements Pendaftar
 
     public function getById(int $id, array $fields = ['*'])
     {
-        return PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap')->findOrFail($id);
+        return PendaftaranRawatInap::select($fields)->with('pasien', 'ruangRawatInap', 'dokterPj')->findOrFail($id);
     }
 }

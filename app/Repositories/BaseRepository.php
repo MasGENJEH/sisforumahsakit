@@ -21,7 +21,7 @@ abstract class BaseRepository implements RepositoryInterface
 
     public function getAll(array $fields = ['*'], int $perPage = 15)
     {
-        return $this->model->select($fields)->latest()->orderBy('id')->paginate($perPage);
+        return $this->model->select($fields)->latest('id')->paginate($perPage);
     }
 
     public function getById(int $id, array $fields = ['*'])

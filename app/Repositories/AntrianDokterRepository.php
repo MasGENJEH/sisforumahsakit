@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\AntrianDokter;
 use App\Repositories\Interfaces\AntrianDokterRepositoryInterface;
+use Illuminate\Support\Facades\DB;
 
 class AntrianDokterRepository extends BaseRepository implements AntrianDokterRepositoryInterface
 {
@@ -132,34 +133,53 @@ class AntrianDokterRepository extends BaseRepository implements AntrianDokterRep
     {
         $targetDate = $date ?: date('Y-m-d');
         $dokters = \App\Models\Dokter::with('spesialisasi')->get();
+        $dokterIds = $dokters->pluck('id')->all();
+
+        if (empty($dokterIds)) {
+            return [];
+        }
+
+        // Fetch all data in bulk: 3 queries instead of 1 + 3N
+        $dipanggilAktifAll = AntrianDokter::with('pasien')
+            ->whereIn('dokter_id', $dokterIds)
+            ->whereDate('tanggal_kunjungan', $targetDate)
+            ->where('status', 'Dipanggil')
+            ->latest('updated_at')
+            ->get()
+            ->groupBy('dokter_id');
+
+        $menungguAll = AntrianDokter::with('pasien')
+            ->whereIn('dokter_id', $dokterIds)
+            ->whereDate('tanggal_kunjungan', $targetDate)
+            ->where('status', 'Menunggu')
+            ->orderBy('id', 'asc')
+            ->get()
+            ->groupBy('dokter_id');
+
+        $menungguCountAll = AntrianDokter::whereIn('dokter_id', $dokterIds)
+            ->whereDate('tanggal_kunjungan', $targetDate)
+            ->where('status', 'Menunggu')
+            ->groupBy('dokter_id')
+            ->pluck(DB::raw('count(*)'), 'dokter_id');
+
+        $riwayatAll = AntrianDokter::with('pasien')
+            ->whereIn('dokter_id', $dokterIds)
+            ->whereDate('tanggal_kunjungan', $targetDate)
+            ->whereIn('status', ['Diproses', 'Selesai', 'Dilewati'])
+            ->latest('updated_at')
+            ->get()
+            ->groupBy('dokter_id');
 
         $results = [];
         foreach ($dokters as $dokter) {
-            $dipanggilAktif = AntrianDokter::with('pasien')
-                ->where('dokter_id', $dokter->id)
-                ->whereDate('tanggal_kunjungan', $targetDate)
-                ->where('status', 'Dipanggil')
-                ->latest('updated_at')
-                ->first();
-
-            $menungguCount = AntrianDokter::where('dokter_id', $dokter->id)
-                ->whereDate('tanggal_kunjungan', $targetDate)
-                ->where('status', 'Menunggu')
-                ->count();
-
-            $menunggu = AntrianDokter::with('pasien')
-                ->where('dokter_id', $dokter->id)
-                ->whereDate('tanggal_kunjungan', $targetDate)
-                ->where('status', 'Menunggu')
-                ->orderBy('id', 'asc')
-                ->limit(4)
-                ->get();
+            $dokterId = $dokter->id;
 
             $results[] = [
                 'dokter' => $dokter,
-                'dipanggil_aktif' => $dipanggilAktif,
-                'menunggu_count' => $menungguCount,
-                'menunggu' => $menunggu,
+                'dipanggil_aktif' => $dipanggilAktifAll->get($dokterId, collect())->first(),
+                'menunggu_count' => (int) $menungguCountAll->get($dokterId, 0),
+                'menunggu' => $menungguAll->get($dokterId, collect())->take(4),
+                'dipanggil_riwayat' => $riwayatAll->get($dokterId, collect())->take(4),
             ];
         }
 
@@ -168,19 +188,21 @@ class AntrianDokterRepository extends BaseRepository implements AntrianDokterRep
 
     public function callPatient(int $id)
     {
-        $antrian = AntrianDokter::with('dokter.spesialisasi', 'pasien')->findOrFail($id);
+        return DB::transaction(function () use ($id) {
+            $antrian = AntrianDokter::with('dokter.spesialisasi', 'pasien')->findOrFail($id);
 
-        // Transition any existing 'Dipanggil' queue for this doctor today to 'Dilewati'
-        AntrianDokter::where('dokter_id', $antrian->dokter_id)
-            ->whereDate('tanggal_kunjungan', $antrian->tanggal_kunjungan)
-            ->where('id', '!=', $id)
-            ->where('status', 'Dipanggil')
-            ->update(['status' => 'Dilewati']);
+            // Transition any existing 'Dipanggil' queue for this doctor today to 'Dilewati'
+            AntrianDokter::where('dokter_id', $antrian->dokter_id)
+                ->whereDate('tanggal_kunjungan', $antrian->tanggal_kunjungan)
+                ->where('id', '!=', $id)
+                ->where('status', 'Dipanggil')
+                ->update(['status' => 'Dilewati']);
 
-        $antrian->status = 'Dipanggil';
-        $antrian->save();
+            $antrian->status = 'Dipanggil';
+            $antrian->save();
 
-        return $antrian->fresh(['dokter.spesialisasi', 'pasien']);
+            return $antrian->fresh(['dokter.spesialisasi', 'pasien']);
+        });
     }
 
     public function updateStatus(int $id, string $status)

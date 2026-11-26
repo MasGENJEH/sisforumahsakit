@@ -11,9 +11,4 @@ class ObatRepository extends BaseRepository implements ObatRepositoryInterface
     {
         parent::__construct(new Obat());
     }
-
-    public function getAll(array $fields = ['*'], int $perPage = 15)
-    {
-        return Obat::select($fields)->latest()->orderBy('id')->paginate($perPage);
-    }
 }

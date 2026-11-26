@@ -17,6 +17,7 @@ use App\Models\RuangRawatInap;
 use App\Models\RuangTindakan;
 use App\Models\Spesialisasi;
 use App\Models\User;
+use App\Policies\UserPolicy;
 use App\Policies\AntrianApotekPolicy;
 use App\Policies\AntrianDokterPolicy;
 use App\Policies\DokterPolicy;
@@ -31,6 +32,7 @@ use App\Policies\ResepObatPolicy;
 use App\Policies\RuangRawatInapPolicy;
 use App\Policies\RuangTindakanPolicy;
 use App\Policies\SpesialisasiPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -41,6 +43,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
+        User::class => UserPolicy::class,
         Pasien::class => PasienPolicy::class,
         Dokter::class => DokterPolicy::class,
         Obat::class => ObatPolicy::class,
@@ -65,24 +68,28 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         // Define Gates for role-based checks
-        \Illuminate\Support\Facades\Gate::define('isAdmin', function (User $user) {
+        Gate::define('isAdmin', function (User $user) {
             return $user->isAdmin();
         });
 
-        \Illuminate\Support\Facades\Gate::define('isDokter', function (User $user) {
+        Gate::define('isDokter', function (User $user) {
             return $user->hasRole('Dokter');
         });
 
-        \Illuminate\Support\Facades\Gate::define('isApoteker', function (User $user) {
+        Gate::define('isApoteker', function (User $user) {
             return $user->hasRole('Apoteker');
         });
 
-        \Illuminate\Support\Facades\Gate::define('isPerawat', function (User $user) {
+        Gate::define('isPerawat', function (User $user) {
             return $user->hasRole('Perawat');
         });
 
-        \Illuminate\Support\Facades\Gate::define('isAdministrasi', function (User $user) {
+        Gate::define('isAdministrasi', function (User $user) {
             return $user->hasRole('Administrasi');
+        });
+
+        Gate::define('isResepsionis', function (User $user) {
+            return $user->hasRole('Resepsionis');
         });
     }
 }

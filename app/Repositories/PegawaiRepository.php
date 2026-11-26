@@ -11,9 +11,4 @@ class PegawaiRepository extends BaseRepository implements PegawaiRepositoryInter
     {
         parent::__construct(new Pegawai());
     }
-
-    public function getAll(array $fields = ['*'], int $perPage = 15)
-    {
-        return Pegawai::select($fields)->latest()->orderBy('id')->paginate($perPage);
-    }
 }

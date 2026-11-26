@@ -14,7 +14,7 @@ class AntrianApotekRepository extends BaseRepository implements AntrianApotekRep
 
     public function getAll(array $fields = ['*'], int $perPage = 15, array $filters = [])
     {
-        $query = AntrianApotek::with('resepObat', 'pasien', 'pegawai')->select($fields);
+        $query = AntrianApotek::with('resepObat', 'pasien', 'pegawai.user')->select($fields);
 
         if (!empty($filters['status'])) {
             $query->where('status', $filters['status']);
@@ -35,7 +35,7 @@ class AntrianApotekRepository extends BaseRepository implements AntrianApotekRep
 
     public function getById(int $id, array $fields = ['*'])
     {
-        return AntrianApotek::with('resepObat', 'pasien', 'pegawai')->select($fields)->findOrFail($id);
+        return AntrianApotek::with('resepObat', 'pasien', 'pegawai.user')->select($fields)->findOrFail($id);
     }
 
     public function getDisplayApotekData(?string $date = null): array
