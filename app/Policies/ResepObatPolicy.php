@@ -12,7 +12,7 @@ class ResepObatPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -20,7 +20,7 @@ class ResepObatPolicy
      */
     public function view(User $user, ResepObat $resepObat): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -36,7 +36,8 @@ class ResepObatPolicy
      */
     public function update(User $user, ResepObat $resepObat): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Dokter']) &&
+            ($user->isAdmin() || optional($resepObat->antrianDokter)->dokter_id === $user->dokter?->id);
     }
 
     /**

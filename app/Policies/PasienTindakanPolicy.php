@@ -9,12 +9,12 @@ class PasienTindakanPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
 
     public function view(User $user, PasienTindakan $pasienTindakan): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
 
     public function create(User $user): bool

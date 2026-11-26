@@ -7,19 +7,19 @@ class RuangRawatInapPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker', 'Resepsionis']);
     }
     public function view(User $user, RuangRawatInap $ruangRawatInap): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Apoteker', 'Resepsionis']);
     }
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
     public function update(User $user, RuangRawatInap $ruangRawatInap): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
     public function delete(User $user, RuangRawatInap $ruangRawatInap): bool
     {

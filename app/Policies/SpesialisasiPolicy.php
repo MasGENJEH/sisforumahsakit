@@ -7,19 +7,19 @@ class SpesialisasiPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Perawat', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Resepsionis', 'Perawat', 'Apoteker']);
     }
     public function view(User $user, Spesialisasi $spesialisasi): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Perawat', 'Apoteker']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Resepsionis', 'Perawat', 'Apoteker']);
     }
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
     public function update(User $user, Spesialisasi $spesialisasi): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
     public function delete(User $user, Spesialisasi $spesialisasi): bool
     {

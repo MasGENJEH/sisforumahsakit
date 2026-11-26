@@ -12,7 +12,7 @@ class AntrianDokterPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -20,7 +20,7 @@ class AntrianDokterPolicy
      */
     public function view(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -28,7 +28,7 @@ class AntrianDokterPolicy
      */
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis', 'Dokter']);
     }
 
     /**
@@ -36,7 +36,7 @@ class AntrianDokterPolicy
      */
     public function update(User $user, AntrianDokter $antrianDokter): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis', 'Dokter']);
     }
 
     /**

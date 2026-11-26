@@ -12,7 +12,7 @@ class PasienPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -20,7 +20,7 @@ class PasienPolicy
      */
     public function view(User $user, Pasien $pasien): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -28,7 +28,7 @@ class PasienPolicy
      */
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis', 'Dokter']);
     }
 
     /**
@@ -36,7 +36,7 @@ class PasienPolicy
      */
     public function update(User $user, Pasien $pasien): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
 
     /**

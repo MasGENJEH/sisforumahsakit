@@ -7,11 +7,11 @@ class ResepDetailPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
     public function view(User $user, ResepDetail $resepDetail): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
     public function create(User $user): bool
     {
@@ -19,7 +19,8 @@ class ResepDetailPolicy
     }
     public function update(User $user, ResepDetail $resepDetail): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Dokter']) &&
+            ($user->isAdmin() || optional(optional($resepDetail->resepObat)->antrianDokter)->dokter_id === $user->dokter?->id);
     }
     public function delete(User $user, ResepDetail $resepDetail): bool
     {

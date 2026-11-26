@@ -12,7 +12,7 @@ class AntrianApotekPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -20,7 +20,7 @@ class AntrianApotekPolicy
      */
     public function view(User $user, AntrianApotek $antrianApotek): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**

@@ -7,19 +7,19 @@ class RuangTindakanPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
     public function view(User $user, RuangTindakan $ruangTindakan): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
     public function update(User $user, RuangTindakan $ruangTindakan): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
     public function delete(User $user, RuangTindakan $ruangTindakan): bool
     {

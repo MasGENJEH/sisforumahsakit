@@ -7,19 +7,19 @@ class PendaftaranRawatInapPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
     public function view(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi', 'Dokter']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis', 'Dokter']);
     }
     public function update(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
     public function delete(User $user, PendaftaranRawatInap $pendaftaranRawatInap): bool
     {

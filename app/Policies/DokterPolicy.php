@@ -12,7 +12,7 @@ class DokterPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -20,7 +20,7 @@ class DokterPolicy
      */
     public function view(User $user, Dokter $dokter): bool
     {
-        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Apoteker', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -28,7 +28,7 @@ class DokterPolicy
      */
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -36,7 +36,7 @@ class DokterPolicy
      */
     public function update(User $user, Dokter $dokter): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
 
     /**

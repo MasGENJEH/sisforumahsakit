@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\User;
+use App\Models\Pegawai;
 
 class PegawaiPolicy
 {
@@ -11,7 +12,7 @@ class PegawaiPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
 
     /**
@@ -19,7 +20,7 @@ class PegawaiPolicy
      */
     public function view(User $user, Pegawai $model): bool
     {
-        return $user->hasAnyRole(['Admin', 'Administrasi']);
+        return $user->hasAnyRole(['Admin', 'Administrasi', 'Resepsionis']);
     }
 
     /**
