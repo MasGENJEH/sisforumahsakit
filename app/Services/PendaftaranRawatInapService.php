@@ -150,7 +150,7 @@ class PendaftaranRawatInapService extends BaseService implements PendaftaranRawa
      */
     protected function incrementTerisi(int $ruangId): void
     {
-        $ruang = RuangRawatInap::findOrFail($ruangId);
+        $ruang = RuangRawatInap::where('id', $ruangId)->lockForUpdate()->firstOrFail();
 
         if ($ruang->terisi >= $ruang->kapasitas) {
             throw ValidationException::withMessages([
@@ -166,7 +166,7 @@ class PendaftaranRawatInapService extends BaseService implements PendaftaranRawa
      */
     protected function decrementTerisi(int $ruangId): void
     {
-        $ruang = RuangRawatInap::findOrFail($ruangId);
+        $ruang = RuangRawatInap::where('id', $ruangId)->lockForUpdate()->firstOrFail();
 
         if ($ruang->terisi > 0) {
             $ruang->decrement('terisi');

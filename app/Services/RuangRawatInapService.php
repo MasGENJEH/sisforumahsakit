@@ -16,14 +16,9 @@ class RuangRawatInapService extends BaseService implements RuangRawatInapService
         $this->ruangRawatInapRepository = $ruangRawatInapRepository;
     }
 
-    public function getById(int|array $id, array|int $fields = ['*'])
+    public function getById(int $id, array $fields = ['*'])
     {
-        if (is_array($id)) {
-            // Supported legacy signature: getById(array $fields, int $id)
-            return $this->ruangRawatInapRepository->getById((int) $fields, $id);
-        }
-
-        return $this->ruangRawatInapRepository->getById((int) $id, is_array($fields) ? $fields : ['*']);
+        return $this->ruangRawatInapRepository->getById((int) $id, $fields);
     }
 
     public function create(array $data)
@@ -34,14 +29,9 @@ class RuangRawatInapService extends BaseService implements RuangRawatInapService
         return $this->ruangRawatInapRepository->create($data);
     }
 
-    public function update(int|array $id, array|int $data = [])
+    public function update(int $id, array $data)
     {
-        if (is_array($id)) {
-            // Supported legacy signature: update(array $data, int $id)
-            return $this->ruangRawatInapRepository->update((int) $data, $id);
-        }
-
-        return $this->ruangRawatInapRepository->update((int) $id, is_array($data) ? $data : []);
+        return $this->ruangRawatInapRepository->update((int) $id, $data);
     }
 
     public function getSummaryByKelas()

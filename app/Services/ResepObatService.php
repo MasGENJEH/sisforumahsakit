@@ -48,9 +48,6 @@ class ResepObatService extends BaseService implements ResepObatServiceInterface
                         'jumlah' => $item['jumlah'],
                         'aturan_pakai' => $item['aturan_pakai'],
                     ]);
-
-                    // Kurangi stok obat sesuai jumlah yang diresepkan
-                    Obat::where('id', $item['obat_id'])->decrement('stok', $item['jumlah']);
                 }
             }
 
@@ -86,12 +83,6 @@ class ResepObatService extends BaseService implements ResepObatServiceInterface
 
             // Jika items dikirim, sinkronisasi / ganti detail resep
             if (isset($data['items']) && is_array($data['items'])) {
-                // Kembalikan stok obat dari detail lama sebelum dihapus
-                $existingDetails = $resepObat->resepDetails()->with('obat')->get();
-                foreach ($existingDetails as $detail) {
-                    Obat::where('id', $detail->obat_id)->increment('stok', $detail->jumlah);
-                }
-
                 $resepObat->resepDetails()->delete();
                 foreach ($data['items'] as $item) {
                     $resepObat->resepDetails()->create([
@@ -99,9 +90,6 @@ class ResepObatService extends BaseService implements ResepObatServiceInterface
                         'jumlah' => $item['jumlah'],
                         'aturan_pakai' => $item['aturan_pakai'],
                     ]);
-
-                    // Kurangi stok obat sesuai jumlah yang diresepkan
-                    Obat::where('id', $item['obat_id'])->decrement('stok', $item['jumlah']);
                 }
             }
 
