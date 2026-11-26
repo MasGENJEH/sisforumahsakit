@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ChevronLeft, Plus, Trash2, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { StatusBadge } from '@/components/shared/StatusBadge';
+import { SearchableSelect } from '@/components/shared/SearchableSelect';
 import { formatDate } from '@/lib/utils';
 import type { BreadcrumbItem } from '@/types';
 
@@ -147,9 +148,30 @@ export default function AntrianDokterDetail({ id }: Props) {
 
   const loadObat = useCallback(async () => {
     try {
-      const r = await fetch('/api/obat');
+      const r = await fetch('/api/obat?per_page=500', {
+        headers: { Accept: 'application/json' },
+      });
+      if (!r.ok) return;
       const res = await r.json();
-      setObatList(res.data ?? []);
+      const firstPage = Array.isArray(res.data) ? res.data : [];
+      const lastPage = Number(res.meta?.last_page ?? 1);
+
+      if (lastPage <= 1) {
+        setObatList(firstPage);
+        return;
+      }
+
+      const restPages = await Promise.all(
+        Array.from({ length: lastPage - 1 }, (_, idx) =>
+          fetch(`/api/obat?per_page=500&page=${idx + 2}`, {
+            headers: { Accept: 'application/json' },
+          })
+            .then((resp) => (resp.ok ? resp.json() : { data: [] }))
+            .then((json) => (Array.isArray(json.data) ? json.data : [])),
+        ),
+      );
+
+      setObatList([...firstPage, ...restPages.flat()]);
     } catch {
       //
     }
@@ -526,19 +548,18 @@ export default function AntrianDokterDetail({ id }: Props) {
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                       <div className="sm:col-span-5">
-                        <select
+                        <SearchableSelect
                           value={selectedObatId}
-                          onChange={(e) => setSelectedObatId(e.target.value)}
-                          className="w-full border border-border rounded px-3 py-1.5 text-sm bg-card text-foreground"
+                          onChange={(val) => setSelectedObatId(val)}
+                          placeholder="Pilih Obat..."
+                          searchPlaceholder="Ketik nama atau kode obat..."
+                          options={obatList.map((ob) => ({
+                            value: ob.id,
+                            label: ob.nama_obat,
+                            sublabel: `${ob.kode_obat} · Stok: ${ob.stok}`,
+                          }))}
                           required
-                        >
-                          <option value="">Pilih Obat...</option>
-                          {obatList.map((ob) => (
-                            <option key={ob.id} value={ob.id}>
-                              {ob.nama_obat} (Stok: {ob.stok})
-                            </option>
-                          ))}
-                        </select>
+                        />
                       </div>
                       <div className="sm:col-span-2">
                         <Input

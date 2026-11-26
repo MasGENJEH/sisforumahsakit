@@ -24,7 +24,7 @@ class RuangRawatInap extends Model
     protected $casts = [
         'kapasitas' => 'integer',
         'terisi' => 'integer',
-        'tarif_per_hari' => 'decimal',
+        'tarif_per_hari' => 'decimal:2',
     ];
 
     public function pendaftaranRawatInap()

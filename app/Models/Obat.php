@@ -22,7 +22,7 @@ class Obat extends Model
 
     protected $casts = [
         'stok' => 'integer',
-        'harga' => 'decimal',
+        'harga' => 'decimal:2',
     ];
 
     public function resepDetail()

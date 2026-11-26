@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\Api\AntrianApotekController;
 use App\Http\Controllers\Api\AntrianDokterController;
-use App\Http\Controllers\Api\CsrfCookieController;
 use App\Http\Controllers\Api\DashboardDokterController;
 use App\Http\Controllers\Api\DisplayController;
 use App\Http\Controllers\Api\DokterController;
@@ -40,18 +39,20 @@ Route::middleware(['web', 'role:Dokter,Admin'])->group(function () {
     Route::patch('antrian-dokter/{id}/selesai', [DashboardDokterController::class, 'selesai']);
 });
 
-Route::apiResource('pasien', PasienController::class);
-Route::apiResource('dokter', DokterController::class);
-Route::apiResource('pegawai', PegawaiController::class);
-Route::apiResource('obat', ObatController::class);
-Route::apiResource('antrian-dokter', AntrianDokterController::class);
-Route::apiResource('spesialisasi', SpesialisasiController::class);
-Route::get('ruang-rawat-inap/summary', [RuangRawatInapController::class, 'summary']);
-Route::apiResource('ruang-rawat-inap', RuangRawatInapController::class);
-Route::apiResource('pasien-tindakan', PasienTindakanController::class);
-Route::apiResource('ruang-tindakan', RuangTindakanController::class);
-Route::apiResource('pegawai-ruangan', PegawaiRuanganController::class);
-Route::apiResource('resep-obat', ResepObatController::class);
-Route::apiResource('resep-detail', ResepDetailController::class);
-Route::apiResource('antrian-apotek', AntrianApotekController::class);
-Route::apiResource('pendaftaran-rawat-inap', PendaftaranRawatInapController::class);
+Route::middleware('web')->group(function () {
+    Route::apiResource('pasien', PasienController::class);
+    Route::apiResource('dokter', DokterController::class);
+    Route::apiResource('pegawai', PegawaiController::class);
+    Route::apiResource('obat', ObatController::class);
+    Route::apiResource('antrian-dokter', AntrianDokterController::class);
+    Route::apiResource('spesialisasi', SpesialisasiController::class);
+    Route::get('ruang-rawat-inap/summary', [RuangRawatInapController::class, 'summary']);
+    Route::apiResource('ruang-rawat-inap', RuangRawatInapController::class);
+    Route::apiResource('pasien-tindakan', PasienTindakanController::class);
+    Route::apiResource('ruang-tindakan', RuangTindakanController::class);
+    Route::apiResource('pegawai-ruangan', PegawaiRuanganController::class);
+    Route::apiResource('resep-obat', ResepObatController::class);
+    Route::apiResource('resep-detail', ResepDetailController::class);
+    Route::apiResource('antrian-apotek', AntrianApotekController::class);
+    Route::apiResource('pendaftaran-rawat-inap', PendaftaranRawatInapController::class);
+});

@@ -9,8 +9,12 @@ class UserPolicy
     /**
      * Determine whether the user can view any models.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
+        if (!$user) {
+            return false;
+        }
+
         return $user->isAdmin();
     }
 

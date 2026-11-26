@@ -5,8 +5,12 @@ use App\Models\User;
 
 class PegawaiRuanganPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
+        if (!$user) {
+            return false;
+        }
+
         return $user->hasAnyRole(['Admin', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
     public function view(User $user, PegawaiRuangan $pegawaiRuangan): bool

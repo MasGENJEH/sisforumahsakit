@@ -5,8 +5,12 @@ use App\Models\User;
 
 class SpesialisasiPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
+        if (!$user) {
+            return false;
+        }
+
         return $user->hasAnyRole(['Admin', 'Dokter', 'Administrasi', 'Resepsionis', 'Perawat', 'Apoteker']);
     }
     public function view(User $user, Spesialisasi $spesialisasi): bool

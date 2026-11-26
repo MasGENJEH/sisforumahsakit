@@ -8,6 +8,7 @@ use App\Http\Resources\ObatResource;
 use App\Models\Obat;
 use App\Services\Interfaces\ObatServiceInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class ObatController extends Controller
 {
@@ -21,12 +22,13 @@ class ObatController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->authorize('viewAny', Obat::class);
 
         $fields = ['*'];
-        $obats = $this->obatService->getAll($fields, 20);
+        $perPage = max(1, min((int) $request->query('per_page', 20), 1000));
+        $obats = $this->obatService->getAll($fields, $perPage);
 
         return ObatResource::collection($obats);
     }

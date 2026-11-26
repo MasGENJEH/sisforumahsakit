@@ -7,8 +7,12 @@ use App\Models\User;
 
 class PasienTindakanPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
+        if (!$user) {
+            return false;
+        }
+
         return $user->hasAnyRole(['Admin', 'Dokter', 'Perawat', 'Administrasi', 'Resepsionis']);
     }
 
