@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import AppLayout from '@/layouts/app-layout';
-import { Head, router } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -209,7 +209,7 @@ export default function AntrianDokterDetail({ id }: Props) {
       if (res.ok) {
         const json = await res.json();
         const updated: AntrianDokter = json.data ?? json;
-        setAntrian((prev) => (prev ? { ...prev, ...updated, status: updated.status ?? (status as any) } : updated));
+        setAntrian((prev) => (prev ? { ...prev, ...updated, status: updated.status ?? (status as 'Menunggu' | 'Dipanggil' | 'Selesai' | 'Batal') } : updated));
         setStatus(updated.status ?? status);
         setDiagnosa(updated.diagnosa ?? diagnosa);
         setNotification({ type: 'success', message: 'Hasil pemeriksaan dan status berhasil diperbarui.' });

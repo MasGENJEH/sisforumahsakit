@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { Eye, FileText } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import { Pagination } from '@/components/shared/Pagination';
 import { formatDate } from '@/lib/utils';
 import type { BreadcrumbItem } from '@/types';

@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, Calendar } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { Pagination } from '@/components/shared/Pagination';
 import { ConfirmModal } from '@/components/shared/ConfirmModal';
 import { formatDate } from '@/lib/utils';
@@ -46,7 +46,6 @@ const SHIFT_STYLE: Record<string, string> = {
 };
 
 export default function PegawaiRuanganIndex() {
-  const today = new Date().toISOString().split('T')[0];
   const [data, setData] = useState<PegawaiRuangan[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({ current_page: 1, last_page: 1, per_page: 10, total: 0 });
   const [loading, setLoading] = useState(true);

@@ -26,6 +26,7 @@ interface RuangRawatInap {
 interface Dokter {
   id: number;
   nama: string;
+  spesialisasi?: { nama_spesialisasi?: string };
 }
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -157,9 +158,9 @@ export default function RawatInapTambah() {
               placeholder="Pilih Pasien..."
               searchPlaceholder="Ketik nama, no RM, atau NIK pasien..."
               fetchUrl="/api/pasien"
-              formatOption={(p: any) => ({
-                value: p.id,
-                label: p.nama,
+              formatOption={(p: Record<string, unknown>) => ({
+                value: p.id as string | number,
+                label: (p.nama ?? '') as string,
                 sublabel: p.no_rm ? `RM: ${p.no_rm}` : undefined,
               })}
               options={pasienList.map((p) => ({
@@ -207,10 +208,10 @@ export default function RawatInapTambah() {
               placeholder="Pilih Dokter DPJP..."
               searchPlaceholder="Ketik nama dokter atau spesialisasi..."
               fetchUrl="/api/dokter"
-              formatOption={(d: any) => ({
-                value: d.id,
-                label: d.nama,
-                sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+              formatOption={(d: Record<string, unknown>) => ({
+                value: d.id as string | number,
+                label: (d.nama ?? '') as string,
+                sublabel: (d.spesialisasi as { nama_spesialisasi?: string } | undefined)?.nama_spesialisasi ?? undefined,
               })}
               options={dokterList.map((d) => ({
                 value: d.id,

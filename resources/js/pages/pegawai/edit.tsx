@@ -74,7 +74,7 @@ export default function PegawaiEdit({ id, pegawai: initialData }: Props) {
     setErrors({});
     const csrfToken = (document.querySelector('meta[name=csrf-token]') as HTMLMetaElement)?.content ?? '';
     try {
-      const payload: Record<string, any> = {
+      const payload: Record<string, string> = {
         nip: form.nip,
         nama: form.nama,
         jabatan: form.jabatan,

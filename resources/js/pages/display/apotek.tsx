@@ -40,7 +40,6 @@ interface DisplayApotekData {
 
 export default function DisplayApotek() {
   const [data, setData] = useState<DisplayApotekData | null>(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -109,8 +108,7 @@ export default function DisplayApotek() {
       })
       .catch((err) => {
         setError(err.message || 'Koneksi terputus. Mencoba menghubungkan kembali...');
-      })
-      .finally(() => setLoading(false));
+      });
   }, [playCallChime]);
 
   // Polling every 5 seconds

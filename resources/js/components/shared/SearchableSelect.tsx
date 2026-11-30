@@ -15,7 +15,7 @@ interface SearchableSelectProps {
     searchPlaceholder?: string;
     options?: SearchableOption[];
     fetchUrl?: string;
-    formatOption?: (item: any) => SearchableOption;
+    formatOption?: (item: Record<string, unknown>) => SearchableOption;
     error?: string;
     required?: boolean;
     disabled?: boolean;
@@ -82,6 +82,7 @@ export function SearchableSelect({
                 })
                 .catch(() => {});
         }
+// eslint-disable-next-line react-hooks/exhaustive-deps
     }, [value, options, fetchUrl, formatOption]);
 
     // Search query with debounce
@@ -120,12 +121,12 @@ export function SearchableSelect({
                         setOptions(list.map(formatOption));
                     } else {
                         setOptions(
-                            list.map((item: any) => ({
-                                value: item.id,
-                                label: item.nama ?? item.nama_ruangan ?? item.title ?? String(item.id),
+                            list.map((item: Record<string, unknown>) => ({
+                                value: item.id as string | number,
+                                label: (item.nama ?? item.nama_ruangan ?? item.title ?? String(item.id)) as string,
                                 sublabel: item.no_rm
                                     ? `RM: ${item.no_rm}`
-                                    : item.spesialisasi?.nama_spesialisasi ?? undefined,
+                                    : (item.spesialisasi as { nama_spesialisasi?: string } | undefined)?.nama_spesialisasi ?? undefined,
                             })),
                         );
                     }

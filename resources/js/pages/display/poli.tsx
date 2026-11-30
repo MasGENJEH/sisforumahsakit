@@ -62,7 +62,6 @@ interface Props {
 export default function DisplayPoli({ dokterId }: Props) {
   const [data, setData] = useState<SinglePoliData | null>(null);
   const [multiData, setMultiData] = useState<MultiPoliItem[] | null>(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -111,9 +110,9 @@ export default function DisplayPoli({ dokterId }: Props) {
   const putarChime = useCallback((url: string): Promise<void> => {
     return new Promise((resolve) => {
       const audio = new Audio(url);
-      audio.onended = resolve;
-      audio.onerror = resolve;
-      audio.play().catch(resolve);
+      audio.onended = () => resolve();
+      audio.onerror = () => resolve();
+      audio.play().catch(() => resolve());
     });
   }, []);
 
@@ -130,8 +129,8 @@ export default function DisplayPoli({ dokterId }: Props) {
       utterance.rate = 0.95;
       utterance.pitch = 1;
       utterance.volume = 1;
-      utterance.onend = resolve;
-      utterance.onerror = resolve;
+      utterance.onend = () => resolve();
+      utterance.onerror = () => resolve();
       window.speechSynthesis.speak(utterance);
     });
   }, []);
@@ -200,8 +199,7 @@ export default function DisplayPoli({ dokterId }: Props) {
       })
       .catch((err) => {
         setError(err.message || 'Koneksi terputus. Mencoba menghubungkan kembali...');
-      })
-      .finally(() => setLoading(false));
+      });
   }, [dokterId, panggilAntrianSuara]);
 
   // Polling every 5 seconds

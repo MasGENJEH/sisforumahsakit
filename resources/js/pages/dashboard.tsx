@@ -9,9 +9,7 @@ import {
   Activity,
   Bed,
   ArrowRight,
-  UserCheck,
   Calendar,
-  AlertCircle,
 } from 'lucide-react';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { formatDate } from '@/lib/utils';
@@ -75,7 +73,7 @@ export default function Dashboard() {
       .then((r) => r.json())
       .then((json) => {
         const list = json.data ?? [];
-        const active = list.filter((a: any) => a.status !== 'Selesai');
+        const active = list.filter((a: { status?: string }) => a.status !== 'Selesai');
         setAntrianApotekCount(active.length);
       })
       .catch(() => setAntrianApotekCount(null));
@@ -95,7 +93,7 @@ export default function Dashboard() {
       .then((json) => {
         const list = json.data ?? [];
         const emptyBeds = list.reduce(
-          (acc: number, r: any) => acc + Math.max(0, Number(r.kapasitas) - Number(r.terisi)),
+          (acc: number, r: { kapasitas?: number | string; terisi?: number | string }) => acc + Math.max(0, Number(r.kapasitas) - Number(r.terisi)),
           0
         );
         setBedTersedia(emptyBeds);

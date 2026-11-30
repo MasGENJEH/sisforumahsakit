@@ -45,14 +45,12 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function RawatInapDetailView({ id }: Props) {
-  const [loading, setLoading] = useState(true);
   const [data, setData] = useState<RawatInapDetail | null>(null);
   const [status, setStatus] = useState<string>('Dirawat');
   const [submitting, setSubmitting] = useState(false);
   const [notification, setNotification] = useState<string | null>(null);
 
   useEffect(() => {
-    setLoading(true);
     fetch(`/api/pendaftaran-rawat-inap/${id}`)
       .then((r) => r.json())
       .then((res) => {
@@ -60,8 +58,7 @@ export default function RawatInapDetailView({ id }: Props) {
         setData(item);
         if (item.status) setStatus(item.status);
       })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .catch(() => {});
   }, [id]);
 
   const handleUpdateStatus = async () => {

@@ -74,8 +74,8 @@ export default function AntrianDokterTambah() {
     let dokterId: number | null = null;
 
     // Jika relasi dokter tersedia di data auth (users.dokter)
-    if (currentUser && (currentUser as any)?.dokter?.id) {
-      dokterId = (currentUser as any).dokter.id;
+    if (currentUser && (currentUser as { dokter?: { id: number } }).dokter?.id) {
+      dokterId = (currentUser as { dokter?: { id: number } }).dokter!.id;
     } else if (currentUser?.pegawai_id && dokterList.length > 0) {
       // Cocokkan pegawai_id user login dengan dokter.pegawai_id
       const matched = dokterList.find((d) => d.pegawai_id === currentUser.pegawai_id);
@@ -189,9 +189,9 @@ export default function AntrianDokterTambah() {
               placeholder="Pilih Pasien..."
               searchPlaceholder="Ketik nama, no RM, atau NIK pasien..."
               fetchUrl="/api/pasien"
-              formatOption={(p: any) => ({
-                value: p.id,
-                label: p.nama,
+              formatOption={(p: Record<string, unknown>) => ({
+                value: p.id as string | number,
+                label: (p.nama ?? '') as string,
                 sublabel: p.no_rm ? `RM: ${p.no_rm}` : undefined,
               })}
               options={pasienList.map((p) => ({
@@ -242,10 +242,10 @@ export default function AntrianDokterTambah() {
                   placeholder="Pilih Dokter Tujuan..."
                   searchPlaceholder="Ketik nama dokter atau spesialisasi..."
                   fetchUrl="/api/dokter"
-                  formatOption={(d: any) => ({
-                    value: d.id,
-                    label: d.nama,
-                    sublabel: d.spesialisasi?.nama_spesialisasi ?? undefined,
+                  formatOption={(d: Record<string, unknown>) => ({
+                    value: d.id as string | number,
+                    label: (d.nama ?? '') as string,
+                    sublabel: (d.spesialisasi as { nama_spesialisasi?: string } | undefined)?.nama_spesialisasi ?? undefined,
                   })}
                   options={dokterList.map((d) => ({
                     value: d.id,

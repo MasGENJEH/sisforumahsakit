@@ -1,4 +1,3 @@
-import { NavFooter } from '@/components/nav-footer';
 import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
@@ -22,7 +21,6 @@ import {
     CalendarCheck,
     ClipboardList,
     FileText,
-    HeartPulse,
     LayoutDashboard,
     Monitor,
     Pill,
@@ -52,7 +50,7 @@ const navGroups: NavGroup[] = [
                 title: 'Panggil Pasien',
                 url: '/dashboard-dokter',
                 icon: Stethoscope,
-                roles: ['dokter', 'admin'],
+                roles: ['dokter'],
             },
             {
                 title: 'Antrian Dokter',

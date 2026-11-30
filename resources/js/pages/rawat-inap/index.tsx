@@ -39,7 +39,6 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function RawatInapIndex() {
   const [data, setData] = useState<RawatInapItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
 
@@ -54,7 +53,6 @@ export default function RawatInapIndex() {
 
   const fetchData = useCallback(() => {
     setLoading(true);
-    setError(null);
     const params = new URLSearchParams();
     if (statusFilter) params.set('status', statusFilter);
     params.set('page', String(page));
@@ -77,9 +75,8 @@ export default function RawatInapIndex() {
           });
         }
       })
-      .catch((err) => {
+      .catch(() => {
         setData([]);
-        setError(err instanceof Error ? err.message : 'Gagal memuat data pendaftaran rawat inap.');
       })
       .finally(() => setLoading(false));
   }, [statusFilter, page]);

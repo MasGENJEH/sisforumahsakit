@@ -7,12 +7,6 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { AlertCircle, CheckCircle2, ChevronLeft } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
-interface Pegawai {
-    id: number;
-    nama: string;
-    jabatan: string;
-}
-
 interface ResepDetail {
     id: number;
     obat_id: number;

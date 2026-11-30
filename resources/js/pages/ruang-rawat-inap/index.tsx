@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
 import { Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { Plus, Pencil, Trash2, Bed, AlertCircle } from 'lucide-react';
+import { Plus, Pencil, Trash2, Bed } from 'lucide-react';
 import { Pagination } from '@/components/shared/Pagination';
 import { ConfirmModal } from '@/components/shared/ConfirmModal';
 import { formatRupiah } from '@/lib/utils';

@@ -12,9 +12,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#6C3428",
-        secondary: "#BA704F",
-        accent: "#DFA878",
+        primary: "#0F766E",    // teal-700 - Medis sesuai PRD
+        secondary: "#F8FAFC",  // slate-50 - Background
+        accent: "#EF4444",     // red-500 - Status kritis/batalkan
         light: "#CEE6F3",
       },
     },

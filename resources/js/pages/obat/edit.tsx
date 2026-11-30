@@ -138,9 +138,10 @@ export default function ObatEdit({ id, obat: initialData }: Props) {
         <form onSubmit={handleSubmit} className="bg-card border border-border rounded-lg shadow-xs p-6 space-y-5">
           <div>
             <label className="block text-sm font-medium text-foreground/90 mb-1">
-              Kode Obat <span className="text-red-500">*</span>
+              Kode Obat 
             </label>
             <Input
+            disabled
               value={form.kode_obat}
               onChange={setField('kode_obat')}
               placeholder="Contoh: OBT-001"
