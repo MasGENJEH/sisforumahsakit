@@ -1,0 +1,419 @@
+[
+  {
+    "command": "frame.create",
+    "params": {
+      "name": "Login Page - Desktop (1920x1080)",
+      "width": 1920,
+      "height": 1080,
+      "x": 0,
+      "y": 0,
+      "props": {
+        "fills": [{"type": "solid", "color": "#F8F9FA"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Left Brand Panel",
+      "width": 960,
+      "height": 1080,
+      "x": 0,
+      "y": 0,
+      "props": {
+        "fills": [{"type": "solid", "color": "#1E3A8A"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Cart Handle",
+      "width": 70,
+      "height": 10,
+      "x": 405,
+      "y": 270,
+      "props": {
+        "fills": [{"type": "solid", "color": "#FFFFFF"}],
+        "cornerRadius": 5
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Cart Basket",
+      "width": 130,
+      "height": 95,
+      "x": 385,
+      "y": 285,
+      "props": {
+        "fills": [{"type": "solid", "color": "#FFFFFF"}],
+        "cornerRadius": [4, 4, 12, 12]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Cart Basket Inner",
+      "width": 110,
+      "height": 75,
+      "x": 395,
+      "y": 295,
+      "props": {
+        "fills": [{"type": "solid", "color": "#1E3A8A"}],
+        "cornerRadius": [2, 2, 8, 8]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "ellipse",
+      "name": "Cart Wheel Left",
+      "width": 26,
+      "height": 26,
+      "x": 400,
+      "y": 385,
+      "props": {
+        "fills": [{"type": "solid", "color": "#FFFFFF"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "ellipse",
+      "name": "Cart Wheel Right",
+      "width": 26,
+      "height": 26,
+      "x": 475,
+      "y": 385,
+      "props": {
+        "fills": [{"type": "solid", "color": "#FFFFFF"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Draken Grocery Store",
+      "x": 100,
+      "y": 440,
+      "width": 760,
+      "props": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "fills": [{"type": "solid", "color": "#FFFFFF"}],
+        "textAlign": "center"
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Fresh groceries delivered to your doorstep",
+      "x": 100,
+      "y": 520,
+      "width": 760,
+      "props": {
+        "fontSize": 22,
+        "fills": [{"type": "solid", "color": "#BFDBFE"}],
+        "textAlign": "center"
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Quality products • Fast delivery • Best prices",
+      "x": 100,
+      "y": 570,
+      "width": 760,
+      "props": {
+        "fontSize": 16,
+        "fills": [{"type": "solid", "color": "#93C5FD"}],
+        "textAlign": "center"
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Form Card",
+      "width": 560,
+      "height": 720,
+      "x": 1100,
+      "y": 180,
+      "props": {
+        "fills": [{"type": "solid", "color": "#FFFFFF"}],
+        "cornerRadius": 24,
+        "effects": [{"type": "dropShadow", "color": "#00000020", "offset": [0, 8], "radius": 32}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Welcome Back!",
+      "x": 1140,
+      "y": 240,
+      "props": {
+        "fontSize": 36,
+        "fontWeight": 700,
+        "fills": [{"type": "solid", "color": "#1E3A8A"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Sign in to your account to continue shopping",
+      "x": 1140,
+      "y": 290,
+      "props": {
+        "fontSize": 16,
+        "fills": [{"type": "solid", "color": "#6B7280"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Email",
+      "x": 1140,
+      "y": 360,
+      "props": {
+        "fontSize": 14,
+        "fontWeight": 600,
+        "fills": [{"type": "solid", "color": "#374151"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Email Input",
+      "width": 480,
+      "height": 56,
+      "x": 1140,
+      "y": 390,
+      "props": {
+        "fills": [{"type": "solid", "color": "#F9FAFB"}],
+        "strokes": [{"type": "solid", "color": "#E5E7EB"}],
+        "strokeWeight": 1,
+        "cornerRadius": 12
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "you@example.com",
+      "x": 1160,
+      "y": 408,
+      "props": {
+        "fontSize": 16,
+        "fills": [{"type": "solid", "color": "#9CA3AF"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Password",
+      "x": 1140,
+      "y": 470,
+      "props": {
+        "fontSize": 14,
+        "fontWeight": 600,
+        "fills": [{"type": "solid", "color": "#374151"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Password Input",
+      "width": 480,
+      "height": 56,
+      "x": 1140,
+      "y": 500,
+      "props": {
+        "fills": [{"type": "solid", "color": "#F9FAFB"}],
+        "strokes": [{"type": "solid", "color": "#E5E7EB"}],
+        "strokeWeight": 1,
+        "cornerRadius": 12
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "••••••••",
+      "x": 1160,
+      "y": 518,
+      "props": {
+        "fontSize": 16,
+        "fills": [{"type": "solid", "color": "#9CA3AF"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Remember Me Checkbox",
+      "width": 20,
+      "height": 20,
+      "x": 1140,
+      "y": 578,
+      "props": {
+        "fills": [{"type": "solid", "color": "#FFFFFF"}],
+        "strokes": [{"type": "solid", "color": "#D1D5DB"}],
+        "strokeWeight": 1.5,
+        "cornerRadius": 5
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Remember me",
+      "x": 1168,
+      "y": 578,
+      "props": {
+        "fontSize": 14,
+        "fills": [{"type": "solid", "color": "#374151"}]
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Forgot Password?",
+      "x": 1140,
+      "y": 575,
+      "width": 480,
+      "props": {
+        "fontSize": 14,
+        "fontWeight": 600,
+        "fills": [{"type": "solid", "color": "#1E3A8A"}],
+        "textAlign": "right"
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Login Button",
+      "width": 480,
+      "height": 56,
+      "x": 1140,
+      "y": 620,
+      "props": {
+        "fills": [{"type": "solid", "color": "#1E3A8A"}],
+        "cornerRadius": 12
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Sign In",
+      "x": 1140,
+      "y": 638,
+      "width": 480,
+      "props": {
+        "fontSize": 16,
+        "fontWeight": 600,
+        "fills": [{"type": "solid", "color": "#FFFFFF"}],
+        "textAlign": "center"
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Or continue with",
+      "x": 1140,
+      "y": 700,
+      "width": 480,
+      "props": {
+        "fontSize": 14,
+        "fills": [{"type": "solid", "color": "#6B7280"}],
+        "textAlign": "center"
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "rectangle",
+      "name": "Google Button",
+      "width": 480,
+      "height": 56,
+      "x": 1140,
+      "y": 735,
+      "props": {
+        "fills": [{"type": "solid", "color": "#FFFFFF"}],
+        "strokes": [{"type": "solid", "color": "#E5E7EB"}],
+        "strokeWeight": 1,
+        "cornerRadius": 12
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "G  Continue with Google",
+      "x": 1140,
+      "y": 753,
+      "width": 480,
+      "props": {
+        "fontSize": 16,
+        "fontWeight": 500,
+        "fills": [{"type": "solid", "color": "#374151"}],
+        "textAlign": "center"
+      }
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "text",
+      "text": "Don't have an account? Sign Up",
+      "x": 1140,
+      "y": 850,
+      "width": 480,
+      "props": {
+        "fontSize": 14,
+        "fills": [{"type": "solid", "color": "#6B7280"}],
+        "textAlign": "center"
+      }
+    }
+  }
+]

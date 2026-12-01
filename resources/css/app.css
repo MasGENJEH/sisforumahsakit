@@ -7,6 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 @custom-variant neon (&:is(.neon *));
 @custom-variant custom (&:is(.custom *));
+@custom-variant colorful (&:is(.colorful *));
 
 @theme {
     --font-sans:
@@ -258,6 +259,73 @@
     --sidebar-accent-foreground: hsl(203, 60%, 88%);
     --sidebar-border: hsl(14, 36%, 36%);
     --sidebar-ring: hsl(18, 44%, 60%);
+}
+
+.colorful {
+    /* Base canvas - Purple-tinted white */
+    --background: hsl(300, 100%, 99%);
+    --foreground: hsl(302, 63%, 11%);
+
+    /* Cards & Elevated Containers */
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(302, 63%, 11%);
+    --popover: hsl(0, 0%, 100%);
+    --popover-foreground: hsl(302, 63%, 11%);
+
+    /* Primary Brand - Deep Magenta (#640D5F) */
+    --primary: hsl(304, 81%, 22%);
+    --primary-foreground: hsl(0, 0%, 100%);
+
+    /* Secondary - Soft Purple (#C084FC) */
+    --secondary: hsl(270, 95%, 75%);
+    --secondary-foreground: hsl(302, 63%, 11%);
+    --muted: hsl(270, 100%, 98%);
+    --muted-foreground: hsl(302, 30%, 46%);
+
+    /* Accent - Hot Pink (#D91656) */
+    --accent: hsl(338, 85%, 48%);
+    --accent-foreground: hsl(0, 0%, 100%);
+
+    /* Destructive */
+    --destructive: hsl(0, 72%, 51%);
+    --destructive-foreground: hsl(0, 0%, 100%);
+
+    /* Form Borders - Soft Lavender (#E9D5F2) */
+    --border: hsl(291, 61%, 89%);
+    --input: hsl(291, 61%, 89%);
+    --ring: hsl(338, 85%, 48%);
+
+    /* Chart Colors - Colorful palette */
+    --chart-1: hsl(304, 81%, 22%);
+    --chart-2: hsl(338, 85%, 48%);
+    --chart-3: hsl(270, 95%, 75%);
+    --chart-4: hsl(48, 97%, 64%);
+    --chart-5: hsl(160, 84%, 39%);
+
+    /* Sidebar Navigation - Deep Magenta background */
+    --sidebar-background: hsl(304, 81%, 22%);
+    --sidebar-foreground: hsl(291, 61%, 89%);
+    --sidebar-primary: hsl(338, 85%, 48%);
+    --sidebar-primary-foreground: hsl(0, 0%, 100%);
+    --sidebar-accent: hsl(304, 65%, 32%);
+    --sidebar-accent-foreground: hsl(0, 0%, 100%);
+    --sidebar-border: hsl(302, 60%, 23%);
+    --sidebar-ring: hsl(338, 85%, 48%);
+
+    /* Colorful-specific accent colors */
+    --colorful-yellow: hsl(48, 97%, 64%);
+    --colorful-purple-light: hsl(270, 95%, 75%);
+    --colorful-pink-soft: hsl(338, 85%, 60%);
+}
+
+@utility colorful-glow {
+    box-shadow:
+        0 0 8px color-mix(in oklab, hsl(338, 85%, 48%) 50%, transparent),
+        0 0 20px color-mix(in oklab, hsl(304, 81%, 22%) 25%, transparent);
+}
+
+@utility colorful-text-glow {
+    text-shadow: 0 0 12px color-mix(in oklab, hsl(338, 85%, 48%) 40%, transparent);
 }
 
 @utility neon-glow {

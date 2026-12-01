@@ -1,6 +1,6 @@
 import { Appearance, useAppearance } from '@/hooks/use-appearance';
 import { cn } from '@/lib/utils';
-import { LucideIcon, Monitor, Moon, Sparkles, Sun, SunMedium } from 'lucide-react';
+import { LucideIcon, Monitor, Moon, Palette, Sparkles, Sun, SunMedium } from 'lucide-react';
 import { HTMLAttributes } from 'react';
 
 export default function AppearanceToggleTab({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -10,6 +10,7 @@ export default function AppearanceToggleTab({ className = '', ...props }: HTMLAt
         { value: 'light', icon: Sun, label: 'Light' },
         { value: 'dark', icon: Moon, label: 'Dark' },
         { value: 'neon', icon: Sparkles, label: 'Neon' },
+        { value: 'colorful', icon: Palette, label: 'Colorful' },
         { value: 'custom', icon: SunMedium, label: 'Summer' },
         { value: 'system', icon: Monitor, label: 'System' },
     ];

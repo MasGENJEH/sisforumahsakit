@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export type Appearance = 'light' | 'dark' | 'system' | 'neon' | 'custom';
+export type Appearance = 'light' | 'dark' | 'system' | 'neon' | 'custom' | 'colorful';
 
 const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -10,6 +10,7 @@ const applyTheme = (appearance: Appearance) => {
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.classList.toggle('custom', appearance === 'custom');
     document.documentElement.classList.toggle('neon', appearance === 'neon');
+    document.documentElement.classList.toggle('colorful', appearance === 'colorful');
 };
 
 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
