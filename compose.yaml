@@ -11,6 +11,7 @@ services:
     build: { context: ., target: web }
     restart: unless-stopped
     ports: [ "80:80" ]
+    volumes: [ "storage:/var/www/html/storage" ]
     depends_on: [ app ]
 
   db:
@@ -23,8 +24,9 @@ services:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     volumes: [ "dbdata:/var/lib/mysql" ]
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p$$MYSQL_ROOT_PASSWORD"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p\"$$MYSQL_ROOT_PASSWORD\""]
       interval: 5s
+      start_period: 30s
       retries: 20
 
 volumes:
